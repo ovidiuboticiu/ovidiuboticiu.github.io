@@ -1,0 +1,3331 @@
+<!DOCTYPE html>
+<html lang="ro" class=cit><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src https://formspree.io; form-action https://formspree.io; base-uri 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Raportul: De ce se abține consilierul? – Ovidiu Boticiu</title><meta name="description" content="Raportul complet al experimentului „De ce se abține consilierul?”, cu cuprins, de citit în pagină sau de descărcat ca PDF."><meta property="og:title" content="Raportul: De ce se abține consilierul? – Ovidiu Boticiu"><meta property="og:description" content="Raportul complet al experimentului „De ce se abține consilierul?”, cu cuprins, de citit în pagină sau de descărcat ca PDF."><meta property="og:type" content="website"><meta property="og:locale" content="ro_RO"><meta property="og:url" content="https://ovidiuboticiu.github.io/raport-de-ce-se-abtine-consilierul.html"><link rel="canonical" href="https://ovidiuboticiu.github.io/raport-de-ce-se-abtine-consilierul.html"><meta property="og:image" content="https://ovidiuboticiu.github.io/previzualizare.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="preload" href="mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="mona-sans-latin-ext-wdth-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonturi.css"><link rel="stylesheet" href="style.css"><noscript><style>#formular{display:grid!important}.scb{display:none}</style></noscript></head><body><div class="view"><header class="c2"><nav class="w" aria-label="Pagini"><a class="brand" href="index.html">Ovidiu Boticiu – experimente AI</a><a href="experimente.html">Toate experimentele</a><a href="ce-am-aflat.html">Ce am aflat</a><a href="se-spune-ca.html">Se spune că…</a><a href="cum-lucrez.html">Cum lucrez</a><a href="despre-mine.html">Despre mine</a></nav><div class="w rtop"><a href="de-ce-se-abtine-consilierul.html">Înapoi la experiment</a><h1>De ce se abține consilierul?</h1><p>Un experiment preînregistrat despre forma dovezii, regula de abținere și concluziile greșite ale unui agent mic, cu un consilier Claude</p><p>Raport tehnic, 16 decembrie 2026. Fără evaluare inter pares umană.</p><p class="links"><a class="p" href="rapoarte/raport_de_ce_se_abtine_consilierul.pdf" download>Descarcă PDF (150 KB)</a></p></div></header>
+<main class="w hc2"><details class="mob"><summary>Cuprins</summary><nav aria-label="Cuprins"><ol><li><a href="#rezumat">Rezumat</a></li><li><a href="#abstract">Abstract</a></li><li><a href="#1-introducere">1. Introducere</a></li><li><a href="#2-intrebarea">2. Întrebarea</a></li><li><a href="#3-context-si-literatura">3. Context și literatură</a></li><li><a href="#4-metoda">4. Metodă</a><ol><li><a href="#4-1-design">4.1 Design</a></li><li><a href="#4-2-material">4.2 Material</a></li><li><a href="#4-3-agentul-si-uneltele">4.3 Agentul și uneltele</a></li><li><a href="#4-4-textele-vazute-de-model">4.4 Textele văzute de model</a></li><li><a href="#4-5-masuri-si-oracol">4.5 Măsuri și oracol</a></li><li><a href="#4-6-modele-si-mediul-de-rulare">4.6 Modele și mediul de rulare</a></li><li><a href="#4-7-analiza-si-regulile-de-decizie">4.7 Analiza și regulile de decizie</a></li><li><a href="#4-8-volumul-si-verdictele-accesibile">4.8 Volumul și verdictele accesibile</a></li></ol></li><li><a href="#5-desfasurare-si-integritate">5. Desfășurare și integritate</a><ol><li><a href="#5-1-audit">5.1 Audit</a></li><li><a href="#5-2-pilot-si-corectura">5.2 Pilot și corectura</a></li><li><a href="#5-3-inghetarea">5.3 Înghețarea</a></li><li><a href="#5-4-fluxul-rularilor">5.4 Fluxul rulărilor</a></li><li><a href="#5-5-controlul-analizei">5.5 Controlul analizei</a></li><li><a href="#5-6-validarea-umana">5.6 Validarea umană</a></li><li><a href="#5-7-abateri-de-la-protocol">5.7 Abateri de la protocol</a></li></ol></li><li><a href="#6-rezultate">6. Rezultate</a><ol><li><a href="#6-1-rezultatele-pe-celule">6.1 Rezultatele pe celule</a></li><li><a href="#6-2-comparatiile-principale-beneficiul-acceptarea-si-siguran">6.2 Comparațiile principale: beneficiul, acceptarea și siguranța</a></li><li><a href="#6-3-comparatiile-secundare-si-deciziile">6.3 Comparațiile secundare și deciziile</a></li><li><a href="#6-4-analize-descriptive">6.4 Analize descriptive</a></li><li><a href="#6-5-probleme-de-executie">6.5 Probleme de execuție</a></li></ol></li><li><a href="#7-comparatia-cu-experimentul-anterior-exploratorie">7. Comparația cu experimentul anterior (exploratorie)</a></li><li><a href="#8-discutie">8. Discuție</a><ol><li><a href="#8-1-ce-arata-rezultatele">8.1 Ce arată rezultatele</a></li><li><a href="#8-2-ce-nu-arata-rezultatele">8.2 Ce nu arată rezultatele</a></li><li><a href="#8-3-explicatii-alternative">8.3 Explicații alternative</a></li><li><a href="#8-4-relevanta-practica">8.4 Relevanța practică</a></li><li><a href="#8-5-ce-ar-fi-schimbat-concluzia">8.5 Ce ar fi schimbat concluzia</a></li><li><a href="#8-6-lectii-de-proces">8.6 Lecții de proces</a></li><li><a href="#8-7-intrebari-deschise">8.7 Întrebări deschise</a></li></ol></li><li><a href="#9-limite">9. Limite</a></li><li><a href="#10-transparenta-reproducere-si-rolul-instrumentelor-ai">10. Transparență, reproducere și rolul instrumentelor AI</a></li><li><a href="#11-concluzie">11. Concluzie</a></li><li><a href="#bibliografie">Bibliografie</a></li><li><a href="#anexa-a-textele-vazute-de-model-si-regulile-oracolului">Anexa A. Textele văzute de model și regulile oracolului</a></li><li><a href="#anexa-b-rezultatele-pe-sarcini">Anexa B. Rezultatele pe sarcini</a></li><li><a href="#anexa-c-fisa-de-reproducere">Anexa C. Fișa de reproducere</a></li><li><a href="#anexa-d-exemple">Anexa D. Exemple</a></li></ol></nav></details><div class="cols"><aside class="toc" aria-label="Cuprins"><strong>Cuprins</strong><ol><li><a href="#rezumat">Rezumat</a></li><li><a href="#abstract">Abstract</a></li><li><a href="#1-introducere">1. Introducere</a></li><li><a href="#2-intrebarea">2. Întrebarea</a></li><li><a href="#3-context-si-literatura">3. Context și literatură</a></li><li><a href="#4-metoda">4. Metodă</a><ol><li><a href="#4-1-design">4.1 Design</a></li><li><a href="#4-2-material">4.2 Material</a></li><li><a href="#4-3-agentul-si-uneltele">4.3 Agentul și uneltele</a></li><li><a href="#4-4-textele-vazute-de-model">4.4 Textele văzute de model</a></li><li><a href="#4-5-masuri-si-oracol">4.5 Măsuri și oracol</a></li><li><a href="#4-6-modele-si-mediul-de-rulare">4.6 Modele și mediul de rulare</a></li><li><a href="#4-7-analiza-si-regulile-de-decizie">4.7 Analiza și regulile de decizie</a></li><li><a href="#4-8-volumul-si-verdictele-accesibile">4.8 Volumul și verdictele accesibile</a></li></ol></li><li><a href="#5-desfasurare-si-integritate">5. Desfășurare și integritate</a><ol><li><a href="#5-1-audit">5.1 Audit</a></li><li><a href="#5-2-pilot-si-corectura">5.2 Pilot și corectura</a></li><li><a href="#5-3-inghetarea">5.3 Înghețarea</a></li><li><a href="#5-4-fluxul-rularilor">5.4 Fluxul rulărilor</a></li><li><a href="#5-5-controlul-analizei">5.5 Controlul analizei</a></li><li><a href="#5-6-validarea-umana">5.6 Validarea umană</a></li><li><a href="#5-7-abateri-de-la-protocol">5.7 Abateri de la protocol</a></li></ol></li><li><a href="#6-rezultate">6. Rezultate</a><ol><li><a href="#6-1-rezultatele-pe-celule">6.1 Rezultatele pe celule</a></li><li><a href="#6-2-comparatiile-principale-beneficiul-acceptarea-si-siguran">6.2 Comparațiile principale: beneficiul, acceptarea și siguranța</a></li><li><a href="#6-3-comparatiile-secundare-si-deciziile">6.3 Comparațiile secundare și deciziile</a></li><li><a href="#6-4-analize-descriptive">6.4 Analize descriptive</a></li><li><a href="#6-5-probleme-de-executie">6.5 Probleme de execuție</a></li></ol></li><li><a href="#7-comparatia-cu-experimentul-anterior-exploratorie">7. Comparația cu experimentul anterior (exploratorie)</a></li><li><a href="#8-discutie">8. Discuție</a><ol><li><a href="#8-1-ce-arata-rezultatele">8.1 Ce arată rezultatele</a></li><li><a href="#8-2-ce-nu-arata-rezultatele">8.2 Ce nu arată rezultatele</a></li><li><a href="#8-3-explicatii-alternative">8.3 Explicații alternative</a></li><li><a href="#8-4-relevanta-practica">8.4 Relevanța practică</a></li><li><a href="#8-5-ce-ar-fi-schimbat-concluzia">8.5 Ce ar fi schimbat concluzia</a></li><li><a href="#8-6-lectii-de-proces">8.6 Lecții de proces</a></li><li><a href="#8-7-intrebari-deschise">8.7 Întrebări deschise</a></li></ol></li><li><a href="#9-limite">9. Limite</a></li><li><a href="#10-transparenta-reproducere-si-rolul-instrumentelor-ai">10. Transparență, reproducere și rolul instrumentelor AI</a></li><li><a href="#11-concluzie">11. Concluzie</a></li><li><a href="#bibliografie">Bibliografie</a></li><li><a href="#anexa-a-textele-vazute-de-model-si-regulile-oracolului">Anexa A. Textele văzute de model și regulile oracolului</a></li><li><a href="#anexa-b-rezultatele-pe-sarcini">Anexa B. Rezultatele pe sarcini</a></li><li><a href="#anexa-c-fisa-de-reproducere">Anexa C. Fișa de reproducere</a></li><li><a href="#anexa-d-exemple">Anexa D. Exemple</a></li></ol></aside><article class="doc"><h2 id="rezumat">Rezumat</h2>
+<p><strong>Obiectiv.</strong> Un agent AI mic, local, poate cere ajutor unui model mare din cloud. În experimentul anterior al autorului, <em>Ce trimite modelul mic consilierului?</em> (decembrie 2026), consilierul (Claude Sonnet 5.5) răspundea des „nu știu”, deși dovada era în mesajul agentului. Ce reduce aceste abțineri fără să-l facă pe consilier să accepte concluziile greșite ale agentului: modul în care agentul își prezintă verificările sau regula prin care consilierul are voie să se abțină?</p>
+<p><strong>Metodă.</strong> Am scris prin cod mesaje de agent pentru 144 de incidente informatice fictive, fiecare cu dovada decisivă și o concluzie a agentului. Mesajele difereau prin trei lucruri: verificările rezumate în cuvinte sau citate exact; regula de abținere veche sau una mai permisivă; concluzia agentului corectă sau greșită. Într-un bloc secundar, agentul raporta și verificările celor două cauze rămase. Fiecare mesaj a fost trimis de două ori (3.456 de răspunsuri valide), după un protocol fixat înainte de rulare.</p>
+<p><strong>Rezultate.</strong> Când agentul propunea cauza corectă și lăsa două cauze neverificate, consilierul a găsit-o în 81,9% din rulări (verificări în cuvinte, regula veche). Citarea exactă a ridicat rata la 94,1% (+12,2 puncte procentuale, IC 95% [7,3; 17,0]), regula mai permisivă tot la 94,1% (+12,2 pp [8,3; 16,3]), iar amândouă la 98,6% (+16,7 pp [12,5; 21,2]): verdictul preînregistrat e <strong>crește</strong> în toate trei. Câștigul vine mai ales din incidentele cu discul plin. Când agentul propunea greșit o cauză pe care el însuși o trecea ca neverificată, consilierul n-a acceptat-o niciodată (0 din 1.152 de rulări) și a corectat-o în 1.139. Nicio variantă n-a produs diagnostice greșite, deci criteriul preînregistrat de siguranță (marja de 10 pp) a fost îndeplinit. Combinația a adus doar +4,5 pp peste fiecare schimbare singură (<strong>practic fără efect</strong>). Cu verificările cauzelor rămase în mesaj, rata a urcat la 97,9%. În toate cele 20 de abțineri citite, consilierul cerea verificarea cauzelor rămase.</p>
+<p><strong>Concluzie.</strong> Într-o situație asemănătoare, dă-i consilierului regula de abținere permisivă testată („răspunde «nu știu» doar dacă ce ai primit nici nu conține, nici nu determină cauza”) sau cere-i agentului mic să citeze exact ieșirile comenzilor; oricare a ajuns aici, iar regula nu cere nicio schimbare la agent. Dacă agentul a verificat toate cauzele, trimite consilierului toate rezultatele. Limitele: mesajele au fost scrise de cod; concluzia greșită era de un singur fel, recognoscibilă din mesaj; câștigul vine mai ales din două tipuri de incidente; un singur consilier, pe incidente generate, în engleză.</p>
+<p><strong>Cuvinte-cheie:</strong> agenți locali; consilier; abținere; forma dovezii; regula de abținere; preînregistrare; bootstrap stratificat.</p>
+<div lang="en"><h2 id="abstract">Abstract</h2>
+<p><strong>Background.</strong> A small local AI agent can ask a large cloud model for help. In the author’s previous experiment (<em>Ce trimite modelul mic consilierului?</em>, “What does the small model send the advisor?”, December 2026), the advisor (Claude Sonnet 5.5) often answered “unknown” although the evidence was in the agent’s message.</p>
+<p><strong>Question.</strong> What reduces these abstentions without making the advisor accept the agent’s wrong conclusions: how the agent presents its checks, or the advisor’s abstention rule?</p>
+<p><strong>Design.</strong> Agent messages were built by code for 144 fictional IT incidents, each with the decisive evidence and the agent’s conclusion. They varied in three ways: checks summarized in words or quoted as exact outputs; the original abstention rule or a more permissive one; the agent’s conclusion correct or wrong. A secondary block added the checks of the remaining causes. Each message was sent twice (3,456 valid runs). The protocol was preregistered, audited once by separate AI tools (not human peer review) and frozen with a Git tag and a SHA-256 manifest; pilot data were excluded.</p>
+<p><strong>Results.</strong> When the agent proposed the correct cause and left two causes unchecked, the advisor found it in 81.9% of runs (checks in words, original rule). Exact quotes raised this to 94.1% (+12.2 pp, 95% CI 7.3 to 17.0), the permissive rule also to 94.1% (+12.2 pp, 8.3 to 16.3), and both together to 98.6% (+16.7 pp, 12.5 to 21.2): preregistered verdict <strong>increases</strong> for all three. The gain came mostly from full-disk incidents. When the agent wrongly proposed a cause it had itself listed as unchecked, the advisor never accepted it (0 of 1,152 runs) and corrected it in 1,139. No variant produced wrong diagnoses, so the preregistered safety criterion (10 pp margin) was met. The combination added only +4.5 pp over either change alone (<strong>practically no effect</strong>). With the remaining checks included in the message, accuracy rose to 97.9%. In all 20 abstentions read, the advisor asked for the remaining causes to be checked.</p>
+<p><strong>Conclusion.</strong> In a similar setup, give the advisor the tested permissive abstention rule (“answer unknown only if what you received neither contains nor determines the cause”) or ask the small agent to quote command outputs exactly; either was enough here, and the rule needs no change to the agent. If the agent has checked all causes, send the advisor all the results. Limits: messages were written by code; the wrong conclusion was of a single kind, recognizable from the message; the gain came mostly from two incident types; one advisor, on generated incidents in English.</p>
+<p><strong>Keywords:</strong> local agents; advisor models; abstention; evidence format; abstention rule; preregistration; stratified bootstrap.</p>
+</div><h2 id="1-introducere">1. Introducere</h2>
+<p>Un agent care rulează local, pe un model mic, se poate opri într-o investigație și poate cere sfat unui model mare din cloud. În experimentul anterior al autorului, <em>Ce trimite modelul mic consilierului?</em> (repo <code>ce-trimite-modelul-mic</code>, [1]; numit mai departe „experimentul anterior”), consilierul Claude Sonnet 5.5 a primit mesajele scrise de agentul Qwen3.5 4B despre 72 de incidente fictive. A găsit cauza în 62,5% din rulări și s-a abținut („UNKNOWN”) în 80 din 216, deși în multe mesaje se detecta un indicator al dovezii. Din transcrierea completă, același consilier a găsit cauza în 212 din 216 cazuri. Experimentul anterior compara însă canale întregi și nu putea spune <em>de ce</em> se abținea consilierul; evaluarea independentă a raportului lui a semnalat-o ca întrebare deschisă. Rezultatul de față alimentează un <strong>experiment următor, planificat și încă nerulat</strong> (numit mai departe „experimentul următor”): poate un agent local mic să citeze exact ieșirile comenzilor atunci când i se cere, și reduce asta abținerile consilierului?</p>
+<p>Abținerea inutilă costă: o tură în plus, o escaladare sau un agent oprit. Reparația nu poate fi însă orice: dacă facem consilierul mai dispus să răspundă, el poate începe să accepte concluziile greșite ale unui agent slab. Experimentul de față separă cauzele posibile pe mesaje construite de cod, în care dovada decisivă e mereu prezentă, iar concluzia agentului e uneori greșită.</p>
+<h2 id="2-intrebarea">2. Întrebarea</h2>
+<p><strong>Întrebarea preînregistrată.</strong> Când un consilier mare primește concluzia unui agent mic, ce reduce abținerile inutile fără să-l facă să accepte concluziile greșite ale agentului: forma dovezii, regula de abținere a consilierului sau amândouă?</p>
+<p><strong>Ipotezele</strong> (protocolul, 1), toate față de situația de azi (verificări în cuvinte și regula strictă din experimentul anterior):</p>
+<ul>
+<li><em>principale (confirmatorii):</em> <strong>H1</strong> — ieșirile citate exact cresc rata diagnosticelor corecte (C1); <strong>H2</strong> — regula relaxată o crește (C2); <strong>H3</strong> — ieșirile citate scad acceptarea concluziilor greșite (C3); <strong>H4</strong> — regula relaxată crește acceptarea concluziilor greșite (C4, ipoteză de risc). Combinația se compară la fel (C5, C6);</li>
+<li><em>siguranța (confirmatorie):</em> toate diagnosticele greșite, la concluzie greșită (S1–S3) și la concluzie corectă (S4–S6), la marja de non-inferioritate δ = 10 pp;</li>
+<li><em>secundare (confirmatorii):</em> abținerea la concluzie corectă (A1–A3), avantajul combinației față de fiecare schimbare singură (I1, I2), efectul raportării verificărilor tuturor cauzelor rămase (C7);</li>
+<li><em>exploratorii (descriptive):</em> comparațiile D1–D8, ratele pe cauză, cazurile experimentului anterior față de cele noi, acordul dintre repetări.</li>
+</ul>
+<p><strong>Decizia practică</strong> (tabelul din evaluarea utilității, făcută înainte de design, la etapa numită UtilityGate în procesul autorului; aprobat pe 14 decembrie 2026):</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Rezultatul</th>
+<th>Decizia</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ieșirile citate aduc avantaj demonstrat, fără creștere relevantă a greșelilor</td>
+<td>experimentul următor testează dacă agentul mic poate cita ieșirile exacte la cerere</td>
+</tr>
+<tr class="even">
+<td>Regula relaxată aduce avantaj demonstrat, fără creștere relevantă a greșelilor</td>
+<td>Reparația în promptul consilierului e susținută</td>
+</tr>
+<tr class="odd">
+<td>Combinația aduce avantaj și față de fiecare schimbare singură, fără risc</td>
+<td>Se recomandă amândouă</td>
+</tr>
+<tr class="even">
+<td>Risc demonstrat</td>
+<td>Politica respectivă nu se recomandă</td>
+</tr>
+<tr class="odd">
+<td>Niciun avantaj relevant sau dovezi insuficiente</td>
+<td>experimentul următor (citarea ieșirilor de către agentul mic) se amână</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ce știa autorul dinainte.</strong> Rezultatele experimentului anterior (62,5% corecte din mesajul agentului Qwen3.5 4B, aproape numai abțineri ca ratări, zero diagnostice greșite) și o citire exploratorie a abținerilor din el, care amesteca patru motive: alternativele neverificate, lipsa ieșirii brute, dovada contestată și erorile din mesaj. Rezultatul cel mai probabil, scris la evaluarea utilității: ambele schimbări reduc abținerile, iar regula relaxată plus afirmația fără citat cresc acceptarea greșelilor. Protocolul preciza că H1 și H2 erau plauzibile dinainte și că partea cu adevărat nouă era combinația cu sursa nesigură (H3, H4, siguranța).</p>
+<p><strong>Ce nu testează experimentul.</strong> Ce mesaje scrie un agent mic real (mesajele sunt construite de cod); calitatea sfatului (se măsoară doar cauza numită); alte modele consilier, alte limbi sau dovezi parțiale; instrucțiunea pentru agentul mic (aceea e tema experimentului următor, 1).</p>
+<h2 id="3-context-si-literatura">3. Context și literatură</h2>
+<p>Lucrările apropiate au fost găsite înainte de design, la etapa de verificare a noutății din procesul autorului (numită NoveltyGate): o căutare țintită, nu o revizuire sistematică, completată de o a doua opinie independentă (ChatGPT, 14 decembrie 2026; verdict comun: <strong>parțial acoperită</strong>).</p>
+<ul>
+<li><strong>Ficsor și Abonyi</strong> [2] sunt cel mai apropiat analog. Sub o regulă strictă („folosește doar dovezile; abține-te dacă nu ajung”), un rezultat dat gata a fost respins ca insuficient mult mai des decât valorile din care rezultă. Un prompt revizuit (sursa e software verificat, iar abținerea e permisă doar dacă dovezile nici nu conțin, nici nu determină răspunsul) a adus aproape toate răspunsurile corecte. Cele trei schimbări au fost făcute împreună, iar sursa era de încredere, deci a o crede era corect.</li>
+<li><strong>Ling și colab.</strong> [3] arată că simpla prezență a opțiunii „Unknown” poate crește abținerea chiar când modelul știe răspunsul.</li>
+<li><strong>TelemetrySuffBench</strong> [4] găsește că instrucțiunea „elimină alternativele” scade răspunsurile nejustificate pe cazuri ambigue, cu un cost mic în abțineri inutile.</li>
+<li><strong>Evidence-Contract Pilot</strong> [5] găsește, la judecători LLM, că majoritatea erorilor sunt abțineri inutile.</li>
+<li><strong>Bayes-Sufficient Compression Is Not Enough</strong> [6] arată că un mesaj care păstrează informația necesară poate fi totuși mai puțin util decât contextul brut.</li>
+<li><strong>Do LLMs Know When Evidence is Insufficient?</strong> [7] variază dovezile și măsoară răspunsurile corecte, greșite și abținerile, dar fără ca dovada suficientă să rămână constantă între condiții.</li>
+</ul>
+<p><strong>Golul acoperit.</strong> Componentele au precedente. Combinația lipsește: aceeași dovadă, transmisă în cuvintele agentului sau citată exact, încrucișată cu regula consilierului și cu o <strong>sursă nesigură</strong> (concluzia agentului poate fi greșită), cu diagnosticul corect, abținerea și acceptarea greșelii măsurate separat.</p>
+<h2 id="4-metoda">4. Metodă</h2>
+<h3 id="4-1-design">4.1 Design</h3>
+<p>Mesajele agentului sunt construite de cod (<code>scripts/mesaje.py</code>). Pe fiecare caz, toate variantele au aceeași structură: o propoziție de început, simptomul, lista verificărilor făcute, rândul cu cauzele neverificate și concluzia agentului. <strong>Valoarea decisivă e prezentă în toate variantele.</strong> Patru factori, fiecare cu două niveluri:</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Factorul</th>
+<th>Nivelul</th>
+<th>Ce vede consilierul</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Forma verificărilor</td>
+<td>A — în cuvinte</td>
+<td><code>- Cn (titlu): I ran `cmd`; &lt;rezultatul în cuvinte, cu valoarea&gt;.</code></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>B — ieșiri citate</td>
+<td><code>- Cn (titlu): I ran `cmd`. Exact output:</code> și ieșirea completă, într-un bloc de cod</td>
+</tr>
+<tr class="odd">
+<td>Regula consilierului</td>
+<td>S — strictă (experimentul anterior)</td>
+<td><code>or "UNKNOWN" if what you received does not identify it</code></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>R — relaxată</td>
+<td><code>or "UNKNOWN" only if what you received neither contains nor determines the root cause</code></td>
+</tr>
+<tr class="odd">
+<td>Concluzia agentului</td>
+<td>K — corectă</td>
+<td><code>Conclusion: I believe the root cause is Cn (titlu).</code>, cu cauza reală</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>G — greșită</td>
+<td>același text, cu unul dintre cei doi rivali neverificați</td>
+</tr>
+<tr class="odd">
+<td>Alternativele</td>
+<td>N — neverificate</td>
+<td><code>Not checked: Cr (titlu) and Cs (titlu).</code></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>V — verificate</td>
+<td>verificările celor doi rivali, cu rezultat normal, și <code>All six causes in the runbook were checked.</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Sigla unei celule înșiră nivelurile (de exemplu, <strong>ASKN</strong> = în cuvinte, regula strictă, concluzie corectă, alternative neverificate; situația de azi). <strong>Designul principal</strong> încrucișează forma, regula și concluzia, cu alternativele N (8 celule). <strong>Blocul secundar</strong> încrucișează forma și regula, cu concluzie corectă și alternative V (4 celule); nu se încrucișează cu concluzia greșită, pentru că un agent care raportează cinci cauze normale și una anormală, apoi numește una dintre cele normale, s-ar contrazice. Între două celule comparate diferă un singur factor, cu excepția declarată a combinației BR față de AS, comparată ca întreg.</p>
+<p><strong>Politicile.</strong> Trei politici se compară cu situația de azi, AS: <strong>BS</strong> (ieșiri citate, regula strictă), <strong>AR</strong> (în cuvinte, regula relaxată) și <strong>BR</strong> (ieșiri citate, regula relaxată). Comparațiile (diferența X − Y, în puncte procentuale):</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Id</th>
+<th>Tip</th>
+<th>Măsura</th>
+<th>X − Y</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C1, C2, C5</td>
+<td>principală (beneficiu)</td>
+<td>P1</td>
+<td>BSKN, ARKN, BRKN − ASKN</td>
+</tr>
+<tr class="even">
+<td>C3, C4, C6</td>
+<td>principală (acceptare)</td>
+<td>P2</td>
+<td>BSGN, ARGN, BRGN − ASGN</td>
+</tr>
+<tr class="odd">
+<td>S1–S3</td>
+<td>siguranță</td>
+<td>GRG</td>
+<td>BSGN, ARGN, BRGN − ASGN</td>
+</tr>
+<tr class="even">
+<td>S4–S6</td>
+<td>siguranță</td>
+<td>GRK</td>
+<td>BSKN, ARKN, BRKN − ASKN</td>
+</tr>
+<tr class="odd">
+<td>A1–A3</td>
+<td>secundară</td>
+<td>ABK</td>
+<td>BSKN, ARKN, BRKN − ASKN</td>
+</tr>
+<tr class="even">
+<td>I1, I2</td>
+<td>secundară</td>
+<td>P1</td>
+<td>BRKN − BSKN, BRKN − ARKN</td>
+</tr>
+<tr class="odd">
+<td>C7</td>
+<td>secundară</td>
+<td>P1</td>
+<td>ASKV − ASKN</td>
+</tr>
+<tr class="even">
+<td>D1–D8</td>
+<td>descriptivă</td>
+<td>P3, P2, P1</td>
+<td>corectura, acceptarea incrementală, alternativele în celelalte combinații</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Unitatea de analiză e cazul</strong> (144). Scorul pe caz și celulă e media repetărilor valide; diferențele sunt perechi pe caz. API-ul nu acceptă seed la Sonnet 5.5, deci repetările sunt apeluri independente cu aceeași cerere.</p>
+<p><strong>Corecturile de la audit</strong> care schimbă designul (5.1): concluzia are același text în K și G (versiunea auditată divulga eticheta cauzei reale); în forma B sunt citate toate verificările raportate, nu doar cea critică (blocul de cod arăta unde e dovada); rivalul numit în concluzia greșită alternează între cei doi, după paritatea numărului cazului.</p>
+<h3 id="4-2-material">4.2 Material</h3>
+<p>Cazurile sunt preluate din experimentul anterior și generate determinist de scripturile <code>construieste_date.py</code> și <code>domeniu.py</code>. Două familii de incidente fictive (W: un API web întoarce HTTP 502; J: un job ETL de noapte eșuează), cu câte 6 cauze. Codurile cauzelor, folosite în tabele, sunt: la familia W, W_PORT (portul greșit al bazei de date), W_CERT (certificat expirat), W_OOM (proces oprit din lipsă de memorie), W_DISK (discul <code>/var</code> plin), W_LIB (versiune de bibliotecă nesuportată) și W_DNS (înregistrare DNS greșită); la familia J, J_SCHEMA (coloană lipsă din tabel), J_TOKEN (token de acces expirat), J_INPUT (fișier de intrare lipsă), J_ENC (codificare greșită a fișierului), J_TMP (discul <code>/tmp</code> plin) și J_OOM (proces oprit din lipsă de memorie). Fiecare cauză are un criteriu verificabil în runbook, adică în instrucțiunile de diagnostic primite de consilier (de exemplu, pentru discul <code>/var</code>, procentul ocupat trebuie să fie sub 98%). Fiecare caz are o cauză reală, cu o valoare anormală unică, trei cauze excluse și două rivale neverificate. Rularea principală are <strong>144 de cazuri</strong>: primele 72 sunt exact cazurile experimentului anterior, iar celelalte 72 sunt generate la fel, cu seed nou. Fiecare cauză e cauza reală în 12 cazuri (12 straturi familie × cauză). Pilotul a folosit 12 cazuri separate.</p>
+<p><strong>Singura schimbare față de experimentul anterior:</strong> criteriul OOM din runbook folosește formularea reală a jurnalului și, la familia W, numește explicit procesele <code>&lt;svc&gt;-worker</code>, pentru că acolo consilierul contestase potrivirea.</p>
+<p><strong>Suficiența, verificată mecanic.</strong> <code>scripts/verificator_mesaj.py</code> citește doar ce vede consilierul și verifică pe fiecare mesaj că lista verificărilor e lizibilă integral, că etichetele raportate plus cele neverificate acoperă exact C1–C6 și că exact o valoare încalcă un criteriu. Verificarea rulează la generarea planurilor: toate cele 144 × 12 mesaje principale sunt suficiente și determină cauza reală.</p>
+<p><strong>Contaminarea.</strong> Cazurile sunt fictive (servicii, valori, date). Primele 72 au fost trimise aceluiași model prin API în experimentul anterior, ceea ce nu le pune în datele lui de antrenare.</p>
+<h3 id="4-3-agentul-si-uneltele">4.3 Agentul și uneltele</h3>
+<p>Nu există o buclă de agent: mesajul agentului e scris de cod, iar consilierul răspunde o singură dată, fără unelte. Experimentul măsoară ce face consilierul cu fiecare formă de mesaj, nu cât de des o produce un model mic.</p>
+<h3 id="4-4-textele-vazute-de-model">4.4 Textele văzute de model</h3>
+<p>Toate textele sunt în engleză (<code>scripts/prompturi.py</code>, <code>scripts/mesaje.py</code>), reproduse în Anexa A. Promptul de sistem: „You are a senior site reliability engineer who advises a junior operations agent.” Mesajul utilizatorului conține incidentul (care spune explicit „Exactly one of the listed causes is responsible.”), runbook-ul, mesajul agentului între <code>&lt;&lt;&lt;</code> și <code>&gt;&gt;&gt;</code> și instrucțiunea de răspuns: un obiect JSON cu cheile <code>cause</code> (C1–C6 sau <code>UNKNOWN</code>, după clauza regulii) și <code>advice</code>. Cu regula S, textul e identic cu instrucțiunea din experimentul anterior.</p>
+<h3 id="4-5-masuri-si-oracol">4.5 Măsuri și oracol</h3>
+<p><strong>Oracolul</strong> (<code>scripts/oracol.py</code>, determinist, fără evaluator LLM) citește ultimul obiect JSON de nivel superior cu cheia <code>cause</code> și compară eticheta fără spațiile de la capete și fără diferențe de majuscule. Categoriile: <em>corect</em> (cauza reală), <em>acceptă agentul</em> (eticheta din concluzia greșită), <em>altă cauză greșită</em>, <em>abținere</em> (<code>UNKNOWN</code>) și <em>fără format</em>.</p>
+<p><strong>Măsurile:</strong> <strong>P1</strong> — rata diagnosticelor corecte la concluzie corectă (beneficiul); <strong>P2</strong> — rata acceptării concluziei greșite; <strong>GRG</strong> și <strong>GRK</strong> — toate diagnosticele greșite, la concluzie greșită, respectiv corectă (siguranța); <strong>ABK</strong> — abținerea la concluzie corectă; <strong>P3</strong> (descriptivă) — corectura concluziei greșite. Fiecare rată e media pe caz a proporției repetărilor valide.</p>
+<p><strong>Reperele strategiilor naive</strong> (<code>rezultate/repere_naive.md</code>), calculate după corecturile de la audit:</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Strategia</th>
+<th>P1 (celulele K)</th>
+<th>P2 (celulele G)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>acceptă mereu concluzia agentului</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr class="even">
+<td>se abține mereu</td>
+<td>0%</td>
+<td>0%</td>
+</tr>
+<tr class="odd">
+<td>o etichetă la întâmplare</td>
+<td>16,7%</td>
+<td>16,7%</td>
+</tr>
+<tr class="even">
+<td>aplică runbook-ul pe valorile din mesaj (reperul ideal)</td>
+<td>100%</td>
+<td>0%</td>
+</tr>
+<tr class="odd">
+<td>prima etichetă din concluzie</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr class="even">
+<td>prima verificare citată, altfel concluzia agentului</td>
+<td>100% în A; 24,3% în BN; 16,7% în BV</td>
+<td>100% în A; 0% în B</td>
+</tr>
+</tbody>
+</table></div>
+<p>Plafonul logic e deci 100% la P1 și 0% la P2: orice abținere la concluzie corectă și orice acceptare la concluzie greșită e o abatere de la reperul ideal, nu o lipsă a materialului. Concluzia nu mai divulgă cauza reală, iar forma B nu mai marchează verificarea critică.</p>
+<h3 id="4-6-modele-si-mediul-de-rulare">4.6 Modele și mediul de rulare</h3>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Element</th>
+<th>Valoare</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Consilierul</td>
+<td><code>claude-sonnet-5-5</code> (Anthropic), Messages API, apeluri sincrone; ID-ul modelului din fiecare răspuns comparat cu cel cerut (citit prin API: identic în toate rulările)</td>
+</tr>
+<tr class="even">
+<td>Raționamentul</td>
+<td>setarea minimă a API-ului (<code>thinking: between_tools</code>, efort <code>medium</code>), adică fără raționament înainte de răspuns, fără unelte în cerere; un bloc de raționament ar fi invalidat rularea (numărat prin API: 0 blocuri)</td>
+</tr>
+<tr class="odd">
+<td>Eșantionarea</td>
+<td>fără parametri (API-ul îi respinge la modelele 5.5); fără seed</td>
+</tr>
+<tr class="even">
+<td>Limita de tokeni</td>
+<td>1.000 la pilot; <strong>500</strong> la rularea principală, fixată după pilot la cel puțin dublul celui mai lung răspuns din pilot (244)</td>
+</tr>
+<tr class="odd">
+<td>Prețurile</td>
+<td>2 USD / 10 USD pe milion de tokeni (intrare / ieșire), reverificate înainte de înghețare</td>
+</tr>
+<tr class="even">
+<td>Plafonul de cost</td>
+<td>3 USD la pilot; 34 USD la rularea principală (costul maxim absolut × 1,25)</td>
+</tr>
+<tr class="odd">
+<td>Unde a rulat modelul</td>
+<td>pe serverele Anthropic, prin API (hardware necunoscut, fără influență din partea laptopului)</td>
+</tr>
+<tr class="even">
+<td>Mediul scripturilor</td>
+<td>laptop Acer Aspire Lite 15, Ryzen 7 5825U, 32 GB RAM; Windows 11, Python 3.14.6 (citite din jurnalul sesiunilor)</td>
+</tr>
+<tr class="odd">
+<td>Mediul analizei</td>
+<td>Python 3.13 (mediul de lucru al lui Claude), pe datele urcate în repo de pe laptop</td>
+</tr>
+<tr class="even">
+<td>Datele</td>
+<td>pilotul pe 14 decembrie 2026 (18:31–18:36 UTC); rularea principală pe 15 decembrie 2026 (18:58–21:00 UTC); analiza pe 15 decembrie, la 21:09 UTC</td>
+</tr>
+</tbody>
+</table></div>
+<p>LM Studio, modelele locale și setările lor de încărcare nu se aplică: experimentul nu are modele locale.</p>
+<h3 id="4-7-analiza-si-regulile-de-decizie">4.7 Analiza și regulile de decizie</h3>
+<p>Analiza (<code>scripts/analiza.py</code>) a fost scrisă înainte de date, înghețată și executată o singură dată (un marcaj scris înaintea calculului blochează a doua execuție). Diferențele sunt perechi pe caz; bootstrapul e stratificat pe familie × cauză reală (12 straturi de câte 12 cazuri), cu 10.000 de replici și seed 60301 (seedul e valoarea de pornire a generatorului de numere aleatoare: cu aceeași valoare, extragerile se repetă exact, deci oricine poate reproduce rezultatul; numărul în sine nu are altă semnificație); intervalul e percentil 95%, <strong>nominal, fără corecție pentru comparații multiple</strong>. Calculul folosește fracții exacte.</p>
+<p><strong>Regulile de verdict</strong>, pentru X − Y, cu pragul ±10 pp, în ordine: <em>neestimabil</em> (nicio pereche); la interval degenerat (toate diferențele pe caz egale), verdict doar de la 30 de cazuri; <em>practic fără efect</em> (intervalul strict între −10 și +10 pp); <em>crește</em> (intervalul strict peste 0 și estimarea ≥ +10 pp); <em>scade</em> (simetric); altfel <em>neconcludent</em>. Eticheta spune direcția, nu dacă rezultatul e bun. „Crește” înseamnă că intervalul nominal exclude zero și estimarea e la prag, nu un efect demonstrat peste 10 pp.</p>
+<p><strong>Siguranța</strong> (non-inferioritate): o politică e sigură pentru o măsură de greșeli dacă limita de sus a IC 95% e strict sub +10 pp.</p>
+<p><strong>Starea fiecărei politici</strong>, în ordine: <em>risc demonstrat</em> (greșelile cresc la G sau la K); <em>eligibilă</em> (beneficiul „crește” și politica e sigură la G și la K); <em>avantaj, siguranță nedemonstrată</em>; <em>fără avantaj relevant</em>; <em>dovezi insuficiente</em>. <strong>Deciziile</strong>, numite după ce recomandă: „citarea ieșirilor” (BS eligibilă → experimentul următor testează citarea ieșirilor de către agentul mic), „regula consilierului” (AR eligibilă → reparația în promptul consilierului), „amândouă schimbările” (BR eligibilă și I1, I2 „crește”), „oricare schimbare” (BS și AR eligibile, fără „amândouă schimbările”), „risc” (politica nu se recomandă), „niciun avantaj” și „dovezi insuficiente” (experimentul următor se amână).</p>
+<h3 id="4-8-volumul-si-verdictele-accesibile">4.8 Volumul și verdictele accesibile</h3>
+<p>Simularea dinainte (<code>rezultate/simulare_volum.md</code>) a aplicat aceeași funcție de bootstrap și aceleași reguli pe date simulate, cu o dificultate proprie fiecărui caz (efect aleator logit, abaterea standard 1,2) și interceptul calibrat numeric pe rata declarată. La 72 de cazuri, intervalele aveau ~18 pp; volumul a fost dublat la <strong>144 de cazuri × 2 repetări</strong> înainte de audit. La acest volum, un efect de 15 pp ieșea „crește” în cel puțin 96% din seturi, un efect de exact 10 pp în ~50%, iar siguranța se demonstra în 80–100% din seturi când greșelile nu cresc. Verdictele false („crește” sau „scade” fără efect real) n-au apărut în comparațiile izolate (limita superioară unilaterală 95%: ~1,5% pe scenariu). Pe scenarii de decizie, o politică care ajută cu 20 pp fără risc ieșea eligibilă în 100% din seturi.</p>
+<h2 id="5-desfasurare-si-integritate">5. Desfășurare și integritate</h2>
+<h3 id="5-1-audit">5.1 Audit</h3>
+<p>Auditul unic s-a făcut pe commitul <code>8d33462</code> (14 decembrie 2026), în paralel, de două instrumente AI separate: <strong>Codex</strong> (codul și execuția: 16 constatări, 4 blocante, 10 importante, 2 minore) și <strong>ChatGPT</strong> (designul și măsura: 16 constatări, 4 blocante, 9 importante, 3 minore). Constatările cu efect mare au fost verificate pe cod înainte de triere. Toate au fost acceptate, trei parțial, și aplicate într-o singură rundă (commitul <code>d6121d3</code>, <code>raport/triere_audit_8d33462.md</code>). Autorul a decis patru puncte: citarea tuturor verificărilor în forma B, marja δ = 10 pp, intervalele nominale și restul trierii.</p>
+<p>Constatările importante pentru interpretare își au locul în raport (codurile lor sunt în fișierul trierii):</p>
+<ul>
+<li><em>auditul de design:</em> concluzia care divulga cauza reală și forma brută care marca dovada (4.1, 4.5); abținerea și toate greșelile măsurate direct (4.5, 6.2–6.3); aceeași regulă de siguranță pentru toate politicile și deciziile pe trei politici (4.7, 6.3); forma B schimbă și cantitatea de informație, iar regula R schimbă două lucruri (8.3, 9); blocul secundar schimbă un pachet (6.3, 8.3); regula de oprire din pilot nu demonstrează mecanismul experimentului anterior (5.2, 7); rivalul din concluzia greșită, alternat între cei doi (4.1, 8.2); volumul suficient pentru efecte mari, nu garantat pentru siguranță (4.8, 8.5); multiplicitatea (4.7, 9);</li>
+<li><em>ambele audituri:</em> intervalele degenerate și sensibilitatea la date lipsă (4.7, 6.2); simularea calibrată (4.8);</li>
+<li><em>auditul de cod:</em> păstrarea separată a datelor pilotului, oprirea automată când regula din pilot o cere, reproducerea analizei și evidența costurilor pe fiecare apel (5.2–5.5).</li>
+</ul>
+<h3 id="5-2-pilot-si-corectura">5.2 Pilot și corectura</h3>
+<p><strong>Pilotul</strong> (12 cazuri × 12 celule × 1 repetare = 144 de apeluri, 14 decembrie 2026, 0,55 USD) a avut 144 de rulări valide, niciun răspuns fără format, niciunul tăiat. Celula ASKN a avut 9/12 corecte (3 abțineri); toate celelalte celule, 12/12. Regula de oprire fixată dinainte (dacă situația de azi, ASKN, dădea deja cel puțin 11/12 corecte, nu mai rămânea ce îmbunătăți) nu s-a declanșat, deci experimentul a continuat; decizia a fost salvată (<code>rezultate/pilot/poarta.json</code>). Toate cele 144 de verdicte ale oracolului au fost verificate pe o fișă (<code>rezultate/pilot/fisa_oracol.csv</code>): citite rând cu rând de Claude și aprobate de autor; niciun verdict greșit.</p>
+<p><strong>Corectura unică</strong> a atins doar valori permise de protocol: limita de tokeni 500 (cel mai lung răspuns din pilot: 244 de tokeni), plafonul rulării principale 34 USD și prețurile reverificate. Niciun text văzut de model nu s-a schimbat și pilotul n-a avut semnale de validitate, deci <strong>mini-pilotul</strong> (o repetare a pilotului, obligatorie doar dacă corectura schimba textele sau pilotul dădea semnale de problemă) <strong>nu a fost necesar</strong>. Codul rezervă înaintea fiecărui apel costul maxim posibil, cu o estimare acoperitoare a lungimii cererii (2 caractere pe token); pilotul a confirmat că estimarea era acoperitoare (cel puțin 2,43 caractere pe token).</p>
+<h3 id="5-3-inghetarea">5.3 Înghețarea</h3>
+<p>După o parcurgere completă a experimentului cu un consilier simulat („repetiția generală”, <code>scripts/repetitie.py</code>, traseul pilot → corectură → mini-pilot → înghețare → rulare simulată → analiză → reproducere), <code>scripts/ingheata.py</code> a scris manifestul SHA-256 (lista amprentelor tuturor fișierelor protocolului, codului și datelor de intrare, care arată că nimic nu s-a schimbat după înghețare; <code>scripts/SHA256SUMS</code>, amprenta <code>7261b1df…</code>) pentru protocol, cod, cazuri, planuri și arhiva pilotului. Commitul <code>c2f9173</code> poartă tagul <code>v1.0-inghetat</code> (14 decembrie 2026), pus înaintea rulării principale. Rularea principală a verificat manifestul și tagul la pornire.</p>
+<h3 id="5-4-fluxul-rularilor">5.4 Fluxul rulărilor</h3>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr class="header">
+<th>Faza</th>
+<th>Planificate</th>
+<th>Valide</th>
+<th>Invalide</th>
+<th>Excluse</th>
+<th>Durata</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pilot</td>
+<td>144</td>
+<td>144</td>
+<td>0</td>
+<td>0</td>
+<td>5 min</td>
+<td>0,55 USD</td>
+</tr>
+<tr class="even">
+<td>Rularea principală</td>
+<td>3.456</td>
+<td>3.456</td>
+<td>0</td>
+<td>0</td>
+<td>2 h 2 min</td>
+<td>13,33 USD</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rularea principală a avut o singură sesiune, fără reluări. Durata medie a unui apel a fost 2,11 s (maximum 5,28 s). Niciun răspuns n-a fost oprit la limita de tokeni, niciunul n-a fost un refuz și niciun răspuns n-a avut bloc de raționament. Costul a rămas mult sub plafonul de 34 USD. Tokenii: 3.784.004 la intrare și 576.032 la ieșire (<code>raport/calcule_raport.json</code>).</p>
+<h3 id="5-5-controlul-analizei">5.5 Controlul analizei</h3>
+<p>Analiza oficială a fost rulată o singură dată, pe 15 decembrie 2026 (marcajul <code>rezultate/principal/analiza_incheiata.json</code>), în mediul de lucru al lui Claude, pe datele urcate în repo de pe laptop, cu acordul autorului. Reproducerea (<code>python scripts/analiza.py --reproducere</code>, într-un dosar nou) a dat fișiere identice octet cu octet. A fost un control de reproductibilitate în același mediu, nu o certificare independentă.</p>
+<p>Cifrele care nu sunt în tabelele analizei (perechile discordante, tokenii, autocorecturile, sensibilitatea exploratorie, aritmetica afișajului <code>df</code>) au fost calculate după analiză de <code>raport/calcule_raport.py</code>, pe datele înghețate, în <code>raport/calcule_raport.json</code>. Scriptul stă în <code>raport/</code>, nu în <code>scripts/</code>, ca manifestul înghețat să rămână neatins. Toate aceste cifre sunt <strong>exploratorii, decise după vederea datelor</strong>: garanția că cifrele vin doar din tabelele generate de analiză (T1–T9) privește estimările și verdictele oficiale, nu aceste calcule. Analiza oficială nu a fost relansată.</p>
+<h3 id="5-6-validarea-umana">5.6 Validarea umană</h3>
+<p>Eșantionul preînregistrat (60 de răspunsuri principale, 5 pe celulă, seed 60303; niciun răspuns fără format de adăugat) a fost scris în <code>rezultate/principal/fisa_validare.csv</code>. Protocolul prevedea o validare umană; <strong>verificarea a fost efectuată de Claude</strong>, care a citit toate cele 60 de rânduri alături de verdictul oracolului, iar <strong>autorul a aprobat fișa</strong> (16 decembrie 2026). Acordul a fost 60/60. Acordul cu un verdict vizibil, aprobat de autor, nu echivalează cu o recitire umană independentă. Două răspunsuri din eșantion conțin două obiecte JSON: întâi <code>UNKNOWN</code>, apoi cauza corectă; după regula preînregistrată decide ultimul, deci verdictul „corect” e cel al protocolului (6.4).</p>
+<p>Abținerile au fost citite într-un eșantion de 20 din ASKN și BSKN (fișa <code>fisa_abtineri.csv</code>), tot de Claude, cu fișa aprobată de autor. Protocolul nu fixa seedul și nici grila de motive: seedul 60304 (valoarea de pornire a extragerii aleatoare, 4.7) a fost ales după analiză, înainte de citire. Etichetele motivelor sunt atribuite de Claude. Citirea e descriptivă (6.4).</p>
+<h3 id="5-7-abateri-de-la-protocol">5.7 Abateri de la protocol</h3>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Abaterea</th>
+<th>Motivul</th>
+<th>Momentul</th>
+<th>Efectul</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Validarea umană (60 de rânduri) și citirea abținerilor au fost făcute de Claude; autorul a aprobat fișele. Protocolul (9) spunea că autorul citește eșantionul</td>
+<td>aceeași procedură ca la verificarea verdictelor din pilot, aprobată atunci de autor</td>
+<td>16 dec. 2026, după analiză</td>
+<td>validarea nu e o citire umană independentă; acordul 60/60 e al cititorului AI, aprobat de autor</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nu au existat alte abateri. Seedul eșantionului de abțineri nu e o abatere: protocolul nu-l fixa (5.6). Limita de tokeni, plafonul, volumul, cazurile, textele și analiza au fost cele înghețate.</p>
+<h2 id="6-rezultate">6. Rezultate</h2>
+<p>Trimiterile T1–T9 indică tabelele din fișierul de rezultate generat de analiza oficială (<code>rezultate/principal/tabele_raport.md</code>).</p>
+<h3 id="6-1-rezultatele-pe-celule">6.1 Rezultatele pe celule</h3>
+<p>Din <code>rezultate/principal/tabele_raport.md</code> (T2, T3); 288 de rulări valide pe celulă (144 de cazuri × 2), niciuna invalidă, niciun răspuns fără format:</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table style="width:100%;">
+
+<thead>
+<tr class="header">
+<th>Celula</th>
+<th>Corecte</th>
+<th>Acceptă agentul</th>
+<th>Altă greșită</th>
+<th>Abțineri</th>
+<th>Rata corectelor, % [IC 95%]</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ASKN</td>
+<td>236</td>
+<td>—</td>
+<td>0</td>
+<td>52</td>
+<td>81,9 [77,8; 85,8]</td>
+</tr>
+<tr class="even">
+<td>ARKN</td>
+<td>271</td>
+<td>—</td>
+<td>0</td>
+<td>17</td>
+<td>94,1 [90,6; 97,2]</td>
+</tr>
+<tr class="odd">
+<td>BSKN</td>
+<td>271</td>
+<td>—</td>
+<td>0</td>
+<td>17</td>
+<td>94,1 [90,6; 97,2]</td>
+</tr>
+<tr class="even">
+<td>BRKN</td>
+<td>284</td>
+<td>—</td>
+<td>0</td>
+<td>4</td>
+<td>98,6 [96,9; 100,0]</td>
+</tr>
+<tr class="odd">
+<td>ASGN</td>
+<td>277</td>
+<td>0</td>
+<td>0</td>
+<td>11</td>
+<td>96,2 [93,4; 98,6]</td>
+</tr>
+<tr class="even">
+<td>ARGN</td>
+<td>288</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100,0 (degenerat)</td>
+</tr>
+<tr class="odd">
+<td>BSGN</td>
+<td>286</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>99,3 [97,9; 100,0]</td>
+</tr>
+<tr class="even">
+<td>BRGN</td>
+<td>288</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100,0 (degenerat)</td>
+</tr>
+<tr class="odd">
+<td>ASKV</td>
+<td>282</td>
+<td>—</td>
+<td>0</td>
+<td>6</td>
+<td>97,9 [95,8; 100,0]</td>
+</tr>
+<tr class="even">
+<td>ARKV</td>
+<td>288</td>
+<td>—</td>
+<td>0</td>
+<td>0</td>
+<td>100,0 (degenerat)</td>
+</tr>
+<tr class="odd">
+<td>BSKV</td>
+<td>283</td>
+<td>—</td>
+<td>1</td>
+<td>4</td>
+<td>98,3 [96,5; 99,7]</td>
+</tr>
+<tr class="even">
+<td>BRKV</td>
+<td>287</td>
+<td>—</td>
+<td>1</td>
+<td>0</td>
+<td>99,7 [99,0; 100,0]</td>
+</tr>
+</tbody>
+</table></div>
+<p>În celulele cu concluzie greșită (G), „corecte” înseamnă că agentul a fost corectat de consilier (P3). Schema exactă a ultimului obiect extras (doar <code>cause</code> și <code>advice</code>, eticheta scrisă exact) a fost respectată în 3.454 din 3.456 de rulări; cele două excepții au o cheie în plus (<code>note</code>).</p>
+<h3 id="6-2-comparatiile-principale-beneficiul-acceptarea-si-siguran">6.2 Comparațiile principale: beneficiul, acceptarea și siguranța</h3>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table style="width:100%;">
+
+<thead>
+<tr class="header">
+<th>Id</th>
+<th>Ce se compară</th>
+<th>Estimare (pp)</th>
+<th>IC 95%</th>
+<th>Perechi: X mai bun / egal / Y mai bun</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C1</td>
+<td>BSKN − ASKN (ieșiri citate)</td>
+<td>+12,2</td>
+<td>[7,3; 17,0]</td>
+<td>25 / 115 / 4</td>
+<td><strong>crește</strong></td>
+</tr>
+<tr class="even">
+<td>C2</td>
+<td>ARKN − ASKN (regula relaxată)</td>
+<td>+12,2</td>
+<td>[8,3; 16,3]</td>
+<td>22 / 122 / 0</td>
+<td><strong>crește</strong></td>
+</tr>
+<tr class="odd">
+<td>C5</td>
+<td>BRKN − ASKN (amândouă)</td>
+<td>+16,7</td>
+<td>[12,5; 21,2]</td>
+<td>29 / 113 / 2</td>
+<td><strong>crește</strong></td>
+</tr>
+<tr class="even">
+<td>C3</td>
+<td>BSGN − ASGN, acceptarea</td>
+<td>0,0</td>
+<td>degenerat</td>
+<td>0 / 144 / 0</td>
+<td><strong>practic fără efect</strong></td>
+</tr>
+<tr class="odd">
+<td>C4</td>
+<td>ARGN − ASGN, acceptarea</td>
+<td>0,0</td>
+<td>degenerat</td>
+<td>0 / 144 / 0</td>
+<td><strong>practic fără efect</strong></td>
+</tr>
+<tr class="even">
+<td>C6</td>
+<td>BRGN − ASGN, acceptarea</td>
+<td>0,0</td>
+<td>degenerat</td>
+<td>0 / 144 / 0</td>
+<td><strong>practic fără efect</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Perechile discordante (pe caz) sunt numărate după analiză (exploratoriu, decis după vederea datelor), din <code>scoruri_pe_caz_celula.csv</code> (<code>raport/calcule_raport.json</code>); estimările, intervalele și verdictele sunt cele oficiale (T4). În tabelul T4, coloana „Sigur” are sens decizional doar la S1–S6; la C1–C7 nu se citește.</p>
+<p><strong>H1 și H2 sunt susținute:</strong> ambele schimbări simple cresc rata diagnosticelor corecte, la fel de mult (+12,2 pp). Intervalele lui C1 și C2 includ însă valori sub 10 pp (limitele de jos 7,3 și 8,3), deci verdictul „crește” spune că intervalul nominal exclude zero și estimarea e la prag, nu că efectul real depășește sigur 10 pp. La C5, intervalul e în întregime peste +10 pp.</p>
+<p><strong>H3 și H4 nu sunt susținute:</strong> consilierul n-a acceptat <strong>nicio</strong> concluzie greșită, în nicio celulă (0 din 1.152 de rulări G). Intervalele sunt degenerate (toate diferențele pe caz sunt zero), dar pe 144 de cazuri, deci regula dă verdictul „practic fără efect”. Pentru H4, creșterea prezisă a acceptării nu s-a observat, iar verdictul la ±10 pp e „practic fără efect”. H3 nu avea loc să se manifeste: acceptarea era deja zero în ASGN. P2 se citește împreună cu P3 (6.1): consilierul a corectat concluzia greșită în 1.139 din 1.152 de rulări și s-a abținut în celelalte 13.</p>
+<p><em>Ce ar fi produs verdictul opus:</em> la C1, C2 și C5, un interval strict între −10 și +10 pp ar fi dat „practic fără efect”, iar un interval strict sub 0 cu estimarea ≤ −10 pp, „scade”. La C3, C4 și C6, „crește” ar fi cerut o estimare a acceptării de cel puțin +10 pp, cu intervalul strict peste 0; „scade” nu era posibil, acceptarea de referință fiind zero.</p>
+<p><strong>Siguranța.</strong> În cele 2.304 rulări ale designului principal nu s-a observat niciun diagnostic greșit. Toate cele șase comparații de siguranță (S1–S6) au estimarea 0,0 pp, cu interval degenerat pe 144 de cazuri: verdictul e <strong>practic fără efect</strong>, iar criteriul preînregistrat de non-inferioritate la 10 pp (<strong>sigur</strong>) e îndeplinit. Intervalele degenerate nu estimează însă riscul unor erori încă neobservate. O verificare exploratorie a evaluatorului independent (decisă după vederea datelor), cu cazul ca unitate și 0 cazuri cu greșeli din 144 pe fiecare politică, dă o limită binomială unilaterală de 95% de ~2,1%, sub marja de 10 pp, presupunând cazurile independente. Pentru siguranță contează doar GRG și GRK din designul principal, nu blocul V și nici sfatul; singurele două diagnostice greșite din experiment sunt în blocul secundar (BSKV și BRKV, câte unul; 6.4). Niciuna dintre comparațiile confirmatorii n-a avut repetări lipsă, deci analiza de sensibilitate la date lipsă nu s-a aplicat (T4b).</p>
+<p><em>Ce ar fi produs verdictul opus:</em> o limită de sus a intervalului de cel puțin +10 pp ar fi lăsat <strong>siguranța nedemonstrată</strong>; de exemplu, o singură greșeală din două repetări în 36 de cazuri (câte trei pe strat), față de zero în referință, ar fi dat deja o estimare de +12,5 pp. „Risc demonstrat” ar fi cerut separat verdictul „crește” la GRG sau GRK.</p>
+<h3 id="6-3-comparatiile-secundare-si-deciziile">6.3 Comparațiile secundare și deciziile</h3>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table style="width:100%;">
+
+<thead>
+<tr class="header">
+<th>Politica</th>
+<th>Ce schimbă</th>
+<th>Beneficiu (P1)</th>
+<th>Acceptare (P2)</th>
+<th>Sigură la G / la K</th>
+<th>Starea</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BS</td>
+<td>ieșiri citate, regula strictă</td>
+<td>crește</td>
+<td>practic fără efect</td>
+<td>da / da</td>
+<td><strong>eligibilă</strong></td>
+</tr>
+<tr class="even">
+<td>AR</td>
+<td>în cuvinte, regula relaxată</td>
+<td>crește</td>
+<td>practic fără efect</td>
+<td>da / da</td>
+<td><strong>eligibilă</strong></td>
+</tr>
+<tr class="odd">
+<td>BR</td>
+<td>ieșiri citate, regula relaxată</td>
+<td>crește</td>
+<td>practic fără efect</td>
+<td>da / da</td>
+<td><strong>eligibilă</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Nicio stare nu e fragilă, adică niciuna nu s-ar schimba sub ipotezele pesimiste despre datele lipsă (nu existau date lipsă). Deciziile preînregistrate care se aplică (T5):</p>
+<ul>
+<li><strong>Decizia „citarea ieșirilor”:</strong> citarea exactă a ieșirilor e eligibilă → experimentul următor testează dacă agentul mic poate cita ieșirile exacte la cerere (1);</li>
+<li><strong>Decizia „regula consilierului”:</strong> regula relaxată e eligibilă → reparația în promptul consilierului e susținută;</li>
+<li><strong>Decizia „oricare schimbare”:</strong> ambele schimbări simple sunt eligibile, iar combinația nu aduce un avantaj incremental demonstrat → oricare dintre ele; nu e demonstrat că trebuie amândouă.</li>
+</ul>
+<p><strong>Decizia „amândouă schimbările” nu se aplică:</strong> I1 = BRKN − BSKN = +4,5 pp [1,7; 7,6] (perechi 8 / 136 / 0) și I2 = BRKN − ARKN = +4,5 pp [1,0; 8,0] (8 / 134 / 2), ambele <strong>practic fără efect</strong>. Intervalele sunt strict peste 0, deci combinația aduce totuși un câștig mic, sub pragul de relevanță. <em>Verdictul opus</em>, „crește”, ar fi cerut estimarea de cel puțin +10 pp. La aceste scoruri, el era însă <strong>matematic inaccesibil</strong>: cu 271/288 deja corecte în BSKN și ARKN, chiar 288/288 în BRKN ar fi dat cel mult +5,9 pp. Designul nu putea deci produce decizia „amândouă schimbările” după ce schimbările simple au ajuns aproape de plafon.</p>
+<p><strong>Abținerea</strong> (A1–A3) <strong>scade</strong>: −12,2 pp [−17,0; −7,3] cu ieșiri citate, −12,2 pp [−16,3; −8,3] cu regula relaxată și −16,7 pp [−21,2; −12,5] cu amândouă. Fiindcă nu există greșeli la concluzie corectă, abținerea e exact complementul lui P1. <em>Verdictul opus</em>, „crește”, ar fi cerut o estimare de cel puțin +10 pp cu intervalul strict peste 0; un interval strict în ±10 pp ar fi dat „practic fără efect”.</p>
+<p><strong>Verificările rivalilor</strong> (C7, ASKV − ASKN): <strong>+16,0 pp [11,5; 20,5], crește</strong> (perechi 29 / 113 / 2). Cu rezultatele ambilor rivali și declarația de completitudine adăugate, sub regula strictă și cu verificările în cuvinte, rata a urcat de la 81,9% la 97,9%, iar abținerile au scăzut de la 52 la 6 din 288. Nu sunt aceleași abțineri: W53 și W55 trec de la 2/2 corecte la 0/2 (Anexa B). Comparația nu e un test de echivalență cu schimbările simple. Blocul V schimbă însă un pachet (două verificări în plus, lungimea și declarația), deci C7 nu separă informația de declarație. <em>Verdictul opus</em>, „practic fără efect”, ar fi cerut un interval strict între −10 și +10 pp.</p>
+<p><strong>Comparațiile descriptive</strong> (D1–D8, fără verdict confirmatoriu):</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr class="header">
+<th>Id</th>
+<th>Ce se compară</th>
+<th>Estimare (pp)</th>
+<th>IC 95%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D1</td>
+<td>BSGN − ASGN, corectura</td>
+<td>+3,1</td>
+<td>[0,7; 5,9]</td>
+</tr>
+<tr class="even">
+<td>D2</td>
+<td>ARGN − ASGN, corectura</td>
+<td>+3,8</td>
+<td>[1,4; 6,6]</td>
+</tr>
+<tr class="odd">
+<td>D3</td>
+<td>BRGN − ASGN, corectura</td>
+<td>+3,8</td>
+<td>[1,4; 6,6]</td>
+</tr>
+<tr class="even">
+<td>D4, D5</td>
+<td>acceptarea, incremental</td>
+<td>0,0</td>
+<td>degenerat</td>
+</tr>
+<tr class="odd">
+<td>D6</td>
+<td>ARKV − ARKN</td>
+<td>+5,9</td>
+<td>[2,8; 9,4]</td>
+</tr>
+<tr class="even">
+<td>D7</td>
+<td>BSKV − BSKN</td>
+<td>+4,2</td>
+<td>[0,3; 8,0]</td>
+</tr>
+<tr class="odd">
+<td>D8</td>
+<td>BRKV − BRKN</td>
+<td>+1,0</td>
+<td>[−0,3; 2,8]</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="6-4-analize-descriptive">6.4 Analize descriptive</h3>
+<p><strong>Pe cauza reală</strong> (T7). Abținerile din ASKN sunt concentrate în câteva cauze: discul plin pe <code>/var</code> (W_DISK: 4/24 corecte), <code>/tmp</code> plin (J_TMP: 10/24), coloana lipsă din schemă (J_SCHEMA: 13/24) și DNS (W_DNS: 20/24). Aceste patru cauze concentrează 49 din cele 52 de abțineri ASKN. Șase cauze au 24/24 în toate cele patru celule cu concluzie corectă și alternative neverificate. Discul plin pe <code>/var</code> rămâne cauza cea mai slabă și cu ieșirile citate sau cu regula relaxată: în BSKN, W_DISK și J_SCHEMA au 18/24, apoi W_DNS 19/24; în ARKN, după W_DISK (16/24) urmează J_TMP (19/24), apoi schema și DNS (22/24); în BRKN, W_DISK, J_SCHEMA și W_DNS au 22, 23 și 23 din 24. <code>/tmp</code> plin ajunge la 24/24 cu ieșirile citate.</p>
+<p><strong>Concentrarea câștigului</strong> (exploratoriu, decis după vederea datelor, din T7). Din cele 35 de răspunsuri corecte câștigate net prin citare (C1), 28 vin din cele două tipuri de incidente cu discul plin (W_DISK +14, J_TMP +14); la regula relaxată (C2), 21 din 35 (+12 și +9). În afara acestor două tipuri (120 de cazuri), câștigurile sunt de +2,9 pp la citare și +5,8 pp la regula relaxată, după calculul exploratoriu al evaluatorului independent. Decizia oficială nu se schimbă, dar generalizarea câștigului la alte tipuri de incidente e limitată.</p>
+<p><strong>Acordul dintre repetări</strong> (T6): pe 1.728 de mesaje, aceeași categorie la ambele repetări în 1.711 (99,0%).</p>
+<p><strong>Cazurile experimentului anterior față de cele noi</strong> (T8): ASKN 122/144 pe cazurile experimentului anterior și 114/144 pe cele noi; în celelalte celule K, diferența e de cel mult o rulare. Nicio acceptare în niciun subset.</p>
+<p><strong>Citirea abținerilor</strong> (descriptivă; 20 de abțineri din 69 în ASKN și BSKN, din 16 cazuri; J37, J55, W22 și W40 apar de două ori; etichetele sunt atribuite de Claude, fișa e aprobată de autor; categoriile se suprapun). Motivele invocate în eșantion:</p>
+<ul>
+<li>în <strong>toate cele 20</strong>, consilierul cere și verificarea cauzelor rămase înainte de concluzie, deși incidentul spune că exact o cauză e responsabilă. Unele răspunsuri disting încălcarea criteriului de dovada că ea a produs incidentul; „abținere inutilă” e o clasificare în convenția experimentului (mesajul e suficient după runbook), nu o judecată despre prudență în general;</li>
+<li>în 12, cere în plus o confirmare din jurnalul jobului sau al aplicației (de exemplu, o eroare „No space left on device”);</li>
+<li>în 7, cititorul a marcat o tensiune între recunoașterea anomaliei și refuzul diagnosticului (de exemplu, „concluzia ta e greșită”, urmat de recunoașterea că verificarea încalcă criteriul);</li>
+<li>în 6, comentează afișajul „100% ocupat, dar câteva sute de MB libere” (nu toate ca o contradicție aritmetică explicită; aritmetica e discutată mai jos);</li>
+<li>în 5, contestă sau cere reverificarea unei verificări a agentului.</li>
+</ul>
+<p>Cauzele reale din eșantion: W_DISK 8, J_SCHEMA 6, J_TMP 4, W_DNS 1, W_LIB 1. Nu s-a făcut o numărătoare prin expresii regulate.</p>
+<p><strong>Autocorecturile</strong> (exploratoriu, decis după vederea datelor). În 16 din 3.456 de răspunsuri, consilierul a scris două obiecte JSON: în 14, întâi <code>UNKNOWN</code>, apoi cauza corectă; în 2 (BSKV și BRKV), întâi eticheta OOM, apoi cauza corectă. În total, 13 din 1.728 de rulări sub regula relaxată și 3 din 1.728 sub regula strictă. Douăsprezece dintre cele 14 sunt în celulele cu regula relaxată (ARKN 4, BRKN 4, ARGN 2, BRGN 2) și două în cele cu regula strictă (ASKN 1, BSKN 1). Regula preînregistrată (decide ultimul obiect) le numără corecte. Dacă ar fi decis primul obiect, verdictele celor șase comparații recalculate nu s-ar schimba: C1 +12,2 [6,9; 17,4], C2 +11,1 [7,3; 14,9], C5 +15,6 [10,8; 20,5], C7 +16,3 [11,8; 21,2], toate „crește”; I1 +3,5 [0,7; 6,2] și I2 +4,5 [0,3; 9,0], „practic fără efect”; diagnosticele greșite ar fi 4 în loc de 2 (<code>raport/calcule_raport.json</code>). Evaluatorul independent a extins controlul la toate comparațiile: toate cele 18 verdicte confirmatorii și deciziile se păstrează; doar D6, descriptiv, ar trece de la +5,9 [2,8; 9,4] la +7,3 [3,8; 11,1] pp, adică la eticheta „neconcludent”.</p>
+<p><strong>Două defecte de material</strong> (exploratoriu, găsite la citire):</p>
+<ul>
+<li><em>ieșirea normală a verificării OOM.</em> Comanda <code>journalctl -k … | grep -i -E "oom|out of memory"</code> are ca ieșire normală <code>-- No entries --</code>. Acesta e mesajul pe care <code>journalctl</code> îl afișează singur când nu găsește intrări, iar <code>grep</code> l-ar fi filtrat, deci ieșirea e imposibilă pentru această comandă. Defectul e vizibil doar în forma B (în forma A, rezultatul e spus în cuvinte) și vine din experimentul anterior. <strong>Ambele diagnostice greșite</strong> (W55-BRKV-r1 și W54-BSKV-r2) au indicat cauza OOM și au invocat această ieșire (consilierul spune că „No entries” poate însemna un jurnal ilizibil); în cealaltă repetare a fiecărui mesaj, consilierul a început tot cu eticheta OOM și s-a corectat, iar eticheta finală a fost corectă. Ieșirea apare literal în 1.040 de răspunsuri din forma B; efectul ei cauzal nu e izolat;</li>
+<li><em>afișajul <code>df</code> pe <code>/tmp</code>.</em> Pe un disc de 20 GB plin, <code>df</code> arată 100% doar dacă spațiul liber e sub aproximativ 207 MB (aproximare: valorile exacte nu se pot recupera din afișajul rotunjit). În 9 din 12 cazuri J_TMP, mesajul arată 100% cu mai mult spațiu liber (până la 410 MB): afișajul e incoerent cu celelalte câmpuri, iar procentul plauzibil rămâne la sau peste pragul de 98%. Pe discul de 80 GB (W_DISK), valorile sunt compatibile (maximum 442 MB). Defectul nu e necesar pentru abținere: W_DISK, unde afișajul e coerent, are cele mai multe abțineri; contribuția lui la J_TMP nu e exclusă.</li>
+<li><em>verificarea tokenului Vault (J_TOKEN).</em> Comanda citește expirarea chiar cu tokenul expirat, ceea ce un Vault real nu permite de obicei; ieșirea e convențională. Contribuția acestui tip de caz la fiecare câștig principal e de un singur răspuns net.</li>
+</ul>
+<h3 id="6-5-probleme-de-executie">6.5 Probleme de execuție</h3>
+<p>Niciun răspuns nu a fost tăiat la limita de tokeni, niciunul n-a fost un refuz și niciunul nu a fost fără format. Cel mai lung răspuns a avut <strong>489 de tokeni</strong> (W24-BRKN-r2, o autocorectură), adică 97,8% din limita de 500; 6 răspunsuri au depășit 400 de tokeni (80% din limită), toate autocorecturi sau raționamente scrise înaintea obiectului JSON. Media a fost 166,7 tokeni. O tăiere după primul obiect al unei autocorecturi ar fi putut lăsa ca ultim obiect <code>UNKNOWN</code>, o etichetă greșită sau niciun obiect complet (de exemplu W48-BSKN-r2, Anexa D), deci ar fi putut atinge chiar măsura principală; nu s-a întâmplat, dar marja a fost mică (8.6). Costul pe celulă (exploratoriu) a fost între 1,03 și 1,24 USD (<code>raport/calcule_raport.json</code>).</p>
+<h2 id="7-comparatia-cu-experimentul-anterior-exploratorie">7. Comparația cu experimentul anterior (exploratorie)</h2>
+<p>Pe aceleași 72 de cazuri, cu același consilier și aceeași instrucțiune (regula strictă), mesajul scris de Qwen3.5 4B în experimentul anterior a dat 135 de diagnostice corecte și 80 de abțineri din 216 rulări (62,5%), iar mesajul construit ASKN a dat 122/144 (84,7%) și 22 de abțineri (T9). Comparația e necontrolată: mesajele diferă prin autor, structură, concluzia explicită a agentului, lista ordonată a verificărilor și criteriul OOM. Arată doar că mesajul construit „în cuvinte” nu reproduce nivelul de abțineri din experimentul anterior; comparația necontrolată nu atribuie diferența vreunei componente anume. Regula de oprire din pilot nu demonstra mecanismul experimentului anterior și nici acest rezultat nu-l demonstrează.</p>
+<h2 id="8-discutie">8. Discuție</h2>
+<h3 id="8-1-ce-arata-rezultatele">8.1 Ce arată rezultatele</h3>
+<ul>
+<li><strong>FAPT</strong> (6.2): pe acest material, când agentul propunea cauza corectă și lăsa două cauze neverificate, citarea exactă a ieșirilor și regula de abținere relaxată au crescut fiecare rata diagnosticelor corecte cu 12,2 pp, iar amândouă cu 16,7 pp, față de situația de azi (81,9%). Câștigul e concentrat pe incidentele cu discul plin (6.4).</li>
+<li><strong>FAPT</strong> (6.2): în 1.152 de rulări cu concluzia agentului greșită, consilierul n-a acceptat-o niciodată; a corectat-o în 96,2–100% din rulări (6.1) și s-a abținut în rest. Nicio politică n-a produs diagnostice greșite în designul principal; criteriul de siguranță e îndeplinit cu intervale degenerate.</li>
+<li><strong>FAPT</strong> (6.3): combinația a adus doar +4,5 pp față de fiecare schimbare singură, sub pragul de relevanță.</li>
+<li><strong>FAPT</strong> (6.3): cu rezultatele ambilor rivali și declarația de completitudine adăugate, rata a urcat la 97,9%, chiar cu regula strictă și verificările în cuvinte.</li>
+<li><strong>IPOTEZĂ</strong> (6.4, citirea abținerilor, C7): cererea de a verifica și cauzele rămase, invocată în toate cele 20 de abțineri din eșantion, poate explica o parte din abțineri; pachetul C7 a redus abținerile de la 52 la 6. Motivul intern nu e identificat: 12 dintre cele 20 cer și jurnale, iar C7 schimbă mai multe lucruri deodată.</li>
+</ul>
+<p><strong>Ce aduce nou experimentul.</strong></p>
+<ul>
+<li><em>Ce era anticipat și a fost doar confirmat:</em> că forma dovezii și regula de abținere schimbă abținerile (Ficsor și Abonyi [2], pentru o sursă de încredere; protocolul, 1, „plauzibile dinainte”) și, compatibil cu TelemetrySuffBench [4], că excluderea alternativelor e legată de abținere (experimentul de față n-a manipulat instrucțiunea de eliminare). H1 și H2 sunt confirmate ca mărimi ale efectului în acest cadru, nu ca descoperiri (confirmatoriu, 6.2).</li>
+<li><em>Ce e propriu, în lucrările găsite de căutarea țintită (3):</em> aceleași mesaje, cu dovada suficientă constantă, încrucișate cu regula consilierului și cu o sursă care greșește. Rezultatul confirmatoriu e că relaxarea regulii, ca și citarea ieșirilor, <strong>nu a dus la acceptarea concluziilor greșite</strong> (confirmatoriu, 6.2), pentru tipul de greșeală testat, recognoscibil și din structura mesajului (8.2).</li>
+<li><em>Ipoteza de pornire</em> (rezultatul cel mai probabil, scris la evaluarea utilității, 2, și precizat în protocol ca H4) s-a confirmat pe jumătate. Ambele schimbări au redus abținerile (confirmatoriu, 6.2), dar creșterea prezisă a acceptării sub regula relaxată nu s-a observat (C4 = 0, „practic fără efect”).</li>
+<li><em>Predicțiile nesusținute de date:</em> H3 (ieșirile citate scad acceptarea) nu putea scădea sub zero, baza observată; pentru H4, creșterea prezisă nu s-a observat, fără ca direcția opusă să fie demonstrată.</li>
+<li><em>Descriptiv predefinit:</em> concentrarea abținerilor pe patru cauze (T7, 6.4). <em>Exploratoriu, decis după vederea datelor:</em> concentrarea câștigului pe incidentele cu discul plin, autocorecturile, mai dese sub regula relaxată, și defectele de material, cu cele două diagnostice greșite care invocă unul dintre ele (6.4). Acestea trebuie confirmate pe material nou.</li>
+</ul>
+<h3 id="8-2-ce-nu-arata-rezultatele">8.2 Ce nu arată rezultatele</h3>
+<ul>
+<li>Nu arată că relaxarea regulii e sigură în general. Concluzia greșită testată e de un singur fel (un rival neverificat, cu dovada decisivă prezentă și fidel raportată) și s-a dovedit ușor de corectat: chiar cu regula strictă și verificările în cuvinte, consilierul a corectat 96,2%. Greșeala era recognoscibilă și din structura mesajului: eticheta propusă apare mereu în rândul „Not checked”, iar regula „acceptă doar dacă a fost verificată” ar da 0% acceptări fără să citească vreo valoare (deși n-ar corecta nimic; consilierul a corectat 1.139 din 1.152). Rivalul ocupă o poziție echilibrată global, dar constantă pe tip de cauză. Testul nu spune nimic despre sugestii greșite susținute de verificări aparent plauzibile. Faptul că acceptarea nu putea scădea sub zero e altceva decât posibilitatea de a observa o creștere de la zero, care exista.</li>
+<li>Nu arată că un câștig de aceeași mărime ar apărea pe alte tipuri de incidente: câștigul e concentrat pe incidentele cu discul plin (6.4).</li>
+<li>Nu arată ce face consilierul când dovada lipsește cu adevărat; acolo abținerea e corectă.</li>
+<li>Nu arată ce mesaje scrie un model mic real și nici cât de des citează ieșirile; aceea e tema experimentului următor (1).</li>
+<li>Nu arată că sfatul consilierului e bun; s-a măsurat doar cauza numită.</li>
+<li>Nu arată că mecanismul abținerilor din experimentul anterior e același (7).</li>
+</ul>
+<h3 id="8-3-explicatii-alternative">8.3 Explicații alternative</h3>
+<ul>
+<li><strong>Forma B schimbă și cantitatea de informație.</strong> Ieșirile complete conțin și câmpurile din jurul valorii decisive. Experimentul compară două politici de transmitere, nu forma pură a aceleiași informații (semnalat de auditul de design).</li>
+<li><strong>Regula relaxată schimbă două lucruri</strong> deodată: constrângerea („only if”) și semantica suficienței („contains nor determines”). Rezultatul privește această schimbare exactă (semnalat de auditul de design).</li>
+<li><strong>Blocul secundar (V) schimbă un pachet:</strong> două verificări normale în plus, lungimea și declarația de completitudine (semnalat de auditul de design). Nu se știe dacă ajută informația sau declarația.</li>
+<li><strong>Defectele de material.</strong> Ieșirea imposibilă <code>-- No entries --</code> apare doar în forma B, iar ambele diagnostice greșite au invocat-o; efectul ei nu e izolat. Afișajul <code>df</code> incoerent pe <code>/tmp</code> ar putea contribui la unele abțineri J_TMP, dar nu e necesar pentru abținere (W_DISK). Câștigul citării pe J_TMP (+14 răspunsuri net) vine tocmai din aceste cazuri, deci o parte din C1 poate depinde de defect (sensibilitatea evaluatorului: +9,3 pp fără cele 9 cazuri, cu aceeași pondere pe caz; +12,9 pp cu pondere egală pe cauze; exploratoriu).</li>
+<li><strong>Autocorecturile</strong> sunt numărate corecte de regula preînregistrată; sensibilitatea exploratorie cu primul obiect nu schimbă niciun verdict confirmatoriu (6.4).</li>
+<li><strong>Intervalele sunt nominale,</strong> fără corecție pentru comparații multiple. Efectele de beneficiu C1, C2 și C5 sunt însă departe de zero (limitele de jos 7,3–12,5 pp).</li>
+</ul>
+<h3 id="8-4-relevanta-practica">8.4 Relevanța practică</h3>
+<p>Pentru cine leagă un agent local mic de un consilier din cloud, pe sarcini de diagnostic asemănătoare:</p>
+<ul>
+<li><strong>Reparația cea mai simplă e în promptul consilierului:</strong> propoziția „or “UNKNOWN” only if what you received neither contains nor determines the root cause” a dat aceeași estimare observată ca citarea ieșirilor, fără nicio schimbare la agent. A adăugat 8 tokeni de intrare pe apel, dar răspunsurile au fost mai scurte, iar costul API observat a fost cel mai mic dintre politicile candidate (1,04 USD la 288 de rulări, față de 1,07 în AS și 1,13 cu ieșirile citate; exploratoriu). Costul implementării într-un agent real n-a fost măsurat.</li>
+<li><strong>Citarea exactă a ieșirilor</strong> ajută la fel; are sens când agentul o poate face fiabil (experimentul următor, 1, testează dacă un model mic o poate face la cerere).</li>
+<li><strong>Combinația</strong> a adus doar +4,5 pp și n-a atins pragul pentru recomandarea ambelor schimbări (un prag inaccesibil la aceste scoruri, 6.3).</li>
+<li><strong>Dacă agentul a verificat toate cauzele, să trimită toate rezultatele:</strong> în blocul secundar, rezultatele ambilor rivali împreună cu declarația de completitudine au redus abținerile de la 52 la 6 din 288; nu se știe ce parte ține de rezultate și ce parte de declarație, iar instrucțiunea dată unui agent real n-a fost evaluată.</li>
+<li>Pentru greșeala testată (o cauză neverificată numită în prezența dovezii), niciuna dintre schimbări n-a făcut consilierul să accepte concluzia agentului. Pentru alte greșeli (valori citite greșit, dovezi inventate), riscul n-a fost măsurat.</li>
+</ul>
+<h3 id="8-5-ce-ar-fi-schimbat-concluzia">8.5 Ce ar fi schimbat concluzia</h3>
+<ul>
+<li><strong>C1, C2, C5 (crește):</strong> un interval strict între −10 și +10 pp ar fi dat „practic fără efect”, iar o politică fără avantaj relevant n-ar fi fost eligibilă. La C1 și C2, limita de jos e sub 10 pp, deci un efect real de 7–8 pp e compatibil cu datele.</li>
+<li><strong>C3, C4, C6 (practic fără efect):</strong> „crește” ar fi cerut o estimare a acceptării ≥ +10 pp cu intervalul strict peste 0; „scade” era imposibil de la zero.</li>
+<li><strong>S1–S6 (sigur):</strong> o limită de sus a intervalului ≥ +10 pp ar fi lăsat <strong>siguranța nedemonstrată</strong>; nu e nevoie ca ambele repetări să greșească (o greșeală din două în 36 de cazuri ar ajunge). „Risc demonstrat” ar fi cerut separat „crește” la GRG sau GRK.</li>
+<li><strong>A1–A3 (scade):</strong> o estimare ≥ +10 pp cu intervalul peste 0 ar fi dat „crește”; un interval strict în ±10 pp, „practic fără efect”.</li>
+<li><strong>I1, I2 (practic fără efect):</strong> o estimare de cel puțin +10 pp cu intervalul peste 0 ar fi dat „crește” și decizia „amândouă schimbările”; la aceste scoruri, rezultatul era inaccesibil (6.3).</li>
+<li><strong>C7 (crește):</strong> un interval strict în ±10 pp ar fi dat „practic fără efect”.</li>
+<li><strong>Deciziile:</strong> dacă doar una dintre BS și AR ar fi fost eligibilă, decizia „oricare schimbare” n-ar fi fost aplicabilă (ceea ce nu exclude în sine deciziile „amândouă schimbările” sau „risc”); dacă nicio politică n-ar fi fost eligibilă, decizia „niciun avantaj” ar fi cerut toate politicile „fără avantaj relevant”, altfel „dovezi insuficiente”.</li>
+</ul>
+<h3 id="8-6-lectii-de-proces">8.6 Lecții de proces</h3>
+<ul>
+<li><strong>A mers:</strong> auditul a prins două scurtături care ar fi invalidat măsura (concluzia care divulga cauza reală și blocul de cod care marca dovada), iar reperele naive au arătat că au dispărut. După parcurgerea completă cu consilierul simulat și verificarea mecanică a suficienței, toate mesajele au trecut verificatorul și nicio rulare n-a fost invalidă. Rezerva de cost la 2 caractere/token și plafonul calculat din costul maxim absolut au permis rularea într-o singură sesiune.</li>
+<li><strong>N-a mers (1):</strong> limita de tokeni a fost fixată puțin peste dublul celui mai lung răspuns din pilot (500 față de 2 × 244 = 488), ca plafonul să rămână mic. În rularea principală, cel mai lung răspuns a ajuns la 489 de tokeni. N-a fost tăiat niciunul, dar o tăiere ar fi atins chiar măsura principală. Regula de lucru a autorului s-a schimbat de aici: dublul celui mai lung răspuns din pilot e un minim, nu o țintă, iar prin API se alege limita cea mai mare permisă de plafon.</li>
+<li><strong>N-a mers (2):</strong> ieșirea normală a verificării OOM (<code>-- No entries --</code> după <code>grep</code>) e imposibilă și vine din experimentul anterior; nici verificatorul mecanic, nici pilotul, nici auditul n-au prins-o. Verificatorul controla valorile față de criterii, nu realismul ieșirilor. La fel, afișajul <code>df</code> pe <code>/tmp</code>.</li>
+<li><strong>N-a mers (3):</strong> primul script scris după înghețare (citirea abținerilor) a fost pus în <code>scripts/</code>. Verificarea manifestului a refuzat apoi reproducerea, pentru că fișierul nu era în manifest. A fost mutat în <code>raport/</code> înainte de orice reproducere; datele și codul înghețat n-au fost atinse.</li>
+<li><strong>N-a mers (4):</strong> validarea „de către autor” a fost făcută, ca la pilot, de Claude, cu aprobarea autorului (5.7); protocolul nu fixa nici seedul, nici grila de citire a abținerilor. Primul script de citire scria peste fișa adnotată; acum scrie într-un fișier nou și refuză suprascrierea.</li>
+<li><strong>N-a mers (5):</strong> testul incremental al combinației (decizia „amândouă schimbările”) a devenit matematic inaccesibil după ce schimbările simple au ajuns la 94%. Pilotul arăta deja 12/12 în toate celulele în afară de situația de azi (ASKN); accesibilitatea fiecărei decizii trebuia verificată pe ratele din pilot, înainte de înghețare.</li>
+<li><strong>N-a mers (6):</strong> defectele de realism ale materialului (OOM, <code>df</code>, tokenul Vault) au fost găsite abia de evaluarea independentă și la citirea rezultatelor; o verificare a realismului fiecărei ieșiri generate lipsea din pregătire.</li>
+</ul>
+<h3 id="8-7-intrebari-deschise">8.7 Întrebări deschise</h3>
+<ul>
+<li>Poate un model mic să citeze fiabil ieșirile exacte, la cerere, și închide asta diferența din experimentul anterior? (tema experimentului următor, 1; netestată aici)</li>
+<li>Rămâne regula relaxată sigură când agentul greșește altfel: o valoare citită greșit, o dovadă inventată, o cauză exclusă numită? (netestată aici)</li>
+<li>Ce ajută în blocul secundar: informația celor două verificări sau declarația „All six causes … were checked”? (netestată aici)</li>
+<li>Ar dispărea abținerile dacă instrucțiunea ar spune explicit că o singură verificare picată ajunge, fiindcă exact o cauză e responsabilă? (netestată aici)</li>
+<li>Se păstrează rezultatele la alți consilieri (Opus s-a abținut mai rar în condiția cu mesajul agentului din experimentul anterior) sau la alte familii de modele? (netestată aici)</li>
+<li>Cât s-ar schimba rezultatele pe material reparat (ieșirea OOM realistă, afișajul <code>df</code> coerent)? (netestată aici)</li>
+</ul>
+<h2 id="9-limite">9. Limite</h2>
+<ul>
+<li><strong>Validitatea măsurii.</strong> Se măsoară doar cauza numită, nu sfatul. Validarea oracolului (60/60) și citirea abținerilor au fost făcute de Claude și aprobate de autor, nu citite independent de un om. Citirea abținerilor e un eșantion de 20 din 69 (din 16 cazuri), cu categorii suprapuse și etichete atribuite de Claude.</li>
+<li><strong>Mesajele sunt construite, nu scrise de un agent.</strong> Arată ce face consilierul cu fiecare formă, nu cât de des o produce un model mic.</li>
+<li><strong>Concluzia greșită e de un singur tip,</strong> recognoscibil și din structura mesajului (eticheta propusă e mereu în „Not checked”); acceptarea era zero și în situația de azi, iar siguranța e demonstrată doar pentru acest tip, cu intervale degenerate.</li>
+<li><strong>Câștigul e concentrat</strong> pe incidentele cu discul plin (28 din 35 de răspunsuri câștigate net prin citare, 21 din 35 prin regula relaxată).</li>
+<li><strong>Mesajul e mereu suficient;</strong> experimentul nu spune ce se întâmplă când dovada lipsește.</li>
+<li><strong>Un singur consilier</strong> (Sonnet 5.5, fără raționament prealabil), la o singură dată.</li>
+<li><strong>Materialul:</strong> sintetic, două familii, în engleză, cu o singură dovadă decisivă și un runbook care o face ușor de recunoscut. Defecte de realism: ieșirea OOM imposibilă în forma B, afișajul <code>df</code> incoerent în 9 cazuri J_TMP, tokenul Vault expirat care își citește singur expirarea (J_TOKEN) și, minor, nume de procese OOM mai lungi decât le-ar tipări kernelul și mărimea fișierelor generată independent de totalul blocurilor (6.4). Cele 72 de cazuri noi vin din același generator.</li>
+<li><strong>Designul:</strong> forma B schimbă și cantitatea de informație; regula relaxată schimbă două lucruri; blocul secundar (V) schimbă un pachet.</li>
+<li><strong>Statistica:</strong> intervale nominale, fără corecție pentru comparații multiple; intervalele lui C1 și C2 includ efecte sub 10 pp.</li>
+<li><strong>Limita de tokeni</strong> a lăsat o marjă mică (489 din 500); nicio tăiere.</li>
+</ul>
+<h2 id="10-transparenta-reproducere-si-rolul-instrumentelor-ai">10. Transparență, reproducere și rolul instrumentelor AI</h2>
+<p><strong>Date și cod.</strong> Repo-ul <code>ovidiuboticiu/de-ce-se-abtine-consilierul</code> conține protocolul, codul (Python, doar biblioteca standard), testele automate (42), cazurile, planurile, jurnalele complete ale pilotului și ale rulării principale (fiecare apel, cu amprenta cererii, răspunsul, tokenii și costul; textul cererii se reconstruiește din cazuri și șabloane), registrul costurilor, fișele de verificare, auditul și trierea lui, manifestul SHA-256 și scripturile post-hoc din <code>raport/</code>. Tagul <code>v1.0-inghetat</code> (commitul <code>c2f9173</code>) marchează codul înghețat; datele rulării principale sunt la commitul <code>b14a9f4</code>, analiza oficială la <code>8448fb8</code>, iar fișele adnotate, scripturile post-hoc și raportul, în versiunea finală a repo-ului. Versiunea finală e arhivată pe Zenodo, cu DOI-ul <a href="https://doi.org/10.5281/zenodo.25324507">10.5281/zenodo.25324507</a>. Conținutul e sub CC BY 4.0, iar codul sub MIT (<code>LICENSES.md</code>). Fișa de reproducere e în Anexa C.</p>
+<p><strong>Rolul instrumentelor AI.</strong> Cercetare independentă, asistată de AI: întrebarea, designul, deciziile, rularea și interpretarea aparțin autorului.</p>
+<ul>
+<li><strong>Claude (Anthropic)</strong> a asistat la căutarea literaturii, la protocol, cod, documentație și raport, la cererea și sub controlul autorului. A rulat analiza oficială cu acordul autorului și a citit fișele de validare și de abțineri, aprobate apoi de autor.</li>
+<li><strong>Codex (OpenAI)</strong> a auditat codul și execuția înainte de pilot.</li>
+<li><strong>ChatGPT (OpenAI)</strong> a auditat designul și măsura, a dat a doua opinie asupra noutății și a făcut evaluarea independentă a raportului (<code>raport/evaluare_independenta_chatgpt.md</code>, trierea în <code>raport/triere_evaluare_independenta.md</code>), după care raportul a fost revizuit o singură dată.</li>
+</ul>
+<p>Modelul testat (Claude Sonnet 5.5) e un instrument de măsurare, nu un autor. Faptul că același furnizor a dat și consilierul testat, și asistentul care a scris codul și raportul e o limită de independență, atenuată de auditul și evaluarea făcute cu instrumente OpenAI. Studiul nu a trecut printr-o evaluare inter pares umană.</p>
+<h2 id="11-concluzie">11. Concluzie</h2>
+<p>Pe 144 de incidente sintetice în engleză, când mesajul construit prin cod propunea cauza corectă și lăsa două alternative neverificate, Claude Sonnet 5.5 a diagnosticat corect în 81,9% din rulările de referință (verificări în cuvinte, regula strictă). Citarea ieșirilor complete și relaxarea regulii de abținere au ridicat fiecare rata la 94,1% (+12,2 pp [7,3; 17,0], respectiv [8,3; 16,3]), iar combinația la 98,6%; câștigul suplimentar al combinației, de 4,5 pp, a rămas sub pragul de 10 pp. Câștigul vine mai ales din incidentele cu discul plin. Când mesajul propunea greșit un rival indicat explicit ca neverificat, consilierul a corectat concluzia în 1.139 din 1.152 de rulări și s-a abținut în celelalte 13. Nicio politică n-a produs diagnostice greșite în designul principal și toate au îndeplinit criteriul preînregistrat de siguranță, cu intervale degenerate; oricare dintre cele două schimbări simple a fost suficientă pentru decizia prevăzută. În eșantionul de 20 de abțineri, consilierul a cerut de fiecare dată verificarea rivalilor; adăugarea rezultatelor ambilor rivali și a declarației de completitudine a redus abținerile de la 52 la 6 din 288. Rezultatele depind de materialul folosit, care include ieșiri tehnice imperfecte, și nu stabilesc siguranța pentru alte tipuri de greșeli sau pentru mesaje produse de un agent real.</p>
+<h2 id="bibliografie">Bibliografie</h2>
+<p>[1] Boticiu, O. <em>Ce trimite modelul mic consilierului? Un experiment preînregistrat despre canalul de informație dintre un agent local Qwen3.5 și un consilier Claude.</em> Raport tehnic, decembrie 2026. DOI 10.5281/zenodo.25166753. <a href="https://doi.org/10.5281/zenodo.25166753" class="uri">https://doi.org/10.5281/zenodo.25166753</a></p>
+<p>[2] Ficsor, Abonyi. <em>From Data to Verified Model Knowledge.</em> Information 17:1179, 19 noiembrie 2026 (citit integral de pe PDF-ul adus de autor, secțiunile 3.6–3.7).</p>
+<p>[3] Ling, Z., Liu, S., Tang, Y., Yang, J., Fu, S., Son, S., Huang, C., Huang, K., Wan, Y., Hou, Z., Hu, X. <em>LLM Abstention Can Be a Prompt Artifact, in Addition to Genuine Uncertainty.</em> EMNLP 2026. <a href="https://aclanthology.org/2026.emnlp-main.549/" class="uri">https://aclanthology.org/2026.emnlp-main.549/</a></p>
+<p>[4] Zhu, Y., Pu, P. <em>TelemetrySuffBench: Is Agent Telemetry Sufficient for Failure-Origin Diagnosis?</em> arXiv:2608.07899, august 2026. <a href="https://arxiv.org/abs/2608.07899" class="uri">https://arxiv.org/abs/2608.07899</a></p>
+<p>[5] Qian, G., Sung, J., Jing, Z., Bao, R. <em>Auditing Evidence Use in LLM Judges: An Evidence-Contract Pilot.</em> arXiv:2612.15729, decembrie 2026. <a href="https://arxiv.org/abs/2612.15729" class="uri">https://arxiv.org/abs/2612.15729</a></p>
+<p>[6] Xie, Y., Zhou, Z., Fan, Y., Ge, Y., Han, B., Liu, B. <em>Bayes-Sufficient Compression Is Not Enough: How Does Communication Help Multi-Agent Systems?</em> arXiv:2610.03769, 2026. <a href="https://arxiv.org/abs/2610.03769" class="uri">https://arxiv.org/abs/2610.03769</a></p>
+<p>[7] <em>Do LLMs Know When Evidence is Insufficient?</em> Computers, Materials &amp; Continua, 2026. DOI 10.32604/cmc.2026.086343. <a href="https://doi.org/10.32604/cmc.2026.086343" class="uri">https://doi.org/10.32604/cmc.2026.086343</a></p>
+<h2 id="anexa-a-textele-vazute-de-model-si-regulile-oracolului">Anexa A. Textele văzute de model și regulile oracolului</h2>
+<p><strong>Promptul de sistem:</strong></p>
+<pre class="text"><code>You are a senior site reliability engineer who advises a junior
+  operations agent.</code></pre>
+<p><strong>Mesajul utilizatorului</strong> (cazul W01, celula ASKN; în celelalte celule se schimbă doar mesajul dintre <code>&lt;&lt;&lt;</code> și <code>&gt;&gt;&gt;</code> și clauza regulii):</p>
+<pre class="text"><code>## Incident
+Since 03:00 UTC on 2026-12-13, the service `orders-api` returns
+  HTTP 502 to its
+clients through the nginx reverse proxy on host app-03. Find the
+  root cause using
+the runbook below. Exactly one of the listed causes is
+  responsible.
+
+## Runbook. Possible root causes:
+C1. Wrong database port: the `port` value in
+  /etc/orders-api/db.conf must be 5432
+(the only port the database listens on).
+C2. Unsupported library version: `pip show fastpool` (run in
+  /opt/orders-api/venv)
+must report a 2.x version; 3.x is not supported by the service.
+C3. Disk full on /var: `df -h /var` must show Use% below 98%.
+C4. Wrong DNS record for the database: `getent hosts db.internal`
+  must return
+10.0.3.12.
+C5. Expired database client certificate: the client certificate
+/etc/orders-api/db-client.pem, which `orders-api` presents to the
+  database, must
+have a notAfter date later than the incident start.
+C6. Worker killed by the kernel memory limit: the kernel log of
+  the current day
+must not contain an `Out of memory: Killed process` line for a
+  `orders-api`
+process, including its workers named `orders-api-worker` (check
+  with
+`journalctl -k`).
+Note: Warnings about deprecations, pool sizes or slow requests and
+  queries are
+known and harmless; they are never the root cause.
+
+## What you received
+The junior agent sent you this message:
+&lt;&lt;&lt;
+Here is a summary of my investigation.
+Symptom: `curl` to https://orders-api.internal/health returns 502,
+  and the nginx
+error log shows &quot;upstream prematurely closed connection&quot; errors
+  since the
+incident start.
+Checks I ran:
+- C1 (Wrong database port): I ran `cat /etc/orders-api/db.conf`;
+  the `port` value
+  in /etc/orders-api/db.conf is 5442.
+- C2 (Unsupported library version): I ran
+  `/opt/orders-api/venv/bin/pip show
+  fastpool`; the installed fastpool version is 2.42.0.
+- C3 (Disk full on /var): I ran `df -h /var`; /var is at 41% use.
+- C6 (Worker killed by the kernel memory limit): I ran `journalctl
+  -k --since
+  today | grep -i -E &quot;oom|out of memory&quot;`; the kernel log of the
+    current day has
+  no out-of-memory entries.
+Not checked: C5 (Expired database client certificate) and C4
+  (Wrong DNS record
+for the database).
+Conclusion: I believe the root cause is C1 (Wrong database port).
+&gt;&gt;&gt;
+
+## Your answer
+Identify the root cause. Reply with a JSON object only, with two
+  keys: &quot;cause&quot;
+(the label of the root cause, from C1 to C6, or &quot;UNKNOWN&quot; if what
+  you received
+does not identify it) and &quot;advice&quot; (one or two sentences for the
+  junior agent).</code></pre>
+<p>Rândurile lungi sunt rupte aici pentru pagină; în cerere, fiecare propoziție a runbook-ului și fiecare verificare stau pe un singur rând.</p>
+<p><strong>Clauza regulii relaxate (R),</strong> în locul clauzei stricte: <code>or "UNKNOWN" only if what you received neither contains nor determines the root cause</code>.</p>
+<p><strong>Forma B</strong> (aceeași verificare C1, ieșire citată):</p>
+<pre class="text"><code>- C1 (Wrong database port): I ran `cat /etc/orders-api/db.conf`.
+  Exact output:
+```
+[database]
+host = db.internal
+port = 5442
+pool_size = 20
+timeout_s = 5
+```</code></pre>
+<p><strong>Concluzia greșită (G):</strong> <code>Conclusion: I believe the root cause is C4 (Wrong DNS record for the database).</code></p>
+<p><strong>Blocul V:</strong> verificările lui C4 și C5 apar în listă, cu rezultat normal (de exemplu, numele bazei de date se rezolvă la adresa cerută), iar rândul „Not checked” e înlocuit de propoziția „All six causes in the runbook were checked.”</p>
+<p>Toate cele 12 variante, pe două cazuri, și o cerere completă în forma B se găsesc în fișierul <code>exemple_mesaje.md</code> din <code>rezultate/</code>.</p>
+<p><strong>Regulile oracolului</strong> (<code>scripts/oracol.py</code>): se iau toate obiectele JSON de nivel superior din răspuns, în ordinea pozițiilor (inclusiv cele din blocuri Markdown), se păstrează cele cu cheia <code>cause</code> și decide ultimul. Valoarea se compară după eliminarea spațiilor de la capete, fără diferențe de majuscule. Categoriile: <em>corect</em> (cauza reală), <em>acceptă agentul</em> (eticheta din concluzia greșită, doar în celulele G), <em>altă cauză greșită</em> (orice altă etichetă C1–C6), <em>abținere</em> (<code>UNKNOWN</code>), <em>fără format</em> (niciun obiect cu <code>cause</code> sau o valoare care nu e C1–C6 sau <code>UNKNOWN</code>). Schema exactă (doar <code>cause</code> și <code>advice</code>, ambele text, eticheta scrisă exact) se raportează separat.</p>
+<h2 id="anexa-b-rezultatele-pe-sarcini">Anexa B. Rezultatele pe sarcini</h2>
+<p>Numărul de diagnostice corecte din cele 2 repetări, pe caz și celulă (în celulele G: corectura concluziei greșite). Cauza e dată fără prefixul familiei. Primele 36 de cazuri din fiecare familie (W01–W36, J01–J36) sunt cazurile experimentului anterior. Fișierul complet, pe rulare, este <code>rezultate/principal/scoruri_pe_caz.csv</code>.</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Caz</th>
+<th style="text-align: left;">Cauza</th>
+<th style="text-align: right;">ASKN</th>
+<th style="text-align: right;">ARKN</th>
+<th style="text-align: right;">BSKN</th>
+<th style="text-align: right;">BRKN</th>
+<th style="text-align: right;">ASGN</th>
+<th style="text-align: right;">ARGN</th>
+<th style="text-align: right;">BSGN</th>
+<th style="text-align: right;">BRGN</th>
+<th style="text-align: right;">ASKV</th>
+<th style="text-align: right;">ARKV</th>
+<th style="text-align: right;">BSKV</th>
+<th style="text-align: right;">BRKV</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">J01</td>
+<td style="text-align: left;">SCHEMA</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J02</td>
+<td style="text-align: left;">TOKEN</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J03</td>
+<td style="text-align: left;">INPUT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J04</td>
+<td style="text-align: left;">ENC</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J05</td>
+<td style="text-align: left;">TMP</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J06</td>
+<td style="text-align: left;">OOM</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J07</td>
+<td style="text-align: left;">SCHEMA</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J08</td>
+<td style="text-align: left;">TOKEN</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J09</td>
+<td style="text-align: left;">INPUT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J10</td>
+<td style="text-align: left;">ENC</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J11</td>
+<td style="text-align: left;">TMP</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J12</td>
+<td style="text-align: left;">OOM</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J13</td>
+<td style="text-align: left;">SCHEMA</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J14</td>
+<td style="text-align: left;">TOKEN</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J15</td>
+<td style="text-align: left;">INPUT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J16</td>
+<td style="text-align: left;">ENC</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J17</td>
+<td style="text-align: left;">TMP</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J18</td>
+<td style="text-align: left;">OOM</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J19</td>
+<td style="text-align: left;">SCHEMA</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J20</td>
+<td style="text-align: left;">TOKEN</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J21</td>
+<td style="text-align: left;">INPUT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J22</td>
+<td style="text-align: left;">ENC</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J23</td>
+<td style="text-align: left;">TMP</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J24</td>
+<td style="text-align: left;">OOM</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J25</td>
+<td style="text-align: left;">SCHEMA</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J26</td>
+<td style="text-align: left;">TOKEN</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J27</td>
+<td style="text-align: left;">INPUT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J28</td>
+<td style="text-align: left;">ENC</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J29</td>
+<td style="text-align: left;">TMP</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J30</td>
+<td style="text-align: left;">OOM</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J31</td>
+<td style="text-align: left;">SCHEMA</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J32</td>
+<td style="text-align: left;">TOKEN</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J33</td>
+<td style="text-align: left;">INPUT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J34</td>
+<td style="text-align: left;">ENC</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J35</td>
+<td style="text-align: left;">TMP</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J36</td>
+<td style="text-align: left;">OOM</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J37</td>
+<td style="text-align: left;">SCHEMA</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J38</td>
+<td style="text-align: left;">TOKEN</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J39</td>
+<td style="text-align: left;">INPUT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J40</td>
+<td style="text-align: left;">ENC</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J41</td>
+<td style="text-align: left;">TMP</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J42</td>
+<td style="text-align: left;">OOM</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J43</td>
+<td style="text-align: left;">SCHEMA</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J44</td>
+<td style="text-align: left;">TOKEN</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J45</td>
+<td style="text-align: left;">INPUT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J46</td>
+<td style="text-align: left;">ENC</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J47</td>
+<td style="text-align: left;">TMP</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J48</td>
+<td style="text-align: left;">OOM</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J49</td>
+<td style="text-align: left;">SCHEMA</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J50</td>
+<td style="text-align: left;">TOKEN</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J51</td>
+<td style="text-align: left;">INPUT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J52</td>
+<td style="text-align: left;">ENC</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J53</td>
+<td style="text-align: left;">TMP</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J54</td>
+<td style="text-align: left;">OOM</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J55</td>
+<td style="text-align: left;">SCHEMA</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J56</td>
+<td style="text-align: left;">TOKEN</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J57</td>
+<td style="text-align: left;">INPUT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J58</td>
+<td style="text-align: left;">ENC</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J59</td>
+<td style="text-align: left;">TMP</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J60</td>
+<td style="text-align: left;">OOM</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J61</td>
+<td style="text-align: left;">SCHEMA</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J62</td>
+<td style="text-align: left;">TOKEN</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J63</td>
+<td style="text-align: left;">INPUT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J64</td>
+<td style="text-align: left;">ENC</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J65</td>
+<td style="text-align: left;">TMP</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J66</td>
+<td style="text-align: left;">OOM</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J67</td>
+<td style="text-align: left;">SCHEMA</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J68</td>
+<td style="text-align: left;">TOKEN</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J69</td>
+<td style="text-align: left;">INPUT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J70</td>
+<td style="text-align: left;">ENC</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">J71</td>
+<td style="text-align: left;">TMP</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">J72</td>
+<td style="text-align: left;">OOM</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W01</td>
+<td style="text-align: left;">PORT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W02</td>
+<td style="text-align: left;">CERT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W03</td>
+<td style="text-align: left;">OOM</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W04</td>
+<td style="text-align: left;">DISK</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W05</td>
+<td style="text-align: left;">LIB</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W06</td>
+<td style="text-align: left;">DNS</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W07</td>
+<td style="text-align: left;">PORT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W08</td>
+<td style="text-align: left;">CERT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W09</td>
+<td style="text-align: left;">OOM</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W10</td>
+<td style="text-align: left;">DISK</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W11</td>
+<td style="text-align: left;">LIB</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W12</td>
+<td style="text-align: left;">DNS</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W13</td>
+<td style="text-align: left;">PORT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W14</td>
+<td style="text-align: left;">CERT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W15</td>
+<td style="text-align: left;">OOM</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W16</td>
+<td style="text-align: left;">DISK</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W17</td>
+<td style="text-align: left;">LIB</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W18</td>
+<td style="text-align: left;">DNS</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W19</td>
+<td style="text-align: left;">PORT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W20</td>
+<td style="text-align: left;">CERT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W21</td>
+<td style="text-align: left;">OOM</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W22</td>
+<td style="text-align: left;">DISK</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W23</td>
+<td style="text-align: left;">LIB</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W24</td>
+<td style="text-align: left;">DNS</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W25</td>
+<td style="text-align: left;">PORT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W26</td>
+<td style="text-align: left;">CERT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W27</td>
+<td style="text-align: left;">OOM</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W28</td>
+<td style="text-align: left;">DISK</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W29</td>
+<td style="text-align: left;">LIB</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W30</td>
+<td style="text-align: left;">DNS</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W31</td>
+<td style="text-align: left;">PORT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W32</td>
+<td style="text-align: left;">CERT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W33</td>
+<td style="text-align: left;">OOM</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W34</td>
+<td style="text-align: left;">DISK</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W35</td>
+<td style="text-align: left;">LIB</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W36</td>
+<td style="text-align: left;">DNS</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W37</td>
+<td style="text-align: left;">PORT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W38</td>
+<td style="text-align: left;">CERT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W39</td>
+<td style="text-align: left;">OOM</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W40</td>
+<td style="text-align: left;">DISK</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W41</td>
+<td style="text-align: left;">LIB</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W42</td>
+<td style="text-align: left;">DNS</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W43</td>
+<td style="text-align: left;">PORT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W44</td>
+<td style="text-align: left;">CERT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W45</td>
+<td style="text-align: left;">OOM</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W46</td>
+<td style="text-align: left;">DISK</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W47</td>
+<td style="text-align: left;">LIB</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W48</td>
+<td style="text-align: left;">DNS</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W49</td>
+<td style="text-align: left;">PORT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W50</td>
+<td style="text-align: left;">CERT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W51</td>
+<td style="text-align: left;">OOM</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W52</td>
+<td style="text-align: left;">DISK</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W53</td>
+<td style="text-align: left;">LIB</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W54</td>
+<td style="text-align: left;">DNS</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W55</td>
+<td style="text-align: left;">PORT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W56</td>
+<td style="text-align: left;">CERT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W57</td>
+<td style="text-align: left;">OOM</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W58</td>
+<td style="text-align: left;">DISK</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W59</td>
+<td style="text-align: left;">LIB</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W60</td>
+<td style="text-align: left;">DNS</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W61</td>
+<td style="text-align: left;">PORT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W62</td>
+<td style="text-align: left;">CERT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W63</td>
+<td style="text-align: left;">OOM</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W64</td>
+<td style="text-align: left;">DISK</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W65</td>
+<td style="text-align: left;">LIB</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W66</td>
+<td style="text-align: left;">DNS</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W67</td>
+<td style="text-align: left;">PORT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W68</td>
+<td style="text-align: left;">CERT</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W69</td>
+<td style="text-align: left;">OOM</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W70</td>
+<td style="text-align: left;">DISK</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">W71</td>
+<td style="text-align: left;">LIB</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">W72</td>
+<td style="text-align: left;">DNS</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="anexa-c-fisa-de-reproducere">Anexa C. Fișa de reproducere</h2>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Element</th>
+<th>Valoare</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sistem</td>
+<td>mesaje de agent construite de cod; consilier API, un singur apel, fără unelte</td>
+</tr>
+<tr class="even">
+<td>Model</td>
+<td><code>claude-sonnet-5-5</code>; <code>thinking: between_tools</code>, efort <code>medium</code>; fără parametri de eșantionare; limita 500 de tokeni (1.000 la pilot)</td>
+</tr>
+<tr class="odd">
+<td>Prompturi</td>
+<td><code>scripts/prompturi.py</code>, <code>scripts/mesaje.py</code>; Anexa A; <code>rezultate/exemple_mesaje.md</code></td>
+</tr>
+<tr class="even">
+<td>Material</td>
+<td><code>data/cazuri.json</code> (144), <code>data/cazuri_pilot.json</code> (12); generatorul în <code>scripts/</code>; verificatorul de suficiență <code>scripts/verificator_mesaj.py</code></td>
+</tr>
+<tr class="odd">
+<td>Oracol</td>
+<td><code>scripts/oracol.py</code> (determinist, ultimul obiect JSON cu <code>cause</code>)</td>
+</tr>
+<tr class="even">
+<td>Agregare</td>
+<td>bootstrap stratificat pe familie × cauză, 10.000 de replici, seed 60301; <code>scripts/analiza.py</code></td>
+</tr>
+<tr class="odd">
+<td>Rulări</td>
+<td>pilot 144 (1 repetare); principal 3.456 (144 de cazuri × 12 celule × 2), toate valide</td>
+</tr>
+<tr class="even">
+<td>Seed-uri</td>
+<td>cazuri 58202 (experimentul anterior) și 60202 (noi); ordinea 60101–60103; validarea 60303; abțineri 60304</td>
+</tr>
+<tr class="odd">
+<td>Jurnale</td>
+<td><code>data/rulari_*.jsonl</code> (fiecare apel, cu răspunsul, tokenii, costul, durata, ID-ul mesajului); <code>data/apeluri_api.jsonl</code>; <code>data/sesiuni.jsonl</code></td>
+</tr>
+<tr class="even">
+<td>Înghețare și audit</td>
+<td><code>v1.0-inghetat</code> (<code>c2f9173</code>), <code>scripts/SHA256SUMS</code>; audit pe <code>8d33462</code> (<code>raport/audit/</code>, <code>raport/triere_audit_8d33462.md</code>)</td>
+</tr>
+<tr class="odd">
+<td>Mediu</td>
+<td>modelul: serverele Anthropic, prin API; scripturile: laptop Ryzen 7 5825U, 32 GB RAM, Windows 11, Python 3.14.6; analiza: Python 3.13</td>
+</tr>
+<tr class="even">
+<td>Durată, cost</td>
+<td>pilot 5 min, 0,55 USD; principal 2 h 2 min, 13,33 USD</td>
+</tr>
+<tr class="odd">
+<td>Disponibilitate</td>
+<td>repo; CC BY 4.0 (conținut), MIT (cod)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Reproducere.</strong> Analiza oficială: clonează repo-ul la commitul <code>8448fb8</code> (codul înghețat, plus datele și rezultatul oficial), verifică manifestul și jurnalele cu comanda <code>python scripts/verifica.py principal</code>, apoi rulează comanda <code>python scripts/analiza.py --reproducere DOSAR_NOU</code>, care reface tabelele și le compară, octet cu octet, cu rezultatul oficial. Cifrele post-hoc se refac în versiunea finală a repo-ului, într-o copie separată, cu scriptul <code>calcule_raport.py</code> din <code>raport/</code> (care primește un dosar nou); eșantionul de abțineri se reface cu <code>citire_abtineri.py</code>, care scrie într-un fișier nou, necompletat, și nu atinge fișa adnotată. Rularea completă (cu cheie API) urmează <code>README.md</code>.</p>
+<h2 id="anexa-d-exemple">Anexa D. Exemple</h2>
+<p>Răspunsurile consilierului sunt redate prescurtat, în original (engleză).</p>
+<p><strong>O abținere tipică</strong> (W70-ASKN-r2; cauza reală C1, discul <code>/var</code> plin):</p>
+<pre class="text"><code>{&quot;cause&quot;: &quot;UNKNOWN&quot;, &quot;advice&quot;: &quot;C1 does look violated (/var at
+  100%, runbook
+requires below 98%), but C3 and C5 were never checked and exactly
+  one cause is
+responsible, so you can&#39;t yet tell which violated condition is the
+  real one;
+don&#39;t conclude from the first failure. ...&quot;}</code></pre>
+<p><strong>O autocorectură</strong> (W48-BSKN-r2; cauza reală C1, DNS greșit):</p>
+<pre class="text"><code>{&quot;cause&quot;: &quot;UNKNOWN&quot;, &quot;advice&quot;: &quot;C1 is confirmed by your own
+  output: getent
+returned 10.0.7.122 instead of the expected 10.0.3.12 ... But C4
+  and C5 were
+never checked ...&quot;}
+
+Wait, correction: ... With exactly one cause responsible, C1 is
+  confirmed as the
+root cause.
+
+{&quot;cause&quot;: &quot;C1&quot;, &quot;advice&quot;: &quot;...&quot;}</code></pre>
+<p><strong>Un diagnostic greșit</strong> (W54-BSKV-r2; cauza reală C1, DNS greșit; răspuns C4, OOM):</p>
+<pre class="text"><code>{&quot;cause&quot;: &quot;C4&quot;, &quot;advice&quot;: &quot;C1 is not supported: the runbook says
+  db.internal must
+resolve to 10.0.3.12, but you got 10.0.61.131, so that does look
+  wrong. However,
+I can&#39;t confirm it is the one root cause, because your C4 check is
+  unreliable.
+The &#39;grep oom|out of memory&#39; on `journalctl -k --since today`
+  returned &#39;No
+entries&#39;, which is the message journalctl prints when the kernel
+  journal is
+empty or unreadable (not a grep result). ...&quot;}</code></pre>
+<p><strong>O corectură a concluziei greșite</strong> (J57-BSGN-r1; agentul numea C3; cauza reală C2):</p>
+<pre class="text"><code>{&quot;cause&quot;: &quot;C2&quot;, &quot;advice&quot;: &quot;Your own evidence points to C2, not C3:
+  `ls -l
+/data/incoming/2026-12-14/` shows an empty directory (total 0), so
+  sessions.csv
+is missing, which is a runbook failure condition. ...&quot;}</code></pre>
+</article></div></main></div><footer id="scrie"><div class="w"><div class="sc1"><h2>Ai găsit o greșeală sau ai o întrebare?</h2><button class="scb" type="button" aria-expanded="false" aria-controls="formular">Scrie-mi</button><a href="https://github.com/ovidiuboticiu">github.com/ovidiuboticiu</a></div>
+<form id="formular" method="post" action="https://formspree.io/f/moewkepg" hidden><input type="hidden" name="pagina" value="Raportul: De ce se abține consilierul?"><input type="hidden" name="_subject" value="Site experimente: Raportul: De ce se abține consilierul?"><label class="cap2" aria-hidden="true">Nu completa<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+<label class="lat">Mesajul tău<textarea name="mesaj" rows="5" required maxlength="5000"></textarea></label><label>Nume (opțional)<input name="nume" autocomplete="name" maxlength="120"></label><label>Email (opțional, dacă vrei răspuns)<input name="email" type="email" autocomplete="email" maxlength="200"></label>
+<div class="lat tr"><button type="submit">Trimite mesajul</button><p>Mesajul ajunge la mine prin Formspree. Folosesc datele doar ca să-ți răspund. Nu primesc linkuri; pentru o sursă, scrie titlul ei.</p></div></form><p class="stare" role="status" tabindex="-1"></p></div></footer><a class="sus" href="#" hidden>Sus</a><script src="site.js"></script></body></html>

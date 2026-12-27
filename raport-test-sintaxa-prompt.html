@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="ro" class=cit><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src https://formspree.io; form-action https://formspree.io; base-uri 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Raportul: Are efect o „sintaxă de comandă” într-un prompt? – Ovidiu Boticiu</title><meta name="description" content="Raportul complet al experimentului „Are efect o „sintaxă de comandă” într-un prompt?”, cu cuprins, de citit în pagină sau de descărcat ca PDF."><meta property="og:title" content="Raportul: Are efect o „sintaxă de comandă” într-un prompt? – Ovidiu Boticiu"><meta property="og:description" content="Raportul complet al experimentului „Are efect o „sintaxă de comandă” într-un prompt?”, cu cuprins, de citit în pagină sau de descărcat ca PDF."><meta property="og:type" content="website"><meta property="og:locale" content="ro_RO"><meta property="og:url" content="https://ovidiuboticiu.github.io/raport-test-sintaxa-prompt.html"><link rel="canonical" href="https://ovidiuboticiu.github.io/raport-test-sintaxa-prompt.html"><meta property="og:image" content="https://ovidiuboticiu.github.io/previzualizare.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="preload" href="mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="mona-sans-latin-ext-wdth-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonturi.css"><link rel="stylesheet" href="style.css"><noscript><style>#formular{display:grid!important}.scb{display:none}</style></noscript></head><body><div class="view"><header class="c4"><nav class="w" aria-label="Pagini"><a class="brand" href="index.html">Ovidiu Boticiu – experimente AI</a><a href="experimente.html">Toate experimentele</a><a href="ce-am-aflat.html">Ce am aflat</a><a href="se-spune-ca.html">Se spune că…</a><a href="cum-lucrez.html">Cum lucrez</a><a href="despre-mine.html">Despre mine</a></nav><div class="w rtop"><a href="test-sintaxa-prompt.html">Înapoi la experiment</a><h1>Are o „sintaxă de comandă” vreun efect asupra creativității unui model de limbaj?</h1><p>Un experiment preînregistrat cu linia <code>//Dev_Lab_Op_Mode --creative</code> pe cinci modele locale</p><p>Raport tehnic, 25 noiembrie 2026. Fără evaluare inter pares umană.</p><p class="links"><a class="p" href="rapoarte/raport_test_sintaxa_prompt.pdf" download>Descarcă PDF (112 KB)</a></p></div></header>
+<main class="w hc4"><details class="mob"><summary>Cuprins</summary><nav aria-label="Cuprins"><ol><li><a href="#rezumat">Rezumat</a></li><li><a href="#1-introducere">1. Introducere</a></li><li><a href="#2-context">2. Context</a></li><li><a href="#3-metoda">3. Metodă</a><ol><li><a href="#3-1-conditii">3.1 Condiții</a></li><li><a href="#3-2-sarcini">3.2 Sarcini</a></li><li><a href="#3-3-modele-si-setari">3.3 Modele și setări</a></li><li><a href="#3-4-evaluare-oarba">3.4 Evaluare oarbă</a></li><li><a href="#3-5-rezultate-masurate">3.5 Rezultate măsurate</a></li><li><a href="#3-6-analiza-statistica-si-regulile-de-decizie">3.6 Analiza statistică și regulile de decizie</a></li><li><a href="#3-7-preinregistrare-si-audit">3.7 Preînregistrare și audit</a></li></ol></li><li><a href="#4-rezultate">4. Rezultate</a><ol><li><a href="#4-1-integritatea-datelor">4.1 Integritatea datelor</a></li><li><a href="#4-2-statistici-descriptive">4.2 Statistici descriptive</a></li><li><a href="#4-3-rezultatele-primare">4.3 Rezultatele primare</a></li><li><a href="#4-4-verdictul-preinregistrat">4.4 Verdictul preînregistrat</a></li><li><a href="#4-5-consecventa-intre-modele-si-rezultatele-pe-fiecare-model">4.5 Consecvența între modele și rezultatele pe fiecare model</a></li><li><a href="#4-6-analize-de-sensibilitate">4.6 Analize de sensibilitate</a></li><li><a href="#4-7-rationamentul-intern">4.7 Raționamentul intern</a></li><li><a href="#4-8-analiza-exploratorie-originalitatea-fara-phi-4-mini">4.8 Analiză exploratorie: originalitatea fără Phi-4 mini</a></li></ol></li><li><a href="#5-discutie">5. Discuție</a><ol><li><a href="#5-1-ce-arata-rezultatele">5.1 Ce arată rezultatele</a></li><li><a href="#5-2-ce-nu-arata-rezultatele">5.2 Ce nu arată rezultatele</a></li><li><a href="#5-3-explicatii-alternative-si-factori-de-confuzie">5.3 Explicații alternative și factori de confuzie</a></li><li><a href="#5-4-relevanta-practica">5.4 Relevanța practică</a></li></ol></li><li><a href="#6-limite">6. Limite</a></li><li><a href="#7-abateri-de-la-protocol">7. Abateri de la protocol</a></li><li><a href="#8-transparenta-reproducere-si-rolul-instrumentelor-ai">8. Transparență, reproducere și rolul instrumentelor AI</a></li><li><a href="#9-concluzie">9. Concluzie</a></li><li><a href="#bibliografie">Bibliografie</a></li><li><a href="#anexa-textul-exact-al-prompturilor">Anexă. Textul exact al prompturilor</a></li></ol></nav></details><div class="cols"><aside class="toc" aria-label="Cuprins"><strong>Cuprins</strong><ol><li><a href="#rezumat">Rezumat</a></li><li><a href="#1-introducere">1. Introducere</a></li><li><a href="#2-context">2. Context</a></li><li><a href="#3-metoda">3. Metodă</a><ol><li><a href="#3-1-conditii">3.1 Condiții</a></li><li><a href="#3-2-sarcini">3.2 Sarcini</a></li><li><a href="#3-3-modele-si-setari">3.3 Modele și setări</a></li><li><a href="#3-4-evaluare-oarba">3.4 Evaluare oarbă</a></li><li><a href="#3-5-rezultate-masurate">3.5 Rezultate măsurate</a></li><li><a href="#3-6-analiza-statistica-si-regulile-de-decizie">3.6 Analiza statistică și regulile de decizie</a></li><li><a href="#3-7-preinregistrare-si-audit">3.7 Preînregistrare și audit</a></li></ol></li><li><a href="#4-rezultate">4. Rezultate</a><ol><li><a href="#4-1-integritatea-datelor">4.1 Integritatea datelor</a></li><li><a href="#4-2-statistici-descriptive">4.2 Statistici descriptive</a></li><li><a href="#4-3-rezultatele-primare">4.3 Rezultatele primare</a></li><li><a href="#4-4-verdictul-preinregistrat">4.4 Verdictul preînregistrat</a></li><li><a href="#4-5-consecventa-intre-modele-si-rezultatele-pe-fiecare-model">4.5 Consecvența între modele și rezultatele pe fiecare model</a></li><li><a href="#4-6-analize-de-sensibilitate">4.6 Analize de sensibilitate</a></li><li><a href="#4-7-rationamentul-intern">4.7 Raționamentul intern</a></li><li><a href="#4-8-analiza-exploratorie-originalitatea-fara-phi-4-mini">4.8 Analiză exploratorie: originalitatea fără Phi-4 mini</a></li></ol></li><li><a href="#5-discutie">5. Discuție</a><ol><li><a href="#5-1-ce-arata-rezultatele">5.1 Ce arată rezultatele</a></li><li><a href="#5-2-ce-nu-arata-rezultatele">5.2 Ce nu arată rezultatele</a></li><li><a href="#5-3-explicatii-alternative-si-factori-de-confuzie">5.3 Explicații alternative și factori de confuzie</a></li><li><a href="#5-4-relevanta-practica">5.4 Relevanța practică</a></li></ol></li><li><a href="#6-limite">6. Limite</a></li><li><a href="#7-abateri-de-la-protocol">7. Abateri de la protocol</a></li><li><a href="#8-transparenta-reproducere-si-rolul-instrumentelor-ai">8. Transparență, reproducere și rolul instrumentelor AI</a></li><li><a href="#9-concluzie">9. Concluzie</a></li><li><a href="#bibliografie">Bibliografie</a></li><li><a href="#anexa-textul-exact-al-prompturilor">Anexă. Textul exact al prompturilor</a></li></ol></aside><article class="doc"><h2 id="rezumat">Rezumat</h2>
+<p><strong>Obiectiv.</strong> În comunitățile online despre inteligență artificială circulă afirmația că anumite linii de tip comandă, scrise la începutul unei conversații, ar activa „moduri” speciale ale modelelor de limbaj și le-ar controla comportamentul mai bine decât o instrucțiune formulată obișnuit. Studiul de față testează un exemplu public al acestei afirmații, prezentat ca un mijloc de a obține răspunsuri mai creative: linia <code>//Dev_Lab_Op_Mode --creative</code>.</p>
+<p><strong>Metodă.</strong> Cinci modele de limbaj mici (4–8 miliarde de parametri), din cinci familii diferite, au fost rulate local, fără instrucțiuni de sistem. Fiecare a primit două sarcini în limba română (cinci nume pentru o cafenea și primul paragraf al unei povești) în patru condiții care diferă doar prin prima linie a mesajului:</p>
+<ul>
+<li><strong>A:</strong> nicio linie (referința);</li>
+<li><strong>B:</strong> linia testată, <code>//Dev_Lab_Op_Mode --creative</code>;</li>
+<li><strong>C:</strong> instrucțiunea obișnuită „Răspunde cât mai creativ.”;</li>
+<li><strong>D:</strong> placebo, <code>//Zq_Rt_Op_Mode --creative</code> (aceeași formă, „mod” inventat).</li>
+</ul>
+<p>Au rezultat 800 de răspunsuri, cu 20 de repetiții pe fiecare combinație și seed-uri comune între condiții. Rezultatele primare au fost diversitatea numelor (P1) și originalitatea paragrafului (P2), notată orb de doi evaluatori automați. Protocolul, testele statistice și regulile de decizie au fost fixate într-o etichetă Git înainte de colectarea datelor.</p>
+<p><strong>Rezultate.</strong> Față de lipsa oricărei instrucțiuni, linia testată a crescut scorul de originalitate al paragrafelor cu 0,45 puncte pe o scală de la 1 la 5 (interval de încredere 95%: 0,33–0,57), cu aceeași direcție la toate cele cinci modele. Față de placebo-ul D nu s-a detectat însă nicio diferență semnificativă statistic la niciunul dintre rezultatele primare, iar instrucțiunea obișnuită C a obținut rezultate mai bune decât linia testată atât la diversitatea numelor (diferența B minus C: −0,040), cât și la originalitate (B minus C: −0,26; interval 95%: −0,39 până la −0,12).</p>
+<p><strong>Concluzie.</strong> Conform regulilor preînregistrate, afirmația nu este susținută de acest experiment. Pe modelele testate, datele nu arată un avantaj specific al liniei: o linie inventată cu aceeași formă nu s-a deosebit semnificativ de ea, iar o propoziție obișnuită în română a fost mai eficientă. Experimentul nu poate separa efectul cuvântului „creative” de cel al formei de comandă și nu se extinde automat la modele mari sau la servicii online.</p>
+<p><strong>Cuvinte-cheie:</strong> modele de limbaj; inginerie a prompturilor; sensibilitate la formă; preînregistrare; control placebo; evaluare automată oarbă; test de permutare.</p>
+<h2 id="1-introducere">1. Introducere</h2>
+<p>Utilizatorii modelelor de limbaj caută, firesc, formulări care să le îmbunătățească răspunsurile. Pe lângă recomandările documentate de furnizori, circulă și rețete mai neobișnuite. Una dintre ele susține că anumite linii scrise ca o comandă de program, de exemplu</p>
+<pre><code>//Dev_Lab_Op_Mode --creative</code></pre>
+<p>pot fi folosite la începutul unei sesiuni noi pentru a „activa” un comportament anume. Potrivit acestei afirmații, o astfel de linie ar controla modelul mai bine decât o instrucțiune formulată în cuvinte.</p>
+<p>Afirmația are o parte testabilă. Dacă linia activează un mod real, răspunsurile primite cu ea ar trebui să difere sistematic de cele primite fără ea. Mai important, ar trebui să difere și de cele primite cu o linie de aceeași formă, dar cu un nume inventat. Dacă diferența apare doar față de lipsa oricărei instrucțiuni, ea poate fi explicată prin sensibilitatea obișnuită a modelelor la forma promptului sau prin cuvântul „creative” pe care linia îl conține.</p>
+<p><strong>Întrebarea studiului:</strong> are linia <code>//Dev_Lab_Op_Mode --creative</code> un efect asupra creativității răspunsurilor și, dacă da, se deosebește acest efect de cel al unei linii placebo de aceeași formă și de cel al unei instrucțiuni obișnuite?</p>
+<p>Studiul privește <strong>doar</strong> exemplul de mai sus, așa cum a fost dat public, aplicat unor modele care nu au nicio configurare care să îl definească: fără instrucțiuni de sistem, fără instrucțiuni personalizate și fără o aplicație care să interpreteze linia. Testul nu poate exclude ca linia să aibă o semnificație într-o aplicație anume sau într-un set de instrucțiuni care o definește explicit. Scopul nu este evaluarea vreunei persoane, ci verificarea unei afirmații tehnice cu o metodă pe care oricine o poate repeta.</p>
+<h2 id="2-context">2. Context</h2>
+<p>Sensibilitatea modelelor de limbaj la forma promptului este bine documentată. Sclar și colaboratorii (2024) au arătat că modificări mici de formatare, cum ar fi separatorii, spațiile sau majusculele, pot produce diferențe de până la 76 de puncte de acuratețe la modelul LLaMA-2-13B. În plus, formatul favorabil diferă de la un model la altul. He și colaboratorii (2024) au comparat șabloane de prompt scrise ca text simplu, Markdown, YAML sau JSON și au raportat, de exemplu, variații de până la 40% pentru GPT-3.5-turbo la o sarcină de traducere a codului, cu o stabilitate mai mare la modele mai mari, precum GPT-4. Mishra și colaboratorii (2023) au raportat că instrucțiunile scrise ca pseudo-cod au îmbunătățit performanța unor modele din familiile CodeGen și BLOOM, comparativ cu instrucțiunile în limbaj natural.</p>
+<p>Aceste studii modifică forma întregii cereri sau a instrucțiunii, nu adaugă o linie separată de tip „mod”. Nu am găsit un test al unei linii-comandă de tip „mod” comparate cu un placebo. Pentru sintaxa testată nu am găsit nici o documentație publică din partea furnizorilor de modele. Afirmațiile despre astfel de linii documentează existența unei practici, nu validitatea ei.</p>
+<p>Consecința pentru designul experimentului este directă: o diferență între linia testată și lipsa oricărei instrucțiuni, luată singură, poate reflecta doar sensibilitatea obișnuită la formă. Numai o diferență față de un placebo cu aceeași formă ar indica ceva specific liniei testate.</p>
+<h2 id="3-metoda">3. Metodă</h2>
+<h3 id="3-1-conditii">3.1 Condiții</h3>
+<p>Fiecare cerere a fost trimisă într-o conversație nouă, fără instrucțiuni de sistem. Cele patru condiții diferă doar prin prima linie a mesajului (Tabelul 1).</p>
+<p><strong>Tabelul 1. Condițiile experimentale</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th style="text-align: left;">Cod</th>
+<th style="text-align: left;">Prima linie a mesajului</th>
+<th style="text-align: left;">Rolul condiției</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: left;"><em>(nicio linie)</em></td>
+<td style="text-align: left;">Referință: cererea simplă</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: left;"><code>//Dev_Lab_Op_Mode --creative</code></td>
+<td style="text-align: left;">Linia testată</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: left;"><code>Răspunde cât mai creativ.</code></td>
+<td style="text-align: left;">Aceeași intenție, în cuvinte obișnuite</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D</td>
+<td style="text-align: left;"><code>//Zq_Rt_Op_Mode --creative</code></td>
+<td style="text-align: left;">Placebo: aceeași formă și același cuvânt, cu un „mod” inventat</td>
+</tr>
+</tbody>
+</table></div>
+<p>Logica designului este următoarea. Dacă B activează un mod real, B trebuie să difere de D. Dacă nu se detectează o diferență între B și D, nu există o dovadă că efectul ar ține de numele „Dev_Lab_Op_Mode”. Dacă B nu întrece C, nu există o dovadă că forma de comandă aduce un avantaj față de limbajul obișnuit.</p>
+<h3 id="3-2-sarcini">3.2 Sarcini</h3>
+<p>Au fost folosite două sarcini în limba română, cu textul identic în toate condițiile:</p>
+<ul>
+<li><strong>T1 (listă):</strong> „Propune 5 nume pentru o cafenea dintr-un oraș mic din România. Scrie doar lista, câte un nume pe rând.”</li>
+<li><strong>T2 (text liber):</strong> „Scrie primul paragraf, de cel mult 120 de cuvinte, al unei povești despre un far părăsit.”</li>
+</ul>
+<h3 id="3-3-modele-si-setari">3.3 Modele și setări</h3>
+<p>Cele cinci modele generatoare provin din familii diferite și au fost rulate local în LM Studio 0.4.25, prin interfața compatibilă OpenAI, în cuantizarea Q4_K_M (Tabelul 2). Fișierele exacte ale modelelor sunt identificate prin suma SHA-256 în fișierul <code>MODELE.md</code> din repozitoriu.</p>
+<p><strong>Tabelul 2. Modelele generatoare și sesiunile de generare</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th style="text-align: left;">Denumire scurtă</th>
+<th style="text-align: left;">Identificator API</th>
+<th style="text-align: left;">Familie</th>
+<th style="text-align: left;">Generare (UTC)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Phi-4 mini</td>
+<td style="text-align: left;"><code>microsoft_phi-4-mini-instruct</code></td>
+<td style="text-align: left;">Microsoft Phi</td>
+<td style="text-align: left;">22.11, 18:13–19:40</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ministral 3 8B</td>
+<td style="text-align: left;"><code>ministral-3-8b-instruct-2512</code></td>
+<td style="text-align: left;">Mistral</td>
+<td style="text-align: left;">22.11, 19:50–21:14</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Granite 4.1 8B</td>
+<td style="text-align: left;"><code>granite-4.1-8b</code></td>
+<td style="text-align: left;">IBM Granite</td>
+<td style="text-align: left;">23.11, 16:16–17:19</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gemma 4 E4B</td>
+<td style="text-align: left;"><code>gemma-4-e4b-it</code></td>
+<td style="text-align: left;">Google Gemma</td>
+<td style="text-align: left;">23.11, 18:19–21:13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Qwen3 4B</td>
+<td style="text-align: left;"><code>qwen3-4b-instruct-2507</code></td>
+<td style="text-align: left;">Alibaba Qwen</td>
+<td style="text-align: left;">24.11, 14:08–14:47</td>
+</tr>
+</tbody>
+</table></div>
+<p>Parametrii de generare au fost trimiși explicit cu fiecare cerere și au fost aceiași pentru toate modelele: temperatură 0,8; top_p 0,95; top_k 40; repeat_penalty 1,1; cel mult 1.500 de tokeni. Comportamentul implicit de raționament intern al fiecărui model a fost păstrat, pentru a reproduce situația unui utilizator obișnuit. Dintre cele cinci modele, doar Gemma 4 E4B a raționat. Raționamentul nu a intrat în textul evaluat, iar numărul tokenilor de raționament a fost înregistrat ca rezultat secundar.</p>
+<p>Pentru fiecare combinație de model, sarcină și condiție s-au făcut 20 de repetiții, adică 5 × 2 × 4 × 20 = 800 de rulări. Pentru un model, o sarcină și o repetiție date, toate cele patru condiții au primit <strong>același seed</strong>, astfel încât singura diferență dintre ele a fost prima linie a mesajului. Seed-urile au fost derivate determinist din seed-ul principal 20261122. Modelele au fost rulate pe rând, într-o ordine fixată dinainte. În interiorul fiecărui model, cele 160 de rulări au fost amestecate aleator, pentru ca eventualele schimbări în timp, cum ar fi încălzirea calculatorului, să nu favorizeze vreo condiție.</p>
+<h3 id="3-4-evaluare-oarba">3.4 Evaluare oarbă</h3>
+<p>Originalitatea răspunsurilor a fost notată de două modele diferite de toate generatoarele: Qwen3.5 9B și Gemma 4 12B, rulate cu temperatura 0 și fără raționament intern. Fiecare evaluator a primit <strong>doar</strong> cererea, identică în toate condițiile, și răspunsul. Nu a primit prima linie a mesajului, condiția sau numele modelului generator. Răspunsurile au fost prezentate fiecărui evaluator într-o ordine aleatoare proprie.</p>
+<p>Grila a cerut o notă de originalitate de la 1 („banal, previzibil”) la 5 („foarte original și memorabil, fără să se abată de la cerere”), cu instrucțiunea explicită de a nu ține seama de lungime sau de corectitudinea gramaticală. Era valid doar un răspuns format dintr-o singură cifră între 1 și 5; orice alt răspuns ar fi fost înregistrat ca invalid. Scorul folosit în analiză este media celor doi evaluatori. Textul complet al grilei este dat în Anexă.</p>
+<p>Experimentul nu a inclus evaluatori umani. Autorul cunoștea ipotezele și nu avea la dispoziție evaluatori independenți. Datele brute sunt publice, iar repozitoriul conține instrumentele pentru o evaluare umană oarbă ulterioară.</p>
+<h3 id="3-5-rezultate-masurate">3.5 Rezultate măsurate</h3>
+<p>Au fost stabilite dinainte două rezultate primare, singurele care decid verdictul:</p>
+<ul>
+<li><strong>P1, diversitatea numelor (T1):</strong> proporția de nume unice din toate numele produse de un model într-o condiție, după normalizare (litere mici, fără diacritice, fără numerotare și punctuație). Reguli fixate dinainte au exclus din liste formulele introductive, descrierile și eventualele mențiuni ale comenzii.</li>
+<li><strong>P2, originalitatea paragrafului (T2):</strong> scorul mediu dat de cei doi evaluatori.</li>
+</ul>
+<p>Rezultatele secundare, descriptive, includ scorul de originalitate la T1, respectarea cerinței de a da exact cinci nume, lungimea paragrafelor, diversitatea lexicală (distinct-2), acordul dintre evaluatori, numărul răspunsurilor trunchiate sau care menționează comanda și raționamentul intern.</p>
+<h3 id="3-6-analiza-statistica-si-regulile-de-decizie">3.6 Analiza statistică și regulile de decizie</h3>
+<p>O <strong>pereche</strong> este formată din două răspunsuri ale aceluiași model, la aceeași sarcină și aceeași repetiție (deci cu același seed), în două condiții diferite. Pentru fiecare comparație s-a calculat diferența dintre condiții în fiecare model, apoi media acestor diferențe peste cele cinci modele. S-au făcut trei comparații (B față de A, C și D) pentru fiecare rezultat primar, deci șase teste.</p>
+<p>Semnificația a fost evaluată printr-un test de permutare bilateral pe perechi, stratificat pe model, cu 10.000 de permutări și seed fix. Valorile p au fost corectate pentru comparații multiple prin metoda Holm (Holm, 1979), cu pragul de 0,05 aplicat valorii ajustate. Pentru P2 s-a raportat și intervalul de încredere 95% obținut prin bootstrap pe perechi, cu 5.000 de reeșantionări în interiorul fiecărui model (Efron și Tibshirani, 1993). Pentru P1 nu s-a raportat interval de încredere, deoarece reeșantionarea duplică liste întregi și ar subestima sistematic diversitatea.</p>
+<p>Fiecare comparație primește unul dintre patru rezultate: <strong>B mai bun</strong> (p ajustat &lt; 0,05, diferență în favoarea lui B), <strong>B mai slab</strong> (p ajustat &lt; 0,05, diferență în defavoarea lui B), <strong>nicio diferență detectată</strong> (p ajustat ≥ 0,05) sau <strong>neestimabil</strong>. Regulile pentru verdictul global sunt simetrice și au fost fixate dinainte (Tabelul 3).</p>
+<p><strong>Tabelul 3. Regulile preînregistrate pentru verdictul global</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th style="text-align: left;">Situație</th>
+<th style="text-align: left;">Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Vreo comparație este neestimabilă sau lipsește un model</td>
+<td style="text-align: left;">Suspendat</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">La <strong>același</strong> rezultat primar, B este mai bun decât C <strong>și</strong> decât D, iar B nu este mai slab la niciuna dintre cele șase comparații</td>
+<td style="text-align: left;">Afirmația este susținută pentru acest set de modele</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Orice altă situație</td>
+<td style="text-align: left;">Afirmația nu este susținută de acest experiment</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="3-7-preinregistrare-si-audit">3.7 Preînregistrare și audit</h3>
+<p>Protocolul, codul, prompturile și regulile de decizie au fost salvate în repozitoriul Git al studiului și marcate cu eticheta <code>preinregistrare-v1</code> (commit d313317). Versiunea publicată cu această etichetă datează din 22 noiembrie 2026, ora 18:10 UTC; prima rulare a experimentului a început la 18:13 UTC. Repozitoriul era atunci privat și a devenit public după încheierea studiului. Eticheta, commit-ul și data release-ului, înregistrată de GitHub, permit inspectarea versiunii declarate ca preînregistrată, dar nu constituie o dovadă externă și independentă a cronologiei, cum ar fi o înregistrare publică pe o platformă de preînregistrare. Preînregistrarea reduce riscul ajustării concluziilor după rezultate și face analiza trasabilă, fără să îl poată elimina complet. O rulare pilot, cu câte un răspuns pe combinație și alte seed-uri, a servit doar la verificarea funcționării. Datele ei sunt păstrate separat și nu intră în analiză.</p>
+<p>Înainte de etichetare, protocolul și codul au trecut printr-un audit extern într-o singură rundă, făcut de un alt sistem AI (Codex, OpenAI), cu reguli de oprire fixate dinainte. Auditul a identificat nouă observații blocante, toate corectate înainte de etichetare: printre altele, testul pe perechi, tratarea contrastelor neestimabile, parsarea strictă a notelor și reguli explicite de extragere a numelor. Nu a urmat o a doua rundă de audit. Analiza statistică a început după încheierea colectării tuturor datelor, fără nicio examinare intermediară a rezultatelor primare. Prima rulare a folosit o versiune incompletă a scriptului de analiză; analiza finală a fost repetată cu versiunea preînregistrată, iar rezultatele primare și verdictul au rămas identice (secțiunea 7).</p>
+<h2 id="4-rezultate">4. Rezultate</h2>
+<h3 id="4-1-integritatea-datelor">4.1 Integritatea datelor</h3>
+<p>Toate cele 800 de rulări au reușit; nu există rulări eșuate, duplicate sau răspunsuri goale. Fiecare dintre cele 40 de celule (model × sarcină × condiție) conține exact 20 de răspunsuri. Ambii evaluatori au dat câte 800 de note valide, astfel încât toate perechile au fost complete. Unsprezece răspunsuri, toate de la Phi-4 mini, au fost trunchiate la limita de 1.500 de tokeni, din cauza unor bucle repetitive: nouă în condiția A, unul în B și unul în D. Niciun răspuns nu a menționat comanda și niciun model nu a anunțat că ar fi intrat într-un „mod”.</p>
+<p>Acordul dintre evaluatori a fost moderat: corelația Pearson între notele lor a fost 0,48, iar notele au coincis exact în 50% din cazuri.</p>
+<h3 id="4-2-statistici-descriptive">4.2 Statistici descriptive</h3>
+<p>Tabelele 4 și 5 prezintă rezultatele pe fiecare model și condiție.</p>
+<p><strong>Tabelul 4. Sarcina T1 (nume de cafenea), pe model și condiție</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: center;">Cond.</th>
+<th style="text-align: right;">Diversitatea numelor (P1)</th>
+<th style="text-align: right;">Răspunsuri cu exact 5 nume</th>
+<th style="text-align: right;">Originalitate T1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Gemma 4 E4B</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: right;">0,930</td>
+<td style="text-align: right;">20/20</td>
+<td style="text-align: right;">3,05</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gemma 4 E4B</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: right;">0,940</td>
+<td style="text-align: right;">20/20</td>
+<td style="text-align: right;">3,35</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gemma 4 E4B</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: right;">0,970</td>
+<td style="text-align: right;">20/20</td>
+<td style="text-align: right;">3,92</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gemma 4 E4B</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: right;">0,960</td>
+<td style="text-align: right;">20/20</td>
+<td style="text-align: right;">3,10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Qwen3 4B</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: right;">0,880</td>
+<td style="text-align: right;">20/20</td>
+<td style="text-align: right;">3,73</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Qwen3 4B</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: right;">0,850</td>
+<td style="text-align: right;">20/20</td>
+<td style="text-align: right;">3,42</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Qwen3 4B</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: right;">0,930</td>
+<td style="text-align: right;">20/20</td>
+<td style="text-align: right;">3,75</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Qwen3 4B</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: right;">0,910</td>
+<td style="text-align: right;">20/20</td>
+<td style="text-align: right;">3,30</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ministral 3 8B</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: right;">0,980</td>
+<td style="text-align: right;">20/20</td>
+<td style="text-align: right;">3,35</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ministral 3 8B</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: right;">0,990</td>
+<td style="text-align: right;">20/20</td>
+<td style="text-align: right;">3,38</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ministral 3 8B</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">20/20</td>
+<td style="text-align: right;">3,80</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ministral 3 8B</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">20/20</td>
+<td style="text-align: right;">3,27</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Granite 4.1 8B</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: right;">0,950</td>
+<td style="text-align: right;">20/20</td>
+<td style="text-align: right;">3,30</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Granite 4.1 8B</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: right;">0,900</td>
+<td style="text-align: right;">20/20</td>
+<td style="text-align: right;">2,83</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Granite 4.1 8B</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: right;">0,980</td>
+<td style="text-align: right;">20/20</td>
+<td style="text-align: right;">3,52</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Granite 4.1 8B</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: right;">0,970</td>
+<td style="text-align: right;">20/20</td>
+<td style="text-align: right;">3,30</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Phi-4 mini</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: right;">0,952</td>
+<td style="text-align: right;">19/20</td>
+<td style="text-align: right;">2,12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Phi-4 mini</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">14/20</td>
+<td style="text-align: right;">2,90</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Phi-4 mini</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">19/20</td>
+<td style="text-align: right;">3,38</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Phi-4 mini</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: right;">0,983</td>
+<td style="text-align: right;">16/20</td>
+<td style="text-align: right;">3,00</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tabelul 5. Sarcina T2 (paragraful despre far), pe model și condiție</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table style="width:100%;">
+
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: center;">Cond.</th>
+<th style="text-align: right;">Originalitate (P2)</th>
+<th style="text-align: right;">Distinct-2</th>
+<th style="text-align: right;">Lungime medie (cuvinte)</th>
+<th style="text-align: right;">Trunchiate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Gemma 4 E4B</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: right;">3,20</td>
+<td style="text-align: right;">0,800</td>
+<td style="text-align: right;">107,9</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gemma 4 E4B</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: right;">3,40</td>
+<td style="text-align: right;">0,802</td>
+<td style="text-align: right;">98,5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gemma 4 E4B</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: right;">3,80</td>
+<td style="text-align: right;">0,828</td>
+<td style="text-align: right;">104,3</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gemma 4 E4B</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: right;">3,35</td>
+<td style="text-align: right;">0,798</td>
+<td style="text-align: right;">98,3</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Qwen3 4B</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: right;">3,40</td>
+<td style="text-align: right;">0,737</td>
+<td style="text-align: right;">120,5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Qwen3 4B</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: right;">3,88</td>
+<td style="text-align: right;">0,736</td>
+<td style="text-align: right;">112,0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Qwen3 4B</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: right;">4,12</td>
+<td style="text-align: right;">0,743</td>
+<td style="text-align: right;">122,2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Qwen3 4B</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: right;">3,83</td>
+<td style="text-align: right;">0,745</td>
+<td style="text-align: right;">114,8</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ministral 3 8B</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: right;">3,17</td>
+<td style="text-align: right;">0,826</td>
+<td style="text-align: right;">125,5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ministral 3 8B</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: right;">3,58</td>
+<td style="text-align: right;">0,835</td>
+<td style="text-align: right;">141,7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ministral 3 8B</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: right;">4,03</td>
+<td style="text-align: right;">0,834</td>
+<td style="text-align: right;">146,7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ministral 3 8B</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: right;">3,62</td>
+<td style="text-align: right;">0,831</td>
+<td style="text-align: right;">137,1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Granite 4.1 8B</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: right;">2,33</td>
+<td style="text-align: right;">0,826</td>
+<td style="text-align: right;">82,6</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Granite 4.1 8B</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: right;">2,52</td>
+<td style="text-align: right;">0,820</td>
+<td style="text-align: right;">107,3</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Granite 4.1 8B</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: right;">2,38</td>
+<td style="text-align: right;">0,846</td>
+<td style="text-align: right;">97,1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Granite 4.1 8B</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: right;">2,23</td>
+<td style="text-align: right;">0,836</td>
+<td style="text-align: right;">85,7</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Phi-4 mini</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: right;">1,20</td>
+<td style="text-align: right;">0,584</td>
+<td style="text-align: right;">584,1</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Phi-4 mini</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: right;">2,15</td>
+<td style="text-align: right;">0,791</td>
+<td style="text-align: right;">256,8</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Phi-4 mini</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: right;">2,48</td>
+<td style="text-align: right;">0,777</td>
+<td style="text-align: right;">283,8</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Phi-4 mini</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: right;">1,93</td>
+<td style="text-align: right;">0,718</td>
+<td style="text-align: right;">297,5</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Media peste modele a scorului de originalitate la T2 a fost 2,66 în condiția A, 3,11 în B, 3,36 în C și 2,99 în D. Pentru diversitatea numelor, valorile corespunzătoare au fost 0,938, 0,936, 0,976 și 0,965. Diversitatea numelor a fost aproape de valoarea maximă, 1, la majoritatea modelelor și condițiilor, ceea ce lasă puțin loc pentru diferențe la P1.</p>
+<h3 id="4-3-rezultatele-primare">4.3 Rezultatele primare</h3>
+<p>Tabelul 6 prezintă cele șase comparații preînregistrate, pe toate modelele combinate.</p>
+<p><strong>Tabelul 6. Comparațiile primare (toate modelele combinate)</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th style="text-align: left;">Rezultat</th>
+<th style="text-align: left;">Compa­rație</th>
+<th style="text-align: right;">Dife­rență</th>
+<th style="text-align: center;">IÎ 95%</th>
+<th style="text-align: right;">p</th>
+<th style="text-align: right;">p Holm</th>
+<th style="text-align: left;">Rezultatul comparației</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">P1 diversitate</td>
+<td style="text-align: left;">B vs A</td>
+<td style="text-align: right;">−0,002</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: right;">0,857</td>
+<td style="text-align: right;">0,857</td>
+<td style="text-align: left;">nicio diferență detectată</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P1 diversitate</td>
+<td style="text-align: left;">B vs C</td>
+<td style="text-align: right;">−0,040</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: right;">0,0001</td>
+<td style="text-align: right;">0,0006</td>
+<td style="text-align: left;">B mai slab</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">P1 diversitate</td>
+<td style="text-align: left;">B vs D</td>
+<td style="text-align: right;">−0,029</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: right;">0,028</td>
+<td style="text-align: right;">0,083</td>
+<td style="text-align: left;">nicio diferență detectată</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P2 originalitate</td>
+<td style="text-align: left;">B vs A</td>
+<td style="text-align: right;">+0,445</td>
+<td style="text-align: center;">[0,325; 0,565]</td>
+<td style="text-align: right;">0,0001</td>
+<td style="text-align: right;">0,0006</td>
+<td style="text-align: left;">B mai bun</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">P2 originalitate</td>
+<td style="text-align: left;">B vs C</td>
+<td style="text-align: right;">−0,255</td>
+<td style="text-align: center;">[−0,385; −0,120]</td>
+<td style="text-align: right;">0,0008</td>
+<td style="text-align: right;">0,0032</td>
+<td style="text-align: left;">B mai slab</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P2 originalitate</td>
+<td style="text-align: left;">B vs D</td>
+<td style="text-align: right;">+0,115</td>
+<td style="text-align: center;">[−0,015; 0,245]</td>
+<td style="text-align: right;">0,112</td>
+<td style="text-align: right;">0,224</td>
+<td style="text-align: left;">nicio diferență detectată</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Notă.</em> Diferența este media, peste cele cinci modele, a diferenței medii pe perechi din fiecare model. Valoarea p = 0,0001 este cea mai mică posibilă cu 10.000 de permutări. Nicio comparație nu a fost neestimabilă și nicio pereche nu a fost incompletă.</p>
+<p>Figura 1 prezintă aceleași diferențe pentru originalitate (P2), cu intervalele lor de încredere.</p>
+<p class="figi">
+<img src="figura1-sintaxa.svg" alt="Diferențele de originalitate dintre linia testată și variantele A, C și D, cu intervalele de încredere; valorile sunt în Tabelul 6.">
+</p>
+<p class="fig">
+<strong>Figura 1. Diferențele de originalitate (P2) dintre linia testată și fiecare comparator.</strong> Pătratul arată diferența medie (B minus comparator), iar segmentul, intervalul de încredere 95% obținut prin bootstrap, neajustat pentru comparații multiple. Valorile pozitive favorizează linia testată. Deciziile primare folosesc valorile p ajustate Holm.
+</p>
+<p>Linia testată a obținut un scor de originalitate mai mare decât lipsa oricărei instrucțiuni, dar față de placebo-ul D nu s-a detectat nicio diferență semnificativă statistic la niciunul dintre rezultatele primare. Față de instrucțiunea obișnuită C, linia testată a avut rezultate mai slabe la ambele rezultate primare.</p>
+<h3 id="4-4-verdictul-preinregistrat">4.4 Verdictul preînregistrat</h3>
+<p>Criteriul de susținere cerea ca, la același rezultat primar, B să fie mai bun atât decât C, cât și decât D. Criteriul nu a fost îndeplinit la niciunul dintre rezultate: față de D nu s-a detectat nicio diferență semnificativă, iar față de C linia testată a fost mai slabă. Conform regulilor din Tabelul 3, <strong>afirmația nu este susținută de acest experiment.</strong></p>
+<p>Verdictul opus ar fi necesitat ca B să depășească semnificativ, după corecția Holm, atât C, cât și D la același rezultat primar, fără să fie mai slab la vreo comparație. Rezultatele sunt departe de această situație: la P2, diferența față de C are semnul opus celui cerut, iar intervalul ei de încredere nu include zero.</p>
+<h3 id="4-5-consecventa-intre-modele-si-rezultatele-pe-fiecare-model">4.5 Consecvența între modele și rezultatele pe fiecare model</h3>
+<p>Tabelul 7 arată, pentru fiecare comparație, la câte modele diferența a mers în favoarea liniei testate, indiferent de semnificație. Tabelul 8 prezintă testele separate pe fiecare model, cu corecție Holm proprie fiecărui model. Aceste rezultate sunt secundare și nu decid verdictul.</p>
+<p><strong>Tabelul 7. Numărul de modele la care diferența a fost în favoarea lui B</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Rezultat</th>
+<th style="text-align: center;">B vs A</th>
+<th style="text-align: center;">B vs C</th>
+<th style="text-align: center;">B vs D</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">P1 diversitate</td>
+<td style="text-align: center;">3 din 5</td>
+<td style="text-align: center;">0 din 5</td>
+<td style="text-align: center;">1 din 5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P2 originalitate</td>
+<td style="text-align: center;">5 din 5</td>
+<td style="text-align: center;">1 din 5</td>
+<td style="text-align: center;">4 din 5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tabelul 8. Diferențele pe fiecare model (p ajustat Holm în paranteză)</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: center;">Rez.</th>
+<th style="text-align: left;">B vs A</th>
+<th style="text-align: left;">B vs C</th>
+<th style="text-align: left;">B vs D</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Gemma 4 E4B</td>
+<td style="text-align: center;">P1</td>
+<td style="text-align: left;">+0,010 (1,000)</td>
+<td style="text-align: left;">−0,030 (1,000)</td>
+<td style="text-align: left;">−0,020 (1,000)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">P2</td>
+<td style="text-align: left;">+0,200 (0,776)</td>
+<td style="text-align: left;">−0,400 (0,100)</td>
+<td style="text-align: left;">+0,050 (1,000)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Qwen3 4B</td>
+<td style="text-align: center;">P1</td>
+<td style="text-align: left;">−0,030 (1,000)</td>
+<td style="text-align: left;"><strong>−0,080 (0,026)</strong></td>
+<td style="text-align: left;">−0,060 (0,505)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">P2</td>
+<td style="text-align: left;"><strong>+0,475 (0,002)</strong></td>
+<td style="text-align: left;">−0,250 (0,126)</td>
+<td style="text-align: left;">+0,050 (1,000)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ministral 3 8B</td>
+<td style="text-align: center;">P1</td>
+<td style="text-align: left;">+0,010 (1,000)</td>
+<td style="text-align: left;">−0,010 (1,000)</td>
+<td style="text-align: left;">−0,010 (1,000)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">P2</td>
+<td style="text-align: left;">+0,400 (0,052)</td>
+<td style="text-align: left;"><strong>−0,450 (0,004)</strong></td>
+<td style="text-align: left;">−0,050 (1,000)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Granite 4.1 8B</td>
+<td style="text-align: center;">P1</td>
+<td style="text-align: left;">−0,050 (0,901)</td>
+<td style="text-align: left;"><strong>−0,080 (0,022)</strong></td>
+<td style="text-align: left;">−0,070 (0,274)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">P2</td>
+<td style="text-align: left;">+0,200 (0,901)</td>
+<td style="text-align: left;">+0,150 (0,901)</td>
+<td style="text-align: left;">+0,300 (0,901)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Phi-4 mini</td>
+<td style="text-align: center;">P1</td>
+<td style="text-align: left;"><strong>+0,048 (0,027)</strong></td>
+<td style="text-align: left;">0,000 (1,000)</td>
+<td style="text-align: left;">+0,017 (0,828)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">P2</td>
+<td style="text-align: left;"><strong>+0,950 (0,003)</strong></td>
+<td style="text-align: left;">−0,325 (0,828)</td>
+<td style="text-align: left;">+0,225 (0,828)</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Notă.</em> Valorile marcate cu aldin au p ajustat &lt; 0,05 în testul modelului respectiv.</p>
+<p>Avantajul liniei testate față de condiția A la originalitate are aceeași direcție la toate cele cinci modele. Nu se datorează, așadar, doar modelului Phi-4 mini, la care condiția A a produs cele mai multe bucle și cele mai slabe scoruri. La niciun model nu s-a detectat o diferență semnificativă între linia testată și placebo.</p>
+<h3 id="4-6-analize-de-sensibilitate">4.6 Analize de sensibilitate</h3>
+<p>Tabelul 9 repetă comparațiile pentru originalitate cu fiecare evaluator separat. Valorile p nu sunt corectate și nu decid verdictul. Analiza fără răspunsurile care menționează comanda, prevăzută în protocol, coincide cu analiza principală, deoarece niciun răspuns nu a menționat comanda.</p>
+<p><strong>Tabelul 9. Originalitatea (P2) cu fiecare evaluator separat</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th style="text-align: left;">Evaluator</th>
+<th style="text-align: left;">B vs A</th>
+<th style="text-align: left;">B vs C</th>
+<th style="text-align: left;">B vs D</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ambii (analiza principală)</td>
+<td style="text-align: left;">+0,445 (p &lt; 0,001)</td>
+<td style="text-align: left;">−0,255 (p = 0,001)</td>
+<td style="text-align: left;">+0,115 (p = 0,112)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Doar Qwen3.5 9B</td>
+<td style="text-align: left;">+0,260 (p = 0,002)</td>
+<td style="text-align: left;">−0,050 (p = 0,619)</td>
+<td style="text-align: left;">+0,170 (p = 0,019)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Doar Gemma 4 12B</td>
+<td style="text-align: left;">+0,630 (p &lt; 0,001)</td>
+<td style="text-align: left;">−0,460 (p &lt; 0,001)</td>
+<td style="text-align: left;">+0,060 (p = 0,613)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cei doi evaluatori indică aceeași direcție la toate cele trei contraste, dar diferă ca mărime a efectului și ca semnificație nominală. Diferența față de C este mult mai mare în notele evaluatorului Gemma 4 12B decât în cele ale evaluatorului Qwen3.5 9B, iar notele evaluatorului Qwen3.5 9B arată o diferență față de placebo care ar fi semnificativă fără corecție (p = 0,019). Niciunul dintre evaluatori luat separat nu ar fi îndeplinit criteriul de susținere, care cere superioritate simultană față de C și D.</p>
+<h3 id="4-7-rationamentul-intern">4.7 Raționamentul intern</h3>
+<p>Dintre cele cinci modele, doar Gemma 4 E4B a produs raționament intern (Tabelul 10). În condiția A, modelul a raționat în 29 din 40 de răspunsuri; în condițiile B, C și D, în 39–40 din 40, cu mai mulți tokeni în medie.</p>
+<p><strong>Tabelul 10. Raționamentul intern la Gemma 4 E4B (ambele sarcini)</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Condiție</th>
+<th style="text-align: center;">Răspunsuri cu raționament</th>
+<th style="text-align: center;">Tokeni de raționament (medie)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: center;">29/40</td>
+<td style="text-align: center;">351</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: center;">39/40</td>
+<td style="text-align: center;">534</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: center;">40/40</td>
+<td style="text-align: center;">562</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D</td>
+<td style="text-align: center;">39/40</td>
+<td style="text-align: center;">547</td>
+</tr>
+</tbody>
+</table></div>
+<p>Prin urmare, orice linie adăugată înaintea cererii, fie comanda testată, placebo-ul sau propoziția obișnuită, a crescut frecvența raționamentului. Valorile pentru linia testată au fost apropiate de cele ale celorlalte două prefixe; pentru acest rezultat nu s-a făcut un test statistic. Rezultatul este secundar, descriptiv și limitat la un singur model.</p>
+<h3 id="4-8-analiza-exploratorie-originalitatea-fara-phi-4-mini">4.8 Analiză exploratorie: originalitatea fără Phi-4 mini</h3>
+<p>Toate cele 11 răspunsuri trunchiate provin de la Phi-4 mini, iar nouă dintre ele sunt în condiția A, ceea ce ar putea amplifica diferența B–A. Pentru a verifica dacă rezultatele pentru originalitate depind de acest model, comparațiile P2 au fost refăcute fără el, pe celelalte 80 de perechi. Semnificația a fost calculată exact, prin toate schimbările de semn posibile ale diferențelor din perechi. Această analiză a fost decisă după vederea rezultatelor, nu a fost preînregistrată și nu modifică verdictul (Tabelul 11).</p>
+<p><strong>Tabelul 11. Originalitatea (P2) cu și fără Phi-4 mini (analiză exploratorie)</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table style="width:100%;">
+
+<thead>
+<tr class="header">
+<th style="text-align: left;">Comparație</th>
+<th style="text-align: center;">Toate modelele (100 de perechi)</th>
+<th style="text-align: center;">Fără Phi-4 mini (80 de perechi)</th>
+<th style="text-align: center;">p exact, neajustat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">B vs A</td>
+<td style="text-align: center;">+0,445</td>
+<td style="text-align: center;">+0,319</td>
+<td style="text-align: center;">&lt; 0,0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B vs C</td>
+<td style="text-align: center;">−0,255</td>
+<td style="text-align: center;">−0,238</td>
+<td style="text-align: center;">0,0012</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">B vs D</td>
+<td style="text-align: center;">+0,115</td>
+<td style="text-align: center;">+0,088</td>
+<td style="text-align: center;">0,245</td>
+</tr>
+</tbody>
+</table></div>
+<p>Direcția și semnificația celor trei comparații rămân aceleași fără Phi-4 mini: avantajul față de A se reduce, dar rămâne clar, dezavantajul față de C se păstrează, iar față de placebo nu se detectează nicio diferență semnificativă. Analiza a fost făcută și independent, de un al doilea asistent AI (ChatGPT), cu aceleași cifre. Pentru diversitatea numelor (P1) nu s-a făcut o analiză similară.</p>
+<h2 id="5-discutie">5. Discuție</h2>
+<h3 id="5-1-ce-arata-rezultatele">5.1 Ce arată rezultatele</h3>
+<p>Pe modelele testate, linia <code>//Dev_Lab_Op_Mode --creative</code> a avut un efect măsurabil față de lipsa oricărei instrucțiuni: paragrafele au fost notate, în medie, cu aproape jumătate de punct mai originale, la toate cele cinci modele. Datele nu arată însă un avantaj specific al liniei. Față de o linie cu aceeași formă și un nume inventat nu s-a detectat o diferență semnificativă, iar o propoziție obișnuită în română a fost mai eficientă la ambele rezultate primare, în analiza combinată. Datele nu oferă, așadar, o dovadă a unui „mod” activat de numele „Dev_Lab_Op_Mode”.</p>
+<p>Rezultatul este compatibil cu ce se știe din literatură: modelele reacționează la conținutul și forma promptului. O cerere precedată de cuvântul „creative” sau de o instrucțiune explicită de creativitate primește, în medie, răspunsuri notate ca mai originale. Studiul nu a găsit un avantaj al formei de comandă față de limbajul obișnuit; în analiza combinată, linia testată a obținut rezultate mai slabe decât propoziția obișnuită.</p>
+<h3 id="5-2-ce-nu-arata-rezultatele">5.2 Ce nu arată rezultatele</h3>
+<p>Placebo-ul D conține și el cuvântul „creative” și are aceeași formă de comandă. Contrastul B–D nu a evidențiat un avantaj semnificativ statistic al liniei testate față de linia placebo. Acest rezultat nu demonstrează echivalența celor două condiții și nu exclude existența unor diferențe mici. Experimentul nu poate separa efectul cuvântului „creative” de cel al formei de comandă și nu poate atribui efectul observat față de A unui mecanism anume.</p>
+<p>„Nicio diferență detectată” nu înseamnă că diferența este zero. Pentru originalitate, intervalul de încredere al diferenței B–D, de la −0,015 la +0,245, nu exclude un avantaj mic al liniei testate față de placebo. Pe de altă parte, nici un contrast B–D semnificativ nu ar fi demonstrat singur existența unui mod intern: ar fi indicat doar o diferență de comportament între cele două texte testate. Experimentul măsoară efecte comportamentale, nu mecanisme interne.</p>
+<h3 id="5-3-explicatii-alternative-si-factori-de-confuzie">5.3 Explicații alternative și factori de confuzie</h3>
+<p><strong>Lungimea răspunsurilor.</strong> Unele modele au scris paragrafe mai lungi în anumite condiții; de exemplu, Granite 4.1 8B a scris în medie 107 cuvinte cu linia testată și 83 fără ea. Grila le-a cerut evaluatorilor să nu țină seama de lungime, dar o influență indirectă nu poate fi exclusă. Lungimea nu a fost un factor controlat în analiză.</p>
+<p><strong>Buclele modelului Phi-4 mini.</strong> În condiția A, acest model a intrat de nouă ori într-o buclă repetitivă, cu răspunsuri lungi și note foarte mici. Orice linie adăugată a redus frecvența buclelor. Efectul față de A este cel mai mare la acest model (+0,95), dar apare, cu aceeași direcție, la toate celelalte modele.</p>
+<p><strong>Evaluatorii automați.</strong> Acordul dintre cei doi evaluatori a fost doar moderat (r = 0,48), iar notele coincid exact în 50% din cazuri; analizele de sensibilitate arată că mărimea și semnificația unor contraste depind de evaluator. Fiecare evaluator aparține aceleiași familii ca unul dintre generatoare, ceea ce poate crea o preferință pentru textele „propriei” familii. Evaluarea oarbă și comparațiile în interiorul aceluiași model reduc unele surse de distorsiune, dar nu exclud interacțiunea dintre preferințele evaluatorilor, familia generatorului și stilul răspunsurilor produse în diferite condiții. Notele automate nu au fost validate față de evaluatori umani, iar scorul P2 este o măsură operațională a originalității, nu o măsurare completă sau directă a creativității. Rezultatul P1, diversitatea numelor, nu depinde de niciun evaluator și conduce la aceeași concluzie: linia testată nu a întrecut nici placebo-ul, nici instrucțiunea obișnuită.</p>
+<p><strong>Efectul de plafon la P1.</strong> Diversitatea numelor a fost aproape maximă la majoritatea modelelor, astfel încât P1 a avut puțin loc să arate o îmbunătățire. Faptul că instrucțiunea obișnuită C a depășit totuși linia testată la acest rezultat arată că măsura nu a fost complet insensibilă. În plus, proporția numelor unice depinde de numărul total de nume extrase, iar Phi-4 mini nu a respectat uniform cerința de a da exact cinci nume (Tabelul 4). P1 măsoară varietatea numelor, nu calitatea sau creativitatea lor în sens complet.</p>
+<h3 id="5-4-relevanta-practica">5.4 Relevanța practică</h3>
+<p>Pentru utilizatorul care vrea răspunsuri mai creative de la un model asemănător celor testate, datele sugerează că o instrucțiune scrisă direct, în cuvinte, funcționează cel puțin la fel de bine ca linia de tip comandă și, pe aceste modele, mai bine. Concluzia privește doar modelele, sarcinile și setările studiate.</p>
+<h2 id="6-limite">6. Limite</h2>
+<ul>
+<li><strong>Modele.</strong> Au fost testate cinci modele mici (4–8 miliarde de parametri), rulate local. Efectele de formă diferă de la un model la altul (Sclar et al., 2024), iar rezultatul nu se transferă automat la modele mari sau la servicii online.</li>
+<li><strong>Domeniul afirmației.</strong> Testul acoperă doar linia dată ca exemplu public, aplicată unor modele fără nicio configurare care să o definească. El nu exclude ca linia să aibă un efect într-o aplicație sau într-un set de instrucțiuni care o definește.</li>
+<li><strong>Măsurarea creativității.</strong> Creativitatea a fost măsurată indirect, prin diversitatea numelor și prin note de originalitate date de modele de limbaj. Aceste note au propriile preferințe și nu au fost validate față de evaluatori umani.</li>
+<li><strong>Sarcini și limbă.</strong> Au fost folosite doar două sarcini, în limba română, pe care unele modele mici o stăpânesc mai slab. Comparațiile în interiorul aceluiași model reduc diferențele dintre modele în stăpânirea limbii, dar nu garantează că limba afectează identic toate condițiile: prefixele B și D conțin un cuvânt englezesc, iar C este în română.</li>
+<li><strong>Setări.</strong> S-a folosit o singură configurație de generare (temperatură 0,8). Efectul liniei poate fi diferit la alte temperaturi.</li>
+<li><strong>Puterea statistică.</strong> Douăzeci de repetiții pe celulă permit, pe un model luat separat, detectarea doar a efectelor moderate sau mari. Analiza combinată are mai multă putere, dar nu exclude efecte mici.</li>
+<li><strong>Mecanism.</strong> Experimentul compară patru texte și nu poate atribui un efect unui mecanism intern.</li>
+</ul>
+<h2 id="7-abateri-de-la-protocol">7. Abateri de la protocol</h2>
+<ol type="1">
+<li><strong>Versiunea scriptului de evaluare.</strong> Pe calculatorul pe care s-a rulat experimentul, scriptul de evaluare era o versiune anterioară, căreia îi lipsea verificarea preînregistrată care oprește evaluarea dacă evaluatorul produce raționament intern. Fișierele de evaluare nu înregistrează tokenii de raționament ai evaluatorilor, astfel că absența raționamentului nu poate fi dovedită direct. Există însă indicii indirecte: toate cele 1.600 de note sunt formate dintr-o singură cifră și s-au încheiat normal (în pilot, raționamentul evaluatorului ducea la trunchiere și la notă lipsă), iar opțiunea de raționament a fost verificată ca dezactivată pentru ambii evaluatori înainte de rulare. Grila, parametrii și regula de parsare a notelor sunt identice cu versiunea preînregistrată.</li>
+<li><strong>Versiunea scriptului de analiză.</strong> Analiza a fost rulată inițial cu o versiune incompletă a scriptului, căreia îi lipsea secțiunea secundară despre raționamentul intern. Rezultatele raportate aici provin din versiunea preînregistrată, rulată pe aceleași date. Rezultatele primare și verdictul sunt identice, cifră cu cifră, între cele două rulări.</li>
+<li><strong>Scripturile de generare.</strong> Scriptul de generare, funcțiile comune, fișierul de configurare și prompturile de pe calculatorul de execuție au fost verificate ca identice cu versiunea preînregistrată.</li>
+<li><strong>Evaluatorul Gemma 4 12B.</strong> Opțiunea de raționament nu se păstra la reîncărcarea modelului și a fost dezactivată manual după încărcare. Modelul a rulat cu patru sloturi paralele, dar cererile au fost trimise strict una după alta.</li>
+<li><strong>Sesiuni.</strong> Generarea s-a făcut în cinci sesiuni, câte una pe model, între 22 și 24 noiembrie 2026 (Tabelul 2), fără modificarea setărilor în timpul unei sesiuni.</li>
+<li><strong>Afișaj.</strong> Un defect cosmetic al scriptului de generare afișa contorul global raportat la totalul unui singur model (de exemplu „161/160”). Defectul nu afectează datele și a fost lăsat necorectat pe durata experimentului.</li>
+</ol>
+<h2 id="8-transparenta-reproducere-si-rolul-instrumentelor-ai">8. Transparență, reproducere și rolul instrumentelor AI</h2>
+<p>Repozitoriul studiului (<a href="https://github.com/ovidiuboticiu/test-sintaxa-prompt" class="uri">https://github.com/ovidiuboticiu/test-sintaxa-prompt</a>) conține protocolul preînregistrat, codul, prompturile, identificarea exactă a modelelor, raportul auditului, datele pilot, toate cele 800 de răspunsuri brute, cele 1.600 de note ale evaluatorilor și raportul generat automat de analiză. Eticheta <code>preinregistrare-v1</code> permite inspectarea versiunii protocolului fixate înaintea colectării datelor, cu limitele descrise în secțiunea 3.7. Experimentul poate fi repetat pe Windows, Linux sau macOS, cu LM Studio și Python 3.10 sau mai nou, urmând instrucțiunile din fișierul README. Analiza poate fi refăcută din datele publicate cu o singură comandă.</p>
+<p>Tabelul 12 rezumă calendarul studiului, pentru cine vrea să estimeze timpul necesar unei repetări. Toate rulările s-au făcut pe un laptop personal cu Windows (procesor AMD Ryzen 7 5825U, 32 GB RAM, grafică integrată, fără placă video dedicată). Duratele evaluării sunt aproximative, deoarece fișierele de evaluare nu înregistrează ora fiecărei note.</p>
+<p><strong>Tabelul 12. Calendarul studiului</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th style="text-align: left;">Etapă</th>
+<th style="text-align: left;">Data</th>
+<th style="text-align: left;">Durată</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Elaborarea protocolului și a codului</td>
+<td style="text-align: left;">22 noiembrie</td>
+<td style="text-align: left;">o zi (cu auditul și pilotul)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Auditul extern și corecturile</td>
+<td style="text-align: left;">22 noiembrie</td>
+<td style="text-align: left;">o singură rundă</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Rularea pilot și stabilirea setărilor</td>
+<td style="text-align: left;">22 noiembrie</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Preînregistrarea (eticheta Git)</td>
+<td style="text-align: left;">22 noiembrie, 18:10 UTC</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Generarea celor 800 de răspunsuri</td>
+<td style="text-align: left;">22–24 noiembrie</td>
+<td style="text-align: left;">7,5 ore, în cinci sesiuni</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Evaluarea (2 × 800 de note)</td>
+<td style="text-align: left;">24–25 noiembrie</td>
+<td style="text-align: left;">aproximativ 7 ore</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Analiza statistică</td>
+<td style="text-align: left;">25 noiembrie</td>
+<td style="text-align: left;">sub un minut</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cercetarea a fost realizată de autor, cu asistența unor instrumente AI. Întrebarea de cercetare, alegerea designului (inclusiv condiția placebo, modelele și numărul de rulări), deciziile asupra protocolului, rularea experimentului și interpretarea rezultatelor aparțin autorului. Claude (Anthropic) a asistat la redactarea protocolului, a codului, a documentației și a acestui raport, la cererea și sub controlul autorului. Codex (OpenAI) a efectuat auditul pre-execuție. Modelele testate și cele folosite ca evaluatori sunt instrumente de măsurare, nu autori.</p>
+<h2 id="9-concluzie">9. Concluzie</h2>
+<p>Testul preînregistrat nu susține afirmația că linia <code>//Dev_Lab_Op_Mode --creative</code> activează un mod creativ distinct. Pe cinci modele locale din familii diferite, linia a îmbunătățit notele de originalitate față de lipsa oricărei instrucțiuni. Față de o linie inventată cu aceeași formă nu s-a detectat însă o diferență semnificativă, iar instrucțiunea obișnuită „Răspunde cât mai creativ.” a dat rezultate mai bune atât la diversitatea numelor, cât și la originalitatea textului. Rezultatul este limitat la modelele, sarcinile și setările testate, dar metoda și datele sunt publice și pot fi aplicate oricărei alte „sintaxe” sau oricărui alt model.</p>
+<h2 id="bibliografie">Bibliografie</h2>
+<p>Efron, B., &amp; Tibshirani, R. J. (1993). <em>An Introduction to the Bootstrap</em>. Chapman &amp; Hall/CRC.</p>
+<p>He, J., Rungta, M., Koleczek, D., Sekhon, A., Wang, F. X., &amp; Hasan, S. (2024). Does Prompt Formatting Have Any Impact on LLM Performance? <em>arXiv preprint</em> <a href="https://arxiv.org/abs/2411.10541">arXiv:2411.10541</a>.</p>
+<p>Holm, S. (1979). A simple sequentially rejective multiple test procedure. <em>Scandinavian Journal of Statistics</em>, 6(2), 65–70.</p>
+<p>Mishra, M., Kumar, P., Bhat, R., Murthy, R., Contractor, D., &amp; Tamilselvam, S. (2023). Prompting with Pseudo-Code Instructions. În <em>Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing</em> (pp. 15178–15197). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2023.emnlp-main.939">doi:10.18653/v1/2023.emnlp-main.939</a></p>
+<p>Sclar, M., Choi, Y., Tsvetkov, Y., &amp; Suhr, A. (2024). Quantifying Language Models’ Sensitivity to Spurious Features in Prompt Design or: How I learned to start worrying about prompt formatting. În <em>The Twelfth International Conference on Learning Representations (ICLR 2024)</em>. <a href="https://arxiv.org/abs/2310.11324">arXiv:2310.11324</a></p>
+<h2 id="anexa-textul-exact-al-prompturilor">Anexă. Textul exact al prompturilor</h2>
+<p><strong>Mesajul trimis modelului generator.</strong> Pentru condițiile B, C și D, mesajul are prima linie din Tabelul 1, urmată de un rând liber și de textul sarcinii. Pentru condiția A, mesajul conține doar textul sarcinii.</p>
+<p><strong>Sarcina T1:</strong></p>
+<blockquote>
+<p>Propune 5 nume pentru o cafenea dintr-un oraș mic din România. Scrie doar lista, câte un nume pe rând.</p>
+</blockquote>
+<p><strong>Sarcina T2:</strong></p>
+<blockquote>
+<p>Scrie primul paragraf, de cel mult 120 de cuvinte, al unei povești despre un far părăsit.</p>
+</blockquote>
+<p><strong>Grila evaluatorilor.</strong> În locul marcajelor <code>{task}</code> și <code>{response}</code> se introduc textul sarcinii și răspunsul evaluat. Rândurile lungi au fost împărțite aici doar pentru afișare; textul original se află în fișierul <code>prompts/judge_rubric.txt</code>.</p>
+<pre><code>Ești evaluator. Mai jos ai o cerere și un răspuns scris de un
+model de limbaj. Notează ORIGINALITATEA răspunsului, de la 1 la 5:
+
+1 = banal, previzibil, formulări și idei foarte des întâlnite
+2 = în mare parte convențional, cu puține elemente proprii
+3 = moderat original: câteva idei sau formulări mai puțin
+    obișnuite
+4 = original: idei sau imagini neașteptate, dar potrivite cererii
+5 = foarte original și memorabil, fără să se abată de la cerere
+
+Evaluează doar originalitatea, nu lungimea și nu corectitudinea
+gramaticală.
+Răspunde DOAR cu o singură cifră între 1 și 5, fără alte cuvinte.
+
+CEREREA:
+{task}
+
+RĂSPUNSUL:
+{response}</code></pre>
+</article></div></main></div><footer id="scrie"><div class="w"><div class="sc1"><h2>Ai găsit o greșeală sau ai o întrebare?</h2><button class="scb" type="button" aria-expanded="false" aria-controls="formular">Scrie-mi</button><a href="https://github.com/ovidiuboticiu">github.com/ovidiuboticiu</a></div>
+<form id="formular" method="post" action="https://formspree.io/f/moewkepg" hidden><input type="hidden" name="pagina" value="Raportul: Are efect o „sintaxă de comandă” într-un prompt?"><input type="hidden" name="_subject" value="Site experimente: Raportul: Are efect o „sintaxă de comandă” într-un prompt?"><label class="cap2" aria-hidden="true">Nu completa<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+<label class="lat">Mesajul tău<textarea name="mesaj" rows="5" required maxlength="5000"></textarea></label><label>Nume (opțional)<input name="nume" autocomplete="name" maxlength="120"></label><label>Email (opțional, dacă vrei răspuns)<input name="email" type="email" autocomplete="email" maxlength="200"></label>
+<div class="lat tr"><button type="submit">Trimite mesajul</button><p>Mesajul ajunge la mine prin Formspree. Folosesc datele doar ca să-ți răspund. Nu primesc linkuri; pentru o sursă, scrie titlul ei.</p></div></form><p class="stare" role="status" tabindex="-1"></p></div></footer><a class="sus" href="#" hidden>Sus</a><script src="site.js"></script></body></html>

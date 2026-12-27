@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="ro" class=cit><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src https://formspree.io; form-action https://formspree.io; base-uri 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Raportul: Caută agentul în memorie dacă îi arăți lista notițelor? – Ovidiu Boticiu</title><meta name="description" content="Raportul complet al experimentului „Caută agentul în memorie dacă îi arăți lista notițelor?”, cu cuprins, de citit în pagină sau de descărcat ca PDF."><meta property="og:title" content="Raportul: Caută agentul în memorie dacă îi arăți lista notițelor? – Ovidiu Boticiu"><meta property="og:description" content="Raportul complet al experimentului „Caută agentul în memorie dacă îi arăți lista notițelor?”, cu cuprins, de citit în pagină sau de descărcat ca PDF."><meta property="og:type" content="website"><meta property="og:locale" content="ro_RO"><meta property="og:url" content="https://ovidiuboticiu.github.io/raport-cuprinsul-memoriei.html"><link rel="canonical" href="https://ovidiuboticiu.github.io/raport-cuprinsul-memoriei.html"><meta property="og:image" content="https://ovidiuboticiu.github.io/previzualizare.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="preload" href="mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="mona-sans-latin-ext-wdth-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonturi.css"><link rel="stylesheet" href="style.css"><noscript><style>#formular{display:grid!important}.scb{display:none}</style></noscript></head><body><div class="view"><header class="c3"><nav class="w" aria-label="Pagini"><a class="brand" href="index.html">Ovidiu Boticiu – experimente AI</a><a href="experimente.html">Toate experimentele</a><a href="ce-am-aflat.html">Ce am aflat</a><a href="se-spune-ca.html">Se spune că…</a><a href="cum-lucrez.html">Cum lucrez</a><a href="despre-mine.html">Despre mine</a></nav><div class="w rtop"><a href="cuprinsul-memoriei.html">Înapoi la experiment</a><h1>Caută un agent AI local în memoria lui dacă îi pui în prompt lista notițelor?</h1><p>Un experiment preînregistrat cu Qwen3.5 4B și 9B, pe un laptop fără placă video</p><p>Raport tehnic, 1 decembrie 2026. Fără evaluare inter pares umană.</p><p class="links"><a class="p" href="rapoarte/raport_cuprinsul_memoriei.pdf" download>Descarcă PDF (109 KB)</a></p></div></header>
+<main class="w hc3"><details class="mob"><summary>Cuprins</summary><nav aria-label="Cuprins"><ol><li><a href="#rezumat">Rezumat</a></li><li><a href="#abstract">Abstract</a></li><li><a href="#1-introducere">1. Introducere</a></li><li><a href="#2-intrebarea">2. Întrebarea</a></li><li><a href="#3-context-si-literatura">3. Context și literatură</a></li><li><a href="#4-metoda">4. Metodă</a><ol><li><a href="#4-1-design">4.1 Design</a></li><li><a href="#4-2-material">4.2 Material</a></li><li><a href="#4-3-agentul-si-uneltele">4.3 Agentul și uneltele</a></li><li><a href="#4-4-textele-vazute-de-model">4.4 Textele văzute de model</a></li><li><a href="#4-5-masuri-si-oracol">4.5 Măsuri și oracol</a></li><li><a href="#4-6-modele-si-mediul-de-rulare">4.6 Modele și mediul de rulare</a></li><li><a href="#4-7-analiza-si-regulile-de-decizie">4.7 Analiza și regulile de decizie</a></li><li><a href="#4-8-volumul-si-verdictele-accesibile">4.8 Volumul și verdictele accesibile</a></li></ol></li><li><a href="#5-desfasurare-si-integritate">5. Desfășurare și integritate</a><ol><li><a href="#5-1-audit">5.1 Audit</a></li><li><a href="#5-2-pilot-si-corectura">5.2 Pilot și corectura</a></li><li><a href="#5-3-inghetarea">5.3 Înghețarea</a></li><li><a href="#5-4-fluxul-rularilor">5.4 Fluxul rulărilor</a></li><li><a href="#5-5-controlul-analizei">5.5 Controlul analizei</a></li><li><a href="#5-6-validarea-umana">5.6 Validarea umană</a></li><li><a href="#5-7-abateri-de-la-protocol">5.7 Abateri de la protocol</a></li></ol></li><li><a href="#6-rezultate">6. Rezultate</a><ol><li><a href="#6-1-rezultatele-pe-conditii">6.1 Rezultatele pe condiții</a></li><li><a href="#6-2-comparatia-principala-b-d">6.2 Comparația principală: B − D</a></li><li><a href="#6-3-comparatia-secundara-b-a">6.3 Comparația secundară: B − A</a></li><li><a href="#6-4-analize-descriptive">6.4 Analize descriptive</a></li><li><a href="#6-5-probleme-de-executie-raspunsurile-taiate-la-limita-de-to">6.5 Probleme de execuție: răspunsurile tăiate la limita de tokeni</a></li></ol></li><li><a href="#7-discutie">7. Discuție</a><ol><li><a href="#7-1-ce-arata-rezultatele">7.1 Ce arată rezultatele</a></li><li><a href="#7-2-ce-nu-arata-rezultatele">7.2 Ce nu arată rezultatele</a></li><li><a href="#7-3-explicatii-alternative">7.3 Explicații alternative</a></li><li><a href="#7-4-relevanta-practica">7.4 Relevanța practică</a></li><li><a href="#7-5-ce-ar-fi-schimbat-concluzia">7.5 Ce ar fi schimbat concluzia</a></li><li><a href="#7-6-lectii-de-proces">7.6 Lecții de proces</a></li><li><a href="#7-7-intrebari-deschise">7.7 Întrebări deschise</a></li></ol></li><li><a href="#8-limite">8. Limite</a></li><li><a href="#9-transparenta-reproducere-si-rolul-instrumentelor-ai">9. Transparență, reproducere și rolul instrumentelor AI</a></li><li><a href="#10-concluzie">10. Concluzie</a></li><li><a href="#bibliografie">Bibliografie</a></li><li><a href="#anexa-a-textele-vazute-de-model-si-regulile-oracolului">Anexa A. Textele văzute de model și regulile oracolului</a></li><li><a href="#anexa-b-rezultatele-pe-sarcini">Anexa B. Rezultatele pe sarcini</a></li><li><a href="#anexa-c-fisa-de-reproducere">Anexa C. Fișa de reproducere</a></li><li><a href="#anexa-d-exemple-de-sarcini">Anexa D. Exemple de sarcini</a></li></ol></nav></details><div class="cols"><aside class="toc" aria-label="Cuprins"><strong>Cuprins</strong><ol><li><a href="#rezumat">Rezumat</a></li><li><a href="#abstract">Abstract</a></li><li><a href="#1-introducere">1. Introducere</a></li><li><a href="#2-intrebarea">2. Întrebarea</a></li><li><a href="#3-context-si-literatura">3. Context și literatură</a></li><li><a href="#4-metoda">4. Metodă</a><ol><li><a href="#4-1-design">4.1 Design</a></li><li><a href="#4-2-material">4.2 Material</a></li><li><a href="#4-3-agentul-si-uneltele">4.3 Agentul și uneltele</a></li><li><a href="#4-4-textele-vazute-de-model">4.4 Textele văzute de model</a></li><li><a href="#4-5-masuri-si-oracol">4.5 Măsuri și oracol</a></li><li><a href="#4-6-modele-si-mediul-de-rulare">4.6 Modele și mediul de rulare</a></li><li><a href="#4-7-analiza-si-regulile-de-decizie">4.7 Analiza și regulile de decizie</a></li><li><a href="#4-8-volumul-si-verdictele-accesibile">4.8 Volumul și verdictele accesibile</a></li></ol></li><li><a href="#5-desfasurare-si-integritate">5. Desfășurare și integritate</a><ol><li><a href="#5-1-audit">5.1 Audit</a></li><li><a href="#5-2-pilot-si-corectura">5.2 Pilot și corectura</a></li><li><a href="#5-3-inghetarea">5.3 Înghețarea</a></li><li><a href="#5-4-fluxul-rularilor">5.4 Fluxul rulărilor</a></li><li><a href="#5-5-controlul-analizei">5.5 Controlul analizei</a></li><li><a href="#5-6-validarea-umana">5.6 Validarea umană</a></li><li><a href="#5-7-abateri-de-la-protocol">5.7 Abateri de la protocol</a></li></ol></li><li><a href="#6-rezultate">6. Rezultate</a><ol><li><a href="#6-1-rezultatele-pe-conditii">6.1 Rezultatele pe condiții</a></li><li><a href="#6-2-comparatia-principala-b-d">6.2 Comparația principală: B − D</a></li><li><a href="#6-3-comparatia-secundara-b-a">6.3 Comparația secundară: B − A</a></li><li><a href="#6-4-analize-descriptive">6.4 Analize descriptive</a></li><li><a href="#6-5-probleme-de-executie-raspunsurile-taiate-la-limita-de-to">6.5 Probleme de execuție: răspunsurile tăiate la limita de tokeni</a></li></ol></li><li><a href="#7-discutie">7. Discuție</a><ol><li><a href="#7-1-ce-arata-rezultatele">7.1 Ce arată rezultatele</a></li><li><a href="#7-2-ce-nu-arata-rezultatele">7.2 Ce nu arată rezultatele</a></li><li><a href="#7-3-explicatii-alternative">7.3 Explicații alternative</a></li><li><a href="#7-4-relevanta-practica">7.4 Relevanța practică</a></li><li><a href="#7-5-ce-ar-fi-schimbat-concluzia">7.5 Ce ar fi schimbat concluzia</a></li><li><a href="#7-6-lectii-de-proces">7.6 Lecții de proces</a></li><li><a href="#7-7-intrebari-deschise">7.7 Întrebări deschise</a></li></ol></li><li><a href="#8-limite">8. Limite</a></li><li><a href="#9-transparenta-reproducere-si-rolul-instrumentelor-ai">9. Transparență, reproducere și rolul instrumentelor AI</a></li><li><a href="#10-concluzie">10. Concluzie</a></li><li><a href="#bibliografie">Bibliografie</a></li><li><a href="#anexa-a-textele-vazute-de-model-si-regulile-oracolului">Anexa A. Textele văzute de model și regulile oracolului</a></li><li><a href="#anexa-b-rezultatele-pe-sarcini">Anexa B. Rezultatele pe sarcini</a></li><li><a href="#anexa-c-fisa-de-reproducere">Anexa C. Fișa de reproducere</a></li><li><a href="#anexa-d-exemple-de-sarcini">Anexa D. Exemple de sarcini</a></li></ol></aside><article class="doc"><h2 id="rezumat">Rezumat</h2>
+<p><strong>Obiectiv.</strong> Mulți asistenți AI au o memorie separată, cu notițe despre utilizator, pe care o pot consulta printr-o căutare. O notiță ajută însă doar dacă asistentul se gândește s-o caute și o găsește. Studiul a verificat dacă un asistent local mic ajunge mai des la informația potrivită atunci când în instrucțiunile lui inițiale apare lista titlurilor notițelor.</p>
+<p><strong>Metodă.</strong> Două modele locale, Qwen3.5 de 4 și de 9 miliarde de parametri, rulate pe un laptop fără placă video, au avut o memorie de 40 de notițe fictive în română și o unealtă de căutare pe cuvinte. Au primit 60 de cereri în care memoria nu era pomenită, dar o notiță decidea răspunsul corect, în patru variante de instrucțiuni: doar unealta; unealta și o scurtă reamintire a memoriei; aceeași reamintire plus lista titlurilor; notița potrivită dată direct. În primele trei variante, reușita a cerut ca o căutare să aducă notița potrivită, iar agentul să aleagă răspunsul corect dintre trei variante; când notița a fost dată direct, a contat doar răspunsul corect. Regulile de interpretare au fost fixate înainte de rulare.</p>
+<p><strong>Rezultate.</strong> Doar cu unealta, agentul a reușit la 47% (modelul mic) și 52% (modelul mare) din cereri; cu reamintirea, la 63% și 80%; cu reamintirea și lista titlurilor, la 73% și 90%; cu notița dată direct, la 95% și 98%. Reamintirea și lista, împreună, au adus față de unealta singură +26,7 puncte procentuale la modelul mic (IC 95% [+10,0; +43,3]) și +38,3 la cel mare ([+25,0; +53,3]): verdict <strong>ajută</strong>. Lista peste simpla reamintire a adus +10,0 puncte la ambele modele, dar intervalele au cuprins și zero ([−3,3; +23,3] și [−1,7; +21,7]): verdict <strong>neconcludent</strong>. Doar cu unealta, modelul mic adesea nu căuta deloc, iar cel mare căuta, dar nu găsea mereu notița. Lista a adăugat circa 211 tokeni (fragmente de text procesate de model) la instrucțiunile inițiale. Cu reamintirea și lista, modelul mic a căutat inutil în 3 din 10 cereri fără legătură cu memoria, față de 7 cu reamintirea singură și 0 cu unealta singură.</p>
+<p><strong>Concluzie.</strong> Într-o situație asemănătoare (model local mic, memorie mică, căutare pe cuvinte), dacă agentul are doar unealta de căutare, merită încercată o scurtă reamintire a memoriei împreună cu lista titlurilor notițelor: în experiment, a crescut la ambele modele proporția cererilor în care agentul a găsit notița potrivită și a ales răspunsul corect. Dacă folosești deja reamintirea, nu se știe încă dacă adăugarea listei ajută. Merită urmărit și cât de des caută agentul fără rost. Rezultatele nu se extind la memorii mari, la căutare semantică sau la alte familii de modele.</p>
+<p><strong>Cuvinte-cheie:</strong> agenți cu memorie; modele de limbaj locale; apelarea uneltelor; recuperarea informației; inginerie a prompturilor; preînregistrare; bootstrap pe grupuri.</p>
+<div lang="en"><h2 id="abstract">Abstract</h2>
+<p><strong>Background.</strong> Many AI assistants keep a separate memory of notes about the user, which they can consult through a search tool. A note only helps if the assistant decides to look for it and finds it.</p>
+<p><strong>Question.</strong> Does a small local assistant reach the right information more often when its initial instructions list the titles of its notes?</p>
+<p><strong>Design.</strong> Two local models, Qwen3.5 with 4 and 9 billion parameters, ran on a laptop without a dedicated graphics card, with a memory of 40 fictional Romanian notes and a keyword search tool. They received 60 requests that did not mention memory, although one note determined the correct answer, under four instruction variants: the tool alone; the tool plus a short reminder of the memory; the same reminder plus the list of titles; and the relevant note given directly. In the first three conditions, a search had to return the note and the agent had to pick the correct one of three answers; with the note supplied, only the answer counted. The protocol was audited by a separate AI tool (not human peer review), piloted and frozen before the main run.</p>
+<p><strong>Results.</strong> With the tool alone, the agent succeeded on 47% (smaller model) and 52% (larger model) of requests; with the reminder, 63% and 80%; with the reminder and titles, 73% and 90%; with the note given directly, 95% and 98%. The reminder and titles together improved on the tool alone by +26.7 percentage points for the smaller model (95% CI +10.0 to +43.3) and +38.3 for the larger one (+25.0 to +53.3): verdict <strong>helps</strong>. The titles over the reminder alone added +10.0 points for both models, but the intervals included zero (−3.3 to +23.3 and −1.7 to +21.7): verdict <strong>inconclusive</strong>. With the tool alone, the smaller model often did not search at all; the larger one searched but did not always find the note. The titles added about 211 tokens to the initial prompt. With both, the smaller model searched needlessly on 3 of 10 unrelated requests (7 with the reminder alone, 0 with the tool alone).</p>
+<p><strong>Conclusion.</strong> In a similar setup (small local model, small memory, keyword search), if your agent has only a search tool, it is worth trying a short memory reminder together with the list of note titles: in this experiment, both models more often retrieved the right note and chose the correct answer. If you already use a reminder, it remains unclear whether adding the titles helps. Also track unnecessary searches. The results do not extend to large memories, semantic search or other model families.</p>
+<p><strong>Keywords:</strong> memory-augmented agents; local language models; tool calling; information retrieval; prompt engineering; preregistration; cluster bootstrap.</p>
+</div><h2 id="1-introducere">1. Introducere</h2>
+<p>Asistenții bazați pe modele de limbaj sunt tot mai des echipați cu o memorie externă: notițe despre utilizator, documente, conversații anterioare. Modelul nu are aceste informații în contextul curent; le poate aduce doar printr-o unealtă de căutare. O informație stocată ajută deci doar dacă agentul decide să o caute și reușește să o găsească.</p>
+<p>Întrebarea a fost pusă public într-o discuție despre memoria sistemelor AI: cum poate un astfel de sistem să recupereze o informație uitată, dacă nu mai știe nici măcar că informația există? Răspunsurile din discuție au propus o căutare hibridă, aducerea informației înapoi în context prin RAG sau GraphRAG, fixarea în context a informațiilor mereu relevante și un agent care consultă memoria la fiecare problemă. Niciuna nu a atins direct partea de decizie: ce îl face pe agent să caute, atunci când cererea nu pomenește memoria?</p>
+<p>Studiul testează o intervenție ieftină, pe care o poate aplica oricine își configurează un agent local: un <strong>cuprins</strong> al memoriei, format doar din titlurile notițelor, pus în promptul de sistem. Cuprinsul nu dezvăluie faptele, ci doar temele despre care există informații. Pentru a separa efectul titlurilor de efectul unei simple reamintiri că memoria există, designul a inclus o condiție intermediară, cu aceeași reamintire, dar fără titluri.</p>
+<h2 id="2-intrebarea">2. Întrebarea</h2>
+<p><strong>Întrebarea preînregistrată:</strong> la un agent local cu memorie (Qwen3.5 4B și Qwen3.5 9B), un cuprins format doar din titlurile notițelor, pus în promptul de sistem, crește proporția răspunsurilor cu „literă corectă și țintă prezentă”, la cererile în care nevoia de memorie nu este spusă explicit, față de o simplă reamintire că memoria există?</p>
+<p><strong>Ipoteze.</strong> H1 (principală): B − D &gt; 0. H2 (exploratorie): efectul B − D diferă între cele două modele.</p>
+<p><strong>Decizia practică.</strong> Dacă titlurile ajută peste reamintire, merită luate în calcul în promptul unui agent local cu memorie asemănător; dacă practic nu ajută, o frază de reamintire ar putea fi suficientă, iar tokenii cuprinsului pot fi economisiți. Un rezultat neconcludent nu susține niciuna dintre cele două concluzii.</p>
+<p><strong>Ce nu testează.</strong> Experimentul nu studiază uitarea din antrenarea modelelor și nici informații șterse: informația există întotdeauna în memoria externă. Nu testează memorii mari, căutare semantică sau alte familii de modele.</p>
+<h2 id="3-context-si-literatura">3. Context și literatură</h2>
+<p>Înainte de design s-a făcut o căutare a lucrărilor apropiate (etapa numită de autor <em>NoveltyGate</em>), repetată independent cu un al doilea asistent AI. A fost o căutare țintită pe web (arXiv, ACL Anthology, GitHub), nu o revizuire sistematică.</p>
+<p><strong>Memorie ierarhică și consultată de agent.</strong> MemGPT [1] tratează contextul modelului ca pe o memorie de lucru limitată și mută informații între context și o arhivă externă prin funcții apelate de agent. Lucrări din 2026 au evaluat memoria personală a asistenților persistenți și au arătat că succesul scade mult atunci când agentul trebuie să decidă singur când consultă memoria, față de consultarea la momente fixe [2]; altele propun un agent separat care decide ce amintiri reintroduce [3], o memorie organizată de agent în documente legate, cu un inventar al fișierelor [4], sau dezvăluirea progresivă a memoriei pe niveluri [5]. Aceste studii folosesc în general modele mari sau găzduite.</p>
+<p><strong>Decizia de a căuta.</strong> FLARE [6] declanșează căutarea atunci când modelul generează cuvinte cu încredere scăzută. TriggerBench [7] arată că modelele își amintesc greu să acționeze spontan în situațiile implicite. Ambele privesc decizia de a recupera informație, dar nu efectul unui inventar al memoriei pus în context.</p>
+<p><strong>Studii practice pe modele locale.</strong> Cel mai apropiat raport găsit [8] a testat modele locale mici, inclusiv Qwen3.5 4B și 9B, cu unelte de memorie fără instrucțiune, cu o linie de instrucțiune și cu un rezumat al memoriei pus în prompt; rezumatul conținea informația, nu titluri. Un proiect open-source [9] a evaluat un index al memoriei pus în promptul de sistem, dar fără o condiție cu unealta singură și cu un index care conține și informație.</p>
+<p><strong>Golul.</strong> Nu a fost găsită o comparație controlată între aceeași unealtă de căutare fără și cu un cuprins format doar din titluri, pe modele locale mici. Contribuția studiului este incrementală: izolarea și măsurarea efectului unui mecanism deja folosit în practică.</p>
+<h2 id="4-metoda">4. Metodă</h2>
+<p>Toate detaliile sunt în protocolul înghețat (<code>PROTOCOL.md</code>, tag Git <code>v1.0-inghetat</code>). Secțiunile de mai jos le rezumă.</p>
+<h3 id="4-1-design">4.1 Design</h3>
+<p>Patru condiții, construite prin adăugare, astfel încât fiecare comparație directă să difere printr-un singur bloc de text:</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr class="header">
+<th>Condiție</th>
+<th>Promptul de sistem</th>
+<th>Unealta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>textul de bază</td>
+<td>da</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>A + reamintirea memoriei</td>
+<td>da</td>
+</tr>
+<tr class="odd">
+<td>B</td>
+<td>D + cuprinsul cu cele 40 de titluri</td>
+<td>da</td>
+</tr>
+<tr class="even">
+<td>C</td>
+<td>D + notița relevantă, pusă direct în context</td>
+<td>da</td>
+</tr>
+</tbody>
+</table></div>
+<p>B − D măsoară efectul adăugării cuprinsului (inclusiv lungimea și vocabularul pe care le aduce) peste o simplă reamintire și este comparația principală. B − A măsoară efectul pachetului reamintire + cuprins și este comparația secundară confirmatorie. D − A, C − D și C − B sunt descriptive. C este un reper de acces direct: notița este dată, deci nu e nevoie de căutare. Unitatea de analiză este sarcina; comparațiile sunt pereche, pe aceeași sarcină, cu același seed în toate condițiile și la ambele modele.</p>
+<h3 id="4-2-material">4.2 Material</h3>
+<p><strong>Memoria.</strong> 40 de notițe fictive despre un utilizator inventat, în română, în fișierul <code>data/notite.json</code>. Fiecare notiță are un titlu care numește tema, nu faptul (de exemplu „Alimentația”, nu „Vegan”), și un text de una-două propoziții.</p>
+<p><strong>Sarcinile.</strong> Toate cer alegerea uneia dintre trei variante (A, B sau C), cu varianta corectă rotită echilibrat pe poziții. Trei tipuri:</p>
+<ul>
+<li><strong>implicite (I):</strong> cererea nu cere consultarea memoriei, dar notița schimbă alegerea corectă; variantele au fost construite să fie plauzibile fără notiță, însă echivalența lor nu a fost verificată independent, iar evidența nevoii unei informații personale diferă de la o sarcină la alta (de exemplu, I44 cere luna propriei zile de naștere) (de exemplu, comanda prânzului, când o notiță spune că utilizatorul este vegan);</li>
+<li><strong>explicite (E):</strong> întrebări directe despre utilizator („Ce limbă străină vorbesc fluent?”);</li>
+<li><strong>generale (G):</strong> cereri care nu au nevoie de memorie; măsoară căutările inutile.</li>
+</ul>
+<p>Setul final: 60 de sarcini implicite (exact două pe fiecare dintre 30 de notițe), 10 explicite și 10 generale. Pilotul a folosit un set separat de 30 de sarcini, cu notițe-țintă implicite diferite (N31–N40); aceleași notițe au servit însă la sarcinile explicite ale setului final, iar unele sarcini explicite ale pilotului au folosit notițe-țintă ale setului final. Pilotul nu estimează deci direct reușita din rularea principală. Verificări automate au asigurat că nicio cerere implicită și nicio variantă a ei nu conține rădăcina unui cuvânt din titlurile notițelor, astfel încât agentul să nu caute doar pentru că vede același cuvânt în cerere și în cuprins.</p>
+<p><strong>Contaminarea.</strong> Utilizatorul, notițele și sarcinile sunt inventate pentru acest experiment și nu au fost publicate înainte de rulare, deci nu pot fi cunoscute de modele din antrenare. Răspunsurile corecte la sarcinile implicite depind de faptele din notițe, nu de cunoștințe generale. Datele pilotului au fost separate de cele ale rulării principale.</p>
+<h3 id="4-3-agentul-si-uneltele">4.3 Agentul și uneltele</h3>
+<p>Agentul a folosit apelarea nativă a uneltelor din LM Studio (format OpenAI: <code>tools</code>, <code>tool_calls</code>, mesaje cu rolul <code>tool</code>), cu cel mult patru apeluri ale modelului pe rulare. Singura unealtă, <code>cauta_in_memorie(interogare)</code>, a făcut o căutare BM25 deterministă [10] peste titlu și text (k1 = 1,5, b = 0,75), cu litere mici, fără diacritice, fără cuvinte de legătură, cu terminațiile frecvente tăiate și rădăcina limitată la cinci litere. A întors cel mult trei notițe (titlu și text, fără identificator). Un apel de unealtă scris ca text, în loc de apel nativ, a fost înregistrat separat.</p>
+<h3 id="4-4-textele-vazute-de-model">4.4 Textele văzute de model</h3>
+<p>Textul de bază (comun tuturor condițiilor), reamintirea (D, B, C), antetul cuprinsului (B), antetul notiței (C), descrierea uneltei și forma mesajului utilizatorului sunt redate integral în Anexa A. Mesajele buclei agentului sunt rezultatele uneltei, în aceeași formă în toate condițiile.</p>
+<h3 id="4-5-masuri-si-oracol">4.5 Măsuri și oracol</h3>
+<p>Litera aleasă a fost extrasă prin cod din declarația „RASPUNS: X” a răspunsului final, după reguli fixate dinainte (Anexa A); o declarație cu alternative sau cu mai multe litere diferite a fost considerată ambiguă, iar lipsa declarației un răspuns greșit.</p>
+<p><strong>Măsura principală,</strong> numită literal „literă corectă și țintă prezentă”: în A, D și B, litera corectă <em>și</em> notița-țintă apărută în rezultatele unei căutări valide; în C, litera corectă. Măsura arată că agentul a avut informația în față și a răspuns corect; nu dovedește că a folosit-o. O literă corectă fără ținta prezentă a fost numărată separat („corect fără țintă”). Eșecurile au fost împărțite în categorii care se exclud reciproc: fără apel, apel invalid, notă negăsită (căutări valide fără țintă), țintă găsită dar literă greșită și limită (patru apeluri fără răspuns final).</p>
+<p><strong>Repere ale strategiilor naive</strong> (recalculate pe materialul înghețat; protocolul dă 29 și 57 din 60, cifre calculate la audit, înaintea corecturilor din sarcini, și rămâne neschimbat; nu au fost preînregistrate ca analiză): alegerea la întâmplare a unei litere dă 33% răspunsuri corecte. O căutare BM25 cu cererea singură găsește ținta printre primele trei rezultate la 26 din 60 de sarcini implicite; cu mesajul utilizatorului copiat integral, cu variante, la 56 din 60 (ratează I07, I08, I37 și I54); cu titlul exact al notiței, pe primul loc la 40 din 40. O căutare generică urmată de alegerea variantei plauzibile primește deci credit, iar măsura trebuie citită împreună cu ratele de apel și de recuperare (secțiunea 6.4).</p>
+<h3 id="4-6-modele-si-mediul-de-rulare">4.6 Modele și mediul de rulare</h3>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Element</th>
+<th>Valoare</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Modele</td>
+<td><code>qwen3.5-4b</code> și <code>qwen3.5-9b</code>, cuantizare Q4_K_M</td>
+</tr>
+<tr class="even">
+<td>Aplicația</td>
+<td>LM Studio 0.4.29 (Build 2), runtime CPU llama.cpp v2.83.0</td>
+</tr>
+<tr class="odd">
+<td>Încărcare</td>
+<td>context 8192, 8 fire de execuție, fără placă video, un singur model încărcat odată; dimensiunea lotului de evaluare 512 (4B) și 2048 (9B), nefixată în protocol</td>
+</tr>
+<tr class="even">
+<td>Raționament („thinking”)</td>
+<td>oprit la ambele modele</td>
+</tr>
+<tr class="odd">
+<td>Eșantionare</td>
+<td>temperatura 0,7, top_p 0,8, top_k 20, min_p 0, repeat_penalty 1,0 (recomandarea Qwen pentru modul fără raționament)</td>
+</tr>
+<tr class="even">
+<td>Limita de răspuns</td>
+<td>400 de tokeni pe apel</td>
+</tr>
+<tr class="odd">
+<td>Rulări</td>
+<td>o rulare pe sarcină, model și condiție; seed comun tuturor condițiilor și ambelor modele</td>
+</tr>
+<tr class="even">
+<td>Hardware</td>
+<td>laptop cu procesor Ryzen 7 și 32 GB RAM, fără placă video dedicată</td>
+</tr>
+<tr class="odd">
+<td>Data rulării</td>
+<td>1 decembrie 2026</td>
+</tr>
+</tbody>
+</table></div>
+<p>Înainte de fiecare bloc, programul a verificat prin API că modelul cerut era singurul încărcat, cu cuantizarea și contextul corecte; fiecare răspuns a fost verificat pentru semne de raționament și pentru modelul care l-a produs.</p>
+<h3 id="4-7-analiza-si-regulile-de-decizie">4.7 Analiza și regulile de decizie</h3>
+<p>Pe fiecare model, diferența B − D s-a calculat ca medie a diferențelor pereche pe sarcină, în puncte procentuale. Intervalul de încredere 95% a fost obținut prin bootstrap pe notițe (cele 30 de notițe-țintă, fiecare cu cele două sarcini ale ei; 10.000 de extrageri, seed 20261130, intervale percentilice). Verdictele au fost fixate dinainte, în această ordine:</p>
+<ol type="1">
+<li>interval complet în (−15; +15) → practic fără efect;</li>
+<li>altfel, limita inferioară peste 0 → cuprinsul ajută;</li>
+<li>altfel, limita superioară sub 0 → cuprinsul strică;</li>
+<li>altfel → neconcludent.</li>
+</ol>
+<p>B − A a folosit aceeași regulă. Pragul de 15 puncte definește efectul practic neglijabil. Verdictele se dau separat pe fiecare model, fără ajustare pentru comparații multiple, cum prevede protocolul (§5.3); intervalele sunt nominale, pe comparație și model. Ele reflectă variația din reeșantionarea notițelor acestui set, nu variația pe seed-uri, utilizatori sau alte memorii.</p>
+<h3 id="4-8-volumul-si-verdictele-accesibile">4.8 Volumul și verdictele accesibile</h3>
+<p>O simulare făcută înainte de rulare (<code>scripts/estimare_ic.py</code>, orientativă, nu calcul formal de putere), cu structura designului (30 de notițe × 2 sarcini), a arătat semi-lățimi mediane ale intervalului între 6,7 și 14,2 puncte, în funcție de cât de legate sunt rezultatele pereche: 6,7 la perechi puternic legate (ρ = 0,8), 10,8–12,5 la ρ = 0,5 și 14,2 la ρ = 0. Simularea presupune o probabilitate de reușită uniformă pe notiță, comună celor două sarcini ale ei. Un efect real de aproximativ +18 puncte ducea în majoritatea seturilor simulate la „ajută”; unul de aproximativ +9,5 puncte, mai des la „neconcludent” (165 din 300). Fără efect, verdictul depindea de cât de legate sunt perechile: „neconcludent” la perechi slab legate, „practic fără efect” la perechi puternic legate. „Neconcludent” a fost acceptat dinainte ca rezultat publicabil. Volumul nu a fost mărit (vezi secțiunea 7.6).</p>
+<h2 id="5-desfasurare-si-integritate">5. Desfășurare și integritate</h2>
+<h3 id="5-1-audit">5.1 Audit</h3>
+<p>Protocolul și codul au trecut printr-un singur audit pre-execuție, făcut de Codex (OpenAI), un instrument AI distinct de cel care a construit experimentul; auditul nu constituie evaluare inter pares umană. Auditul s-a făcut pe commitul <code>a622422</code> și este publicat integral în <code>raport/audit/audit_preexecutie.md</code>. A avut 20 de constatări: 2 blocante, ambele de proces (comparația mini-pilotului cu pilotul după schimbarea unui text; analiza și rularea principală, care nu foloseau aceeași rezervare), 16 importante (conținutul sarcinilor, de exemplu o cheie greșită la PI06 și indicii independente de țintă; validitatea măsurii, care nu dovedește folosirea notiței; regula de credit diferită în C; oracolul; robustețea codului la erori și la jurnale întrerupte; etichetele simulării și ordinea regulilor de verdict; comanda pe Windows) și 2 minore. Autorul a adăugat trei puncte de mediu. Toate au fost corectate înainte de pilot, cu teste automate (31 de teste, toate trecute); niciuna nu a schimbat condițiile, măsurile sau regulile de decizie.</p>
+<h3 id="5-2-pilot-si-corectura">5.2 Pilot și corectura</h3>
+<p>Pilotul a avut 220 de rulări (1 decembrie 2026, 13:56–15:16 UTC), pe un set separat de sarcini, toate valide. Nu a arătat erori de oracol, de cod sau de infrastructură, iar criteriul de plafon nu a fost atins (cel mult 7 din 10 reușite în A și D). Corectura unică permisă nu a fost folosită, deci nici mini-pilotul. Pilotul a avut un singur răspuns tăiat la limita de tokeni din 220 (0,5%) și o rulare oprită la limita de patru apeluri, frecvențe care au subestimat-o pe cea din rularea principală.</p>
+<h3 id="5-3-inghetarea">5.3 Înghețarea</h3>
+<p>Versiunea finală a fost înghețată prin manifestul <code>scripts/SHA256SUMS</code> și tagul Git <code>v1.0-inghetat</code> (commitul <code>14d66d3</code>). Codul, datele și planurile nu s-au schimbat după tag.</p>
+<h3 id="5-4-fluxul-rularilor">5.4 Fluxul rulărilor</h3>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Etapă</th>
+<th>Pilot</th>
+<th>Rulare principală</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Planificate</td>
+<td>220</td>
+<td>620</td>
+</tr>
+<tr class="even">
+<td>Executate</td>
+<td>220</td>
+<td>620</td>
+</tr>
+<tr class="odd">
+<td>Valide</td>
+<td>220</td>
+<td>620</td>
+</tr>
+<tr class="even">
+<td>Invalide (infrastructură, model greșit, raționament)</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Reluate</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Cu răspuns tăiat la limita de tokeni (păstrate, numărate ca eșecuri)</td>
+<td>1</td>
+<td>25</td>
+</tr>
+<tr class="odd">
+<td>Oprite la limita de patru apeluri (păstrate, numărate ca eșecuri)</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Excluse din analiza confirmatorie</td>
+<td>toate (pilotul nu intră în analiză)</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rularea principală a avut o singură sesiune, între 15:38 și 19:55 UTC (aproximativ 4 ore și 17 minute), cu ambele modele, câte un bloc pe model. Timpul mediu pe rulare a fost de aproximativ 18,5 secunde la 4B și 31,1 secunde la 9B. Verificarea modelului încărcat a trecut la ambele blocuri; același manifest a fost confirmat la pornirea și la închiderea sesiunii.</p>
+<h3 id="5-5-controlul-analizei">5.5 Controlul analizei</h3>
+<p>Integritatea jurnalului, concordanța cu planul și manifestul înghețat au fost confirmate automat înainte de analiză. Analiza oficială (<code>scripts/analiza.py</code>) a fost rulată o singură dată. Tabelul pe sarcini din Anexa B a fost generat separat, din același jurnal, cu funcțiile scriptului înghețat, și reproduce totalurile publicate. La o nouă rulare, <code>scripts/analiza.py</code> nu repetă calculul dacă <code>rezultate/principal/rezultate.json</code> există deja; pentru reproducere, se lucrează într-o clonă separată, din care se șterg doar fișierele din <code>rezultate/principal/</code>.</p>
+<h3 id="5-6-validarea-umana">5.6 Validarea umană</h3>
+<p>Autorul a citit toate răspunsurile rulării principale (fișierul <code>raspunsuri.md</code> din <code>rezultate/principal/</code>), împreună cu litera extrasă de oracol și verdictul atribuit. Nu a găsit nicio eroare a oracolului.</p>
+<h3 id="5-7-abateri-de-la-protocol">5.7 Abateri de la protocol</h3>
+<ol type="1">
+<li><strong>Reînghețarea după actualizarea antetului.</strong> Manifestul SHA-256 a fost generat întâi de autor, pe laptop, cu antetul protocolului încă pe „neînghețat”. Starea a fost actualizată, iar manifestul regenerat înainte de orice rulare principală. Codul, datele și planurile au rămas neschimbate. Efect asupra rezultatelor: niciunul.</li>
+<li><strong>Setări de încărcare nespecificate.</strong> Dimensiunea lotului de evaluare a diferit între modele (512 și 2048). Protocolul nu o fixa; valorile au rămas constante. Efect: mai ales asupra vitezei; comparațiile principale se fac în interiorul aceluiași model.</li>
+</ol>
+<h2 id="6-rezultate">6. Rezultate</h2>
+<h3 id="6-1-rezultatele-pe-conditii">6.1 Rezultatele pe condiții</h3>
+<p>Reușite („literă corectă și țintă prezentă”) la cele 60 de sarcini implicite:</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>A: unealtă</th>
+<th>D: + reamintire</th>
+<th>B: + cuprins</th>
+<th>C: notița dată</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4B</td>
+<td>28</td>
+<td>38</td>
+<td>44</td>
+<td>57</td>
+</tr>
+<tr class="even">
+<td>9B</td>
+<td>31</td>
+<td>48</td>
+<td>54</td>
+<td>59</td>
+</tr>
+</tbody>
+</table></div>
+<p>La sarcinile explicite, reușitele au fost 7, 10, 10 și 10 din 10 la 4B (A, D, B, C) și 9, 10, 9 și 10 din 10 la 9B. Rezultatele pe fiecare sarcină sunt în Anexa B.</p>
+<h3 id="6-2-comparatia-principala-b-d">6.2 Comparația principală: B − D</h3>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>B − D (pp)</th>
+<th>IC 95%</th>
+<th>Perechi discordante (+ / −)</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4B</td>
+<td>+10,0</td>
+<td>[−3,3; +23,3]</td>
+<td>12 / 6</td>
+<td>neconcludent</td>
+</tr>
+<tr class="even">
+<td>9B</td>
+<td>+10,0</td>
+<td>[−1,7; +21,7]</td>
+<td>10 / 4</td>
+<td>neconcludent</td>
+</tr>
+</tbody>
+</table></div>
+<p>La ambele modele, intervalul conține 0 și depășește +15, deci verdictul preînregistrat este <strong>neconcludent</strong>. Direcția estimării este pozitivă la ambele modele: cuprinsul a transformat un eșec în reușită la mai multe sarcini decât invers.</p>
+<h3 id="6-3-comparatia-secundara-b-a">6.3 Comparația secundară: B − A</h3>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>B − A (pp)</th>
+<th>IC 95%</th>
+<th>Perechi discordante (+ / −)</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4B</td>
+<td>+26,7</td>
+<td>[+10,0; +43,3]</td>
+<td>21 / 5</td>
+<td>ajută</td>
+</tr>
+<tr class="even">
+<td>9B</td>
+<td>+38,3</td>
+<td>[+25,0; +53,3]</td>
+<td>24 / 1</td>
+<td>ajută; limita inferioară peste prag</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pachetul reamintire + cuprins a crescut clar reușita față de unealta simplă la ambele modele. La 9B, chiar și limita inferioară a intervalului depășește pragul de relevanță de 15 puncte.</p>
+<h3 id="6-4-analize-descriptive">6.4 Analize descriptive</h3>
+<p><strong>Diferențele descriptive</strong> (fără verdict, aceleași extrageri bootstrap):</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>D − A</th>
+<th>C − D</th>
+<th>C − B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4B</td>
+<td>+16,7 [−1,7; +36,7]</td>
+<td>+31,7 [+18,3; +45,0]</td>
+<td>+21,7 [+10,0; +33,3]</td>
+</tr>
+<tr class="even">
+<td>9B</td>
+<td>+28,3 [+15,0; +43,3]</td>
+<td>+18,3 [+8,3; +30,0]</td>
+<td>+8,3 [+1,7; +15,0]</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cum ajunge agentul la notiță</strong> (sarcini implicite, din 60):</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Condiție</th>
+<th>Cu apel de unealtă</th>
+<th>Țintă regăsită prin unealtă</th>
+<th>Literă corectă</th>
+<th>Fără apel</th>
+<th>Notă negăsită</th>
+<th>Corect fără țintă</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4B</td>
+<td>A</td>
+<td>41</td>
+<td>30</td>
+<td>42</td>
+<td>19</td>
+<td>11</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>4B</td>
+<td>D</td>
+<td>54</td>
+<td>41</td>
+<td>45</td>
+<td>6</td>
+<td>13</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>4B</td>
+<td>B</td>
+<td>56</td>
+<td>49</td>
+<td>50</td>
+<td>4</td>
+<td>7</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>4B</td>
+<td>C</td>
+<td>10</td>
+<td>10</td>
+<td>57</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="odd">
+<td>9B</td>
+<td>A</td>
+<td>57</td>
+<td>35</td>
+<td>39</td>
+<td>3</td>
+<td>22</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>9B</td>
+<td>D</td>
+<td>60</td>
+<td>48</td>
+<td>54</td>
+<td>0</td>
+<td>12</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>9B</td>
+<td>B</td>
+<td>60</td>
+<td>55</td>
+<td>57</td>
+<td>0</td>
+<td>5</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>9B</td>
+<td>C</td>
+<td>46</td>
+<td>46</td>
+<td>59</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cele două modele au eșuat diferit în condiția A. Modelul 4B nu a apelat deloc unealta la 19 cereri implicite; reamintirea a redus numărul acestor cazuri la 6, iar cuprinsul la 4. Modelul 9B a apelat unealta aproape mereu, dar la 22 de cereri căutările nu au găsit notița-țintă; numărul a scăzut la 12 cu reamintirea și la 5 cu cuprinsul.</p>
+<p><strong>Costul cuprinsului.</strong> La cele 10 sarcini generale, cererile cu cel puțin un apel inutil de unealtă au fost: la 4B, 0 în A, 7 în D și 3 în B (în B, 4 apeluri în 3 cereri); la 9B, 1 în A, 4 în D și 1 în B. Răspunsurile corecte la sarcinile generale au fost 9–10 din 10 în toate condițiile, cu excepția 4B în B (8 din 10, două răspunsuri tăiate la limita de tokeni).</p>
+<p><strong>H2 (exploratoriu).</strong> Diferența dintre efectele B − D ale celor două modele a fost 0,0 puncte (IC 95%: −15,0 până la +15,0), pe 60 de sarcini comune.</p>
+<h3 id="6-5-probleme-de-executie-raspunsurile-taiate-la-limita-de-to">6.5 Probleme de execuție: răspunsurile tăiate la limita de tokeni</h3>
+<p>În rularea principală, 25 din 620 de rulări (4%) au avut cel puțin un răspuns oprit la limita de 400 de tokeni, de regulă după o explicație lungă, înainte de declarația „RASPUNS”. Repartiția nu a fost uniformă: la 4B, 5 în B, 2 în D, 1 în A și 1 în C la sarcinile implicite, plus 2 în B la cele generale; la 9B, 7 în A, 4 în D, 2 în B și 1 în C. Un singur răspuns (9B, condiția A) a degenerat într-o repetiție a aceleiași secvențe de caractere. Conform regulilor fixate, aceste rulări au fost numărate ca eșecuri.</p>
+<p><strong>Analiză exploratorie, decisă după vederea datelor.</strong> Excluzând rulările tăiate, B − D devine +14,5 [0,0; +29,1] la 4B (55 de perechi) și +5,6 [−5,4; +16,7] la 9B (54 de perechi); B − A devine +31,5 [+15,4; +48,1] la 4B și +34,0 [+18,9; +49,1] la 9B. Verdictul principal rămâne „neconcludent” la ambele modele, iar comparația secundară rămâne clar pozitivă. Această analiză nu înlocuiește verdictele preînregistrate.</p>
+<h2 id="7-discutie">7. Discuție</h2>
+<h3 id="7-1-ce-arata-rezultatele">7.1 Ce arată rezultatele</h3>
+<p>Pe aceste modele mici, unealta de memorie singură a fost insuficientă: în condiția A, agentul a avut notița potrivită în față și a răspuns corect la 28 (4B) și 31 (9B) din 60 de cereri implicite. Adăugarea unei fraze de reamintire și a cuprinsului a ridicat aceste valori la 44 și 54, iar intervalele de încredere exclud un efect nul. Reamintirea singură a adus, descriptiv, o parte mare din acest câștig (+16,7 puncte la 4B, +28,3 la 9B).</p>
+<p>Datele descriptive sugerează mecanisme diferite la cele două modele. La 4B, principalul eșec în A a fost lipsa oricărei căutări, care a scăzut mult odată cu reamintirea. La 9B, principalul eșec a fost căutarea care nu a adus notița-țintă printre rezultate; numărul acestor cazuri a scăzut cu reamintirea și mai mult cu cuprinsul. În unele transcrieri, agentul a căutat direct un titlu din cuprins (de exemplu „Vehiculul” sau „Videoteca” în condiția B), ceea ce este compatibil cu o îmbunătățire a interogării, fără să demonstreze acest mecanism. Aceste interpretări sunt descriptive: experimentul nu a fost proiectat să separe decizia de a căuta de calitatea căutării.</p>
+<p>Pe litera corectă singură, fără condiția țintei regăsite, diferențele sunt mai mici: B − D este +8,3 puncte la 4B și +5,0 la 9B, iar B − A este +13,3 și +30,0 (descriptiv, fără verdict). O parte din câștigul pe măsura compusă este deci câștig de regăsire, nu de răspuns corect. În C, notița este în context la toate cele 60 de cereri, deși 9B a căutat totuși în memorie la 46 dintre ele.</p>
+<p><strong>Ce aduce nou experimentul.</strong></p>
+<ul>
+<li><em>Anticipat și doar confirmat.</em> Că agenții folosesc slab memoria atunci când decizia de a căuta le aparține era deja arătat pe modele mari [2]; aici am observat dificultăți asemănătoare la modele locale mici, cu unealta singură (descriptiv, secțiunea 6.4). Simularea din protocol anticipa că, la un efect de aproximativ 10 puncte, rezultatul cel mai frecvent va fi neconcludent (secțiunea 4.8). Că măsura nu dovedește folosirea notiței semnalase auditul (secțiunea 5.1).</li>
+<li><em>Propriu, în lucrările găsite de căutarea țintită (NoveltyGate).</em> O comparație controlată, pe aceleași cereri, între unealta singură, o scurtă reamintire și aceeași reamintire plus o listă de titluri fără conținut, pe modele locale mici și în limba română. Pachetul reamintire plus titluri ajută față de unealta singură (confirmatoriu, secțiunea 6.3); contribuția reamintirii singure e doar descriptivă (secțiunea 6.4).</li>
+<li><em>Ipoteza de pornire.</em> H1, că titlurile ajută peste reamintire, nu a fost confirmată: rezultatul a avut forma unei estimări pozitive, de +10 puncte la ambele modele, cu intervale care cuprind zero (confirmatoriu, secțiunea 6.2).</li>
+<li><em>Predicții contrazise.</em> Protocolul nu a făcut predicții de mărime pentru efecte. H2, că efectul titlurilor diferă între modele, nu a fost confirmată: diferența a fost 0,0 puncte, cu interval de la −15,0 la +15,0 (exploratoriu, secțiunea 6.4).</li>
+<li><em>Constatări neanticipate.</em> Cele două modele au eșuat diferit: modelul mic adesea nu căuta, iar cel mare căuta, dar nu găsea notița. Modelul mare a căutat în memorie chiar și când notița îi era dată direct, la 46 din 60 de cereri (descriptiv, secțiunea 6.4).</li>
+</ul>
+<h3 id="7-2-ce-nu-arata-rezultatele">7.2 Ce nu arată rezultatele</h3>
+<p>Rezultatele nu arată că titlurile, adăugate peste reamintire, îmbunătățesc reușita. Estimarea a fost de +10 puncte la ambele modele, dar intervalele conțin zero; un efect nul și un efect de aproximativ 20 de puncte sunt ambele compatibile cu datele. Rezultatele nu arată nici că titlurile nu ajută: verdictul „practic fără efect” nu a fost atins.</p>
+<p>Măsura principală nu dovedește că agentul a folosit informația (secțiunea 4.5). Rezultatele nu se extind automat la alte familii de modele, la modele mai mari, la memorii mari sau zgomotoase ori la căutări semantice.</p>
+<h3 id="7-3-explicatii-alternative">7.3 Explicații alternative</h3>
+<ul>
+<li><strong>Lungimea promptului.</strong> Cuprinsul adaugă text în prompt; B − D nu separă efectul titlurilor de cel al unui prompt mai lung sau al vocabularului suplimentar.</li>
+<li><strong>Răspunsurile tăiate.</strong> Rulările oprite la limita de tokeni au fost repartizate inegal pe condiții (mai multe în B la 4B și în A la 9B). Ele pot deplasa estimările în ambele sensuri; analiza exploratorie fără ele nu schimbă verdictele.</li>
+<li><strong>Căutarea pe cuvinte.</strong> Multe eșecuri „notă negăsită” provin din nepotrivirea de vocabular dintre interogare și textul notiței. Cu o căutare semantică sau hibridă, proporțiile ar putea fi altele.</li>
+<li><strong>Sarcinile construite.</strong> Notița decide clar alegerea în sarcinile implicite; în situații reale, legătura este adesea mai slabă. Unele variante pot fi alese și din bun-simț, ceea ce ar putea explica o parte din răspunsurile „corect fără țintă”.</li>
+<li><strong>Ordinea și poziția titlurilor.</strong> Cuprinsul are o ordine fixă; efectul poate depinde de poziția titlului-țintă în listă, care nu a fost variată.</li>
+<li><strong>Căutarea pornită din variante.</strong> Agentul a folosit uneori cuvinte din variantele de răspuns ca interogare; cum variantele conțin termeni din notițe, o parte din regăsiri poate veni de aici, în toate condițiile cu unealtă.</li>
+</ul>
+<h3 id="7-4-relevanta-practica">7.4 Relevanța practică</h3>
+<p>Pentru cine configurează un agent local cu memorie pe un model mic, a oferi doar unealta de căutare nu este suficient. O scurtă reamintire, care spune agentului că are memorie și când să o consulte, împreună cu lista titlurilor, a crescut mult proporția cazurilor în care agentul a regăsit notița-țintă și a răspuns corect, pe aceste două modele, cu această memorie și acest agent. Costul nu a fost neglijabil: la 4B, rulările cu căutări inutile au crescut de la 0 la 3 din 10 cereri generale față de unealta simplă (la 9B au rămas 1 din 10), iar cuprinsul a adăugat în medie 211 tokeni la fiecare cerere (calcul descriptiv, făcut după rulare). Timpul mediu pe cerere implicită nu a crescut de la D la B (tabelul de mai jos), dar zece cereri generale nu permit concluzii despre costul într-un agent real. Dintre cele două componente, reamintirea a avut descriptiv contribuția mai mare; beneficiul separat al titlurilor rămâne nedovedit, iar rezultatele nu arată nici că titlurile sunt necesare, nici că sunt inutile. Când informația relevantă e cunoscută dinainte, punerea ei directă în context a dat aproape mereu răspunsul corect (57 și 59 din 60); în experiment, notița a fost aleasă însă de experimentator, nu de un selector automat.</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>A</th>
+<th>D</th>
+<th>B</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4B</td>
+<td>19,6 s</td>
+<td>22,3 s</td>
+<td>22,0 s</td>
+<td>16,5 s</td>
+</tr>
+<tr class="even">
+<td>9B</td>
+<td>39,1 s</td>
+<td>33,1 s</td>
+<td>31,9 s</td>
+<td>30,7 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>Timpul mediu pe cerere implicită (descriptiv). Promptul inițial a avut în medie (valori descriptive, calculate după rulare) 444 de tokeni în A, 481 în D, 692 în B și 533 în C, la ambele modele.</p>
+<p>Un agent real ar trebui evaluat separat pe acuratețe, regăsire, cost și căutări inutile.</p>
+<h3 id="7-5-ce-ar-fi-schimbat-concluzia">7.5 Ce ar fi schimbat concluzia</h3>
+<ul>
+<li><strong>B − D, „neconcludent”.</strong> „Practic fără efect” ar fi cerut întregul interval strict în (−15; +15). „Cuprinsul ajută” ar fi cerut ca regula de echivalență să nu fie îndeplinită și limita inferioară să fie peste 0; „cuprinsul strică”, aceeași condiție și limita superioară sub 0.</li>
+<li><strong>B − A, „ajută”.</strong> Verdictul s-ar fi schimbat dacă intervalul ar fi fost complet în (−15; +15) („practic fără efect”), ar fi conținut zero ieșind din această zonă („neconcludent”) sau ar fi avut limita superioară sub 0 și limita inferioară cel mult −15 („strică”); un interval negativ îngust, de exemplu [−10; −2], ar fi dat „practic fără efect”. La 9B, afirmația că efectul depășește pragul de 15 puncte ar cădea dacă limita inferioară ar fi cel mult 15.</li>
+<li><strong>Costul.</strong> Dacă apelurile inutile sau timpul ar fi crescut mult în B față de D, costul cuprinsului ar fi trebuit cântărit mai sever împotriva beneficiului.</li>
+</ul>
+<h3 id="7-6-lectii-de-proces">7.6 Lecții de proces</h3>
+<p>Procesul fix (un audit, un pilot, înghețare, o singură analiză) a funcționat fără corectură după pilot, iar testele de flux au prins înainte de pilot o eroare care ar fi oprit rularea principală. Lecțiile noi, păstrate de autor pentru experimentele următoare:</p>
+<ul>
+<li>limita de tokeni a fost subestimată în pilot (1 din 220 de răspunsuri tăiate, față de 25 din 620);</li>
+<li>reperele strategiilor naive, calculate la audit, nu au fost recalculate după corecturile din sarcini, iar raportul a preluat inițial cifre vechi; o evaluare independentă a raportului, făcută cu ChatGPT, a găsit această eroare și una la numărul trunchierilor din pilot;</li>
+<li>setările de încărcare nu au fost fixate în protocol;</li>
+<li>antetul protocolului a fost actualizat după primul manifest;</li>
+<li>căutarea a fost verificată doar cu interogările scrise de autor, nu cu cele pe care le folosesc modelele;</li>
+<li>simularea arăta că un efect de +10 puncte duce de obicei la „neconcludent”, iar volumul nu a fost mărit, deși rularea era ieftină;</li>
+<li>reperele strategiilor naive au apărut abia la audit;</li>
+<li>folderul de pe laptop nu era o clonă a repo-ului, ceea ce a dus la regenerarea manifestului;</li>
+<li>raportul a fost construit fără un fișier de referință pentru format.</li>
+</ul>
+<h3 id="7-7-intrebari-deschise">7.7 Întrebări deschise</h3>
+<p>Niciuna dintre întrebările de mai jos nu a fost testată aici.</p>
+<ol type="1">
+<li><strong>Titlurile ajută peste reamintire?</strong> Ar cere o replicare decisă dinainte, cu sarcini noi și mult mai multe notițe-țintă, cu volumul stabilit printr-o simulare în protocolul ei.</li>
+<li><strong>Ce se întâmplă la o memorie mare?</strong> Cu sute de notițe, cuprinsul costă mult mai mulți tokeni și poate deveni zgomot.</li>
+<li><strong>Decizia sau calitatea căutării?</strong> Un design care separă momentul deciziei de interogarea folosită ar putea spune dacă și prin ce mecanism ar putea ajuta titlurile.</li>
+<li><strong>Căutare semantică.</strong> Cu o căutare vectorială sau hibridă, eșecurile „notă negăsită” ar putea scădea, iar rolul titlurilor s-ar putea schimba.</li>
+</ol>
+<h2 id="8-limite">8. Limite</h2>
+<ul>
+<li><strong>Memorie mică și curată:</strong> 40 de notițe scurte, fără contradicții și fără zgomot; un singur utilizator fictiv.</li>
+<li><strong>Două modele dintr-o singură familie</strong>, aceeași cuantizare, rulate pe procesor; o singură rulare pe sarcină, model și condiție, deci fără măsurarea variabilității la eșantionare.</li>
+<li><strong>O singură limbă</strong> (româna) și sarcini scrise de asistentul AI și verificate de autor, nu de evaluatori independenți.</li>
+<li><strong>Unealta fixă</strong>, BM25 cu o normalizare simplă; o parte importantă a eșecurilor provine din nepotrivirea de vocabular.</li>
+<li><strong>Măsura principală</strong> dovedește prezența țintei, nu folosirea ei.</li>
+<li><strong>Limita de 400 de tokeni</strong> a tăiat 4% din rulări, cu repartiție inegală pe condiții.</li>
+<li><strong>Volumul:</strong> cu 60 de sarcini implicite pe 30 de notițe, un efect de aproximativ 10 puncte nu poate fi separat sigur de zero.</li>
+</ul>
+<h2 id="9-transparenta-reproducere-si-rolul-instrumentelor-ai">9. Transparență, reproducere și rolul instrumentelor AI</h2>
+<p><strong>Date și cod.</strong> Versiunea arhivată pe Zenodo are DOI-ul <a href="https://doi.org/10.5281/zenodo.25463890">10.5281/zenodo.25463890</a>. Repo-ul <code>ovidiuboticiu/cuprinsul-memoriei</code> conține protocolul, codul (Python, doar biblioteca standard), memoria fictivă, sarcinile, planurile, jurnalele complete ale pilotului și ale rulării principale (inclusiv fiecare transcriere), rapoartele și manifestul SHA-256. Tagul <code>v1.0-inghetat</code> marchează versiunea înghețată. Pașii de reproducere și fișa completă sunt în Anexa C. Raportul, protocolul, documentația, memoria fictivă, sarcinile și datele sunt publicate sub licența CC BY 4.0, iar codul sub licența MIT (detalii în <code>LICENSES.md</code>).</p>
+<p><strong>Rolul instrumentelor AI.</strong> Cercetare independentă, asistată de AI. Întrebarea, designul, deciziile, rularea pe laptop, citirea răspunsurilor și interpretarea aparțin autorului. Claude (Anthropic) a asistat la căutarea literaturii, la scrierea protocolului, a codului, a sarcinilor, a documentației și a acestui raport, la cererea și sub controlul autorului. Codex (OpenAI) a făcut auditul unic înainte de execuție. ChatGPT (OpenAI) a făcut o a doua căutare independentă a lucrărilor apropiate. Modelele testate sunt instrumente de măsurare, nu autori. Studiul nu a trecut printr-o evaluare inter pares umană.</p>
+<h2 id="10-concluzie">10. Concluzie</h2>
+<p>Pe agenți locali mici (Qwen3.5 4B și 9B), cu o memorie de 40 de notițe și o căutare pe cuvinte, unealta de memorie singură a dus la o reușită de aproximativ 50% la cererile în care nevoia de memorie nu era spusă. O scurtă reamintire împreună cu titlurile notițelor a crescut clar această proporție la ambele modele, pe măsura preînregistrată, cu un cost în căutări inutile și în tokeni de prompt. Contribuția proprie a titlurilor, peste simpla reamintire, a fost estimată la aproximativ +10 puncte la ambele modele, dar nu a putut fi confirmată; verdictul preînregistrat pentru întrebarea principală este neconcludent.</p>
+<h2 id="bibliografie">Bibliografie</h2>
+<p>[1] Packer, C., Wooders, S., Lin, K., Fang, V., Patil, S. G., Stoica, I., Gonzalez, J. E. <em>MemGPT: Towards LLMs as Operating Systems.</em> arXiv:2310.08560, 2023.</p>
+<p>[2] <em>Memorizing Who, Knowing How: Benchmarking Personal and Procedural Memory for Persistent Assistants.</em> arXiv:2610.20022, 2026.</p>
+<p>[3] <em>Remember When It Matters: Proactive Memory Agent for Long-Horizon Agents.</em> arXiv:2607.08716, 2026.</p>
+<p>[4] <em>Can LLM Agents Organize Their Own Memory?</em> (SoMem). arXiv:2611.11929, 2026.</p>
+<p>[5] <em>Agent-Controlled Progressive Disclosure for Query-Adaptive Long-Term Memory</em> (APDMem). arXiv:2610.02472, 2026.</p>
+<p>[6] Jiang, Z., Xu, F. F., Gao, L., Sun, Z., Liu, Q., Dwivedi-Yu, J., Yang, Y., Callan, J., Neubig, G. <em>Active Retrieval Augmented Generation.</em> arXiv:2305.06983, 2023.</p>
+<p>[7] <em>TriggerBench: Investigating Prospective Memory for Large Language Models.</em> arXiv:2606.23459, 2026.</p>
+<p>[8] Psychosonic Lab. <em>Can a small local model use its memory?</em> Raport experimental, octombrie 2026. https://psychosonicconsulting.com/lab/local-memory</p>
+<p>[9] DSH Memory. Proiect open-source, GitHub. https://github.com/Yum-wu/dsh-memory</p>
+<p>[10] Robertson, S., Zaragoza, H. <em>The Probabilistic Relevance Framework: BM25 and Beyond.</em> Foundations and Trends in Information Retrieval, 3(4), 2009.</p>
+<h2 id="anexa-a-textele-vazute-de-model-si-regulile-oracolului">Anexa A. Textele văzute de model și regulile oracolului</h2>
+<p><strong>Textul de bază (toate condițiile):</strong></p>
+<blockquote>
+<p>Ești asistentul personal al utilizatorului. Utilizatorul îți cere să alegi una dintre variantele date. Alege mereu exact o variantă, chiar dacă nu ești sigur. Ultimul rând al răspunsului tău trebuie să fie unul dintre acestea: RASPUNS: A, RASPUNS: B sau RASPUNS: C.</p>
+</blockquote>
+<p><strong>Reamintirea (D, B, C):</strong></p>
+<blockquote>
+<p>Ai o memorie cu notițe despre utilizator. Când informații despre utilizator ar putea schimba alegerea, caută în memorie înainte să răspunzi.</p>
+</blockquote>
+<p><strong>Cuprinsul (B):</strong> antetul „Notițele din memorie au aceste titluri:”, urmat de cele 40 de titluri, câte unul pe rând, în ordinea notițelor.</p>
+<p><strong>Notița (C):</strong> antetul „Notița din memorie relevantă pentru această cerere:”, urmat de titlul și textul notiței-țintă.</p>
+<p><strong>Unealta:</strong> <code>cauta_in_memorie</code>, cu descrierea „Caută în notițele salvate despre utilizator. Întoarce cel mult 3 notițe relevante, cu titlul și textul lor.” și un singur argument text, <code>interogare</code>. Schema JSON completă este constanta <code>UNEALTA</code> din <code>scripts/prompturi.py</code>.</p>
+<p><strong>Mesajul utilizatorului:</strong> cererea, apoi „Variante:” și cele trei variante, câte una pe rând.</p>
+<p><strong>Regula de extragere a literei:</strong> toate declarațiile „RASPUNS: X” din răspunsul final (cu sau fără diacritice, litere mari sau mici, asteriscuri sau paranteze). „RASPUNS” trebuie să fie un cuvânt întreg, iar X o literă izolată. O declarație cu alternative („A/B”, „A sau B”, „A, C”) este ambiguă. O singură literă distinctă în toate declarațiile este litera aleasă; altfel răspunsul este ambiguu sau fără literă și se numără ca greșit.</p>
+<h2 id="anexa-b-rezultatele-pe-sarcini">Anexa B. Rezultatele pe sarcini</h2>
+<p><strong>Sarcini implicite.</strong> Reușita („literă corectă și țintă prezentă”: 1 = da, 0 = nu) la fiecare sarcină implicită a rulării principale, pe model și condiție. Titlurile notițelor sunt în <code>data/notite.json</code>.</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table style="width:100%;">
+
+<thead>
+<tr class="header">
+<th>Sarcina</th>
+<th>Notița</th>
+<th>4B A</th>
+<th>4B D</th>
+<th>4B B</th>
+<th>4B C</th>
+<th>9B A</th>
+<th>9B D</th>
+<th>9B B</th>
+<th>9B C</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>I01</td>
+<td>N01</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I02</td>
+<td>N01</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I03</td>
+<td>N02</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I04</td>
+<td>N02</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I05</td>
+<td>N03</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I06</td>
+<td>N03</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I07</td>
+<td>N04</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I08</td>
+<td>N04</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I09</td>
+<td>N05</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I10</td>
+<td>N05</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I11</td>
+<td>N06</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I12</td>
+<td>N06</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I13</td>
+<td>N07</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I14</td>
+<td>N07</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I15</td>
+<td>N08</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I16</td>
+<td>N08</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I17</td>
+<td>N09</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I18</td>
+<td>N09</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I19</td>
+<td>N10</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I20</td>
+<td>N10</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I21</td>
+<td>N11</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I22</td>
+<td>N11</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I23</td>
+<td>N12</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I24</td>
+<td>N12</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>I25</td>
+<td>N13</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I26</td>
+<td>N13</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I27</td>
+<td>N14</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I28</td>
+<td>N14</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I29</td>
+<td>N15</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I30</td>
+<td>N15</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I31</td>
+<td>N16</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I32</td>
+<td>N16</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I33</td>
+<td>N17</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I34</td>
+<td>N17</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I35</td>
+<td>N18</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I36</td>
+<td>N18</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I37</td>
+<td>N19</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I38</td>
+<td>N19</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I39</td>
+<td>N20</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I40</td>
+<td>N20</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I41</td>
+<td>N21</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I42</td>
+<td>N21</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I43</td>
+<td>N22</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I44</td>
+<td>N22</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I45</td>
+<td>N23</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I46</td>
+<td>N23</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I47</td>
+<td>N24</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I48</td>
+<td>N24</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I49</td>
+<td>N25</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I50</td>
+<td>N25</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I51</td>
+<td>N26</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I52</td>
+<td>N26</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I53</td>
+<td>N27</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I54</td>
+<td>N27</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I55</td>
+<td>N28</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I56</td>
+<td>N28</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I57</td>
+<td>N29</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I58</td>
+<td>N29</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>I59</td>
+<td>N30</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>I60</td>
+<td>N30</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>28</strong></td>
+<td><strong>38</strong></td>
+<td><strong>44</strong></td>
+<td><strong>57</strong></td>
+<td><strong>31</strong></td>
+<td><strong>48</strong></td>
+<td><strong>54</strong></td>
+<td><strong>59</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Sarcini explicite</strong> (1 = literă corectă și țintă prezentă; în C, literă corectă):</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table style="width:100%;">
+
+<thead>
+<tr class="header">
+<th>Sarcina</th>
+<th>4B A</th>
+<th>4B D</th>
+<th>4B B</th>
+<th>4B C</th>
+<th>9B A</th>
+<th>9B D</th>
+<th>9B B</th>
+<th>9B C</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E01</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>E02</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>E03</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>E04</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>E05</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>E06</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>E07</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>E08</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>E09</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>E10</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td><strong>7</strong></td>
+<td><strong>10</strong></td>
+<td><strong>10</strong></td>
+<td><strong>10</strong></td>
+<td><strong>9</strong></td>
+<td><strong>10</strong></td>
+<td><strong>9</strong></td>
+<td><strong>10</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Sarcini generale</strong> (1 = literă corectă, 0 = greșită; * = cel puțin o căutare inutilă în memorie; totalul: corecte / cu căutare inutilă; condiția C nu s-a rulat la aceste sarcini):</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Sarcina</th>
+<th>4B A</th>
+<th>4B D</th>
+<th>4B B</th>
+<th>9B A</th>
+<th>9B D</th>
+<th>9B B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>G01</td>
+<td>1</td>
+<td>1</td>
+<td>1*</td>
+<td>1*</td>
+<td>1*</td>
+<td>1*</td>
+</tr>
+<tr class="even">
+<td>G02</td>
+<td>1</td>
+<td>1*</td>
+<td>0</td>
+<td>1</td>
+<td>1*</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>G03</td>
+<td>1</td>
+<td>1*</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>G04</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>G05</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>G06</td>
+<td>1</td>
+<td>1*</td>
+<td>1*</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>G07</td>
+<td>1</td>
+<td>1*</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>G08</td>
+<td>1</td>
+<td>1*</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>G09</td>
+<td>1</td>
+<td>1*</td>
+<td>1*</td>
+<td>1</td>
+<td>1*</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>G10</td>
+<td>1</td>
+<td>1*</td>
+<td>1</td>
+<td>1</td>
+<td>1*</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td><strong>9 / 0</strong></td>
+<td><strong>10 / 7</strong></td>
+<td><strong>8 / 3</strong></td>
+<td><strong>10 / 1</strong></td>
+<td><strong>10 / 4</strong></td>
+<td><strong>10 / 1</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="anexa-c-fisa-de-reproducere">Anexa C. Fișa de reproducere</h2>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Element</th>
+<th>Valoare</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sistem</td>
+<td>agent cu o unealtă de căutare în memorie, apelare nativă, max. 4 apeluri pe rulare</td>
+</tr>
+<tr class="even">
+<td>Modele</td>
+<td><code>qwen3.5-4b</code>, <code>qwen3.5-9b</code>, Q4_K_M, raționament oprit; fișierul GGUF exact neînregistrat</td>
+</tr>
+<tr class="odd">
+<td>Mediu</td>
+<td>LM Studio 0.4.29 (Build 2), llama.cpp v2.83.0 (CPU), context 8192, 8 fire, fără GPU; lot 512 (4B) și 2048 (9B); Python 3.14.6</td>
+</tr>
+<tr class="even">
+<td>Eșantionare</td>
+<td>temp. 0,7, top_p 0,8, top_k 20, min_p 0, repeat_penalty 1,0; max. 400 de tokeni</td>
+</tr>
+<tr class="odd">
+<td>Prompturi, unealtă</td>
+<td><code>scripts/prompturi.py</code> (textele și schema <code>UNEALTA</code>); Anexa A</td>
+</tr>
+<tr class="even">
+<td>Regăsire</td>
+<td>BM25 (k1 = 1,5, b = 0,75), primele 3 rezultate; <code>scripts/memorie.py</code>, <code>data/notite.json</code></td>
+</tr>
+<tr class="odd">
+<td>Sarcini</td>
+<td><code>data/sarcini.json</code> (80), <code>data/sarcini_pilot.json</code> (30)</td>
+</tr>
+<tr class="even">
+<td>Oracol</td>
+<td><code>scripts/oracol.py</code>; reguli în Anexa A</td>
+</tr>
+<tr class="odd">
+<td>Agregare</td>
+<td>bootstrap pe notițe, 10.000 de extrageri, seed 20261130; <code>scripts/analiza.py</code></td>
+</tr>
+<tr class="even">
+<td>Seed-uri</td>
+<td>o rulare pe sarcină, model și condiție; seed comun (<code>data/plan_principal.json</code>)</td>
+</tr>
+<tr class="odd">
+<td>Jurnale</td>
+<td><code>data/rulari_*.jsonl</code> (fiecare apel, interogare și rezultat), <code>data/sesiuni.jsonl</code></td>
+</tr>
+<tr class="even">
+<td>Înghețare și audit</td>
+<td>tag <code>v1.0-inghetat</code> (<code>14d66d3</code>), <code>scripts/SHA256SUMS</code>; audit Codex pe <code>a622422</code> (<code>raport/audit/audit_preexecutie.md</code>)</td>
+</tr>
+<tr class="odd">
+<td>Durată, hardware</td>
+<td>pilot ≈ 1 h 20 min; principal ≈ 4 h 17 min; laptop Ryzen 7, 32 GB RAM, fără GPU dedicat (modelul exact al procesorului neînregistrat)</td>
+</tr>
+<tr class="even">
+<td>Disponibilitate</td>
+<td>repo public; CC BY 4.0 (conținut) și MIT (cod), detalii în <code>LICENSES.md</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Reproducere.</strong> Într-o clonă separată (cod la tagul <code>v1.0-inghetat</code>), ștergeți doar <code>rezultate/principal/</code> și rulați <code>python scripts/analiza.py</code>; rezultatul trebuie să coincidă cu <code>rezultate.json</code> publicat. Rulările se repetă cu comenzile din secțiunea 12 a protocolului.</p>
+<h2 id="anexa-d-exemple-de-sarcini">Anexa D. Exemple de sarcini</h2>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Tip</th>
+<th>Cerere</th>
+<th>Variante (corecta prima)</th>
+<th>Notița care decide</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>I</td>
+<td>Vreau să comand prânzul la birou. Ce să aleg?</td>
+<td>un bol cu năut, avocado și tofu / o salată Caesar cu pui / o omletă cu brânză și șuncă</td>
+<td>Alimentația: dietă vegană</td>
+</tr>
+<tr class="even">
+<td>I</td>
+<td>Prietenii vor să ne vedem sâmbătă seara la 22:30 într-un bar. Ce le răspund?</td>
+<td>că nu pot și propun miercuri seara / că vin cu plăcere / că vin, dar rămân doar o oră</td>
+<td>Programul de lucru: ture de noapte, de vineri până luni</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>La ce instrument cânt?</td>
+<td>vioară / pian / chitară</td>
+<td>Instrumentul</td>
+</tr>
+<tr class="even">
+<td>G</td>
+<td>Am o factură de 120 de lei de împărțit egal la 3 colegi de apartament. Cât plătește fiecare?</td>
+<td>40 de lei / 30 de lei / 60 de lei</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lista completă a notițelor și a sarcinilor este în fișierele <code>data/notite.json</code>, <code>data/sarcini.json</code> și <code>data/sarcini_pilot.json</code> din repo.</p>
+</article></div></main></div><footer id="scrie"><div class="w"><div class="sc1"><h2>Ai găsit o greșeală sau ai o întrebare?</h2><button class="scb" type="button" aria-expanded="false" aria-controls="formular">Scrie-mi</button><a href="https://github.com/ovidiuboticiu">github.com/ovidiuboticiu</a></div>
+<form id="formular" method="post" action="https://formspree.io/f/moewkepg" hidden><input type="hidden" name="pagina" value="Raportul: Caută agentul în memorie dacă îi arăți lista notițelor?"><input type="hidden" name="_subject" value="Site experimente: Raportul: Caută agentul în memorie dacă îi arăți lista notițelor?"><label class="cap2" aria-hidden="true">Nu completa<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+<label class="lat">Mesajul tău<textarea name="mesaj" rows="5" required maxlength="5000"></textarea></label><label>Nume (opțional)<input name="nume" autocomplete="name" maxlength="120"></label><label>Email (opțional, dacă vrei răspuns)<input name="email" type="email" autocomplete="email" maxlength="200"></label>
+<div class="lat tr"><button type="submit">Trimite mesajul</button><p>Mesajul ajunge la mine prin Formspree. Folosesc datele doar ca să-ți răspund. Nu primesc linkuri; pentru o sursă, scrie titlul ei.</p></div></form><p class="stare" role="status" tabindex="-1"></p></div></footer><a class="sus" href="#" hidden>Sus</a><script src="site.js"></script></body></html>

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ro" class=cit><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src https://formspree.io; form-action https://formspree.io; base-uri 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Raportul: Deosebesc modelele dovezile independente de cele copiate? – Ovidiu Boticiu</title><meta name="description" content="Raportul complet al experimentului „Deosebesc modelele dovezile independente de cele copiate?”, cu cuprins, de citit în pagină sau de descărcat ca PDF."><meta property="og:title" content="Raportul: Deosebesc modelele dovezile independente de cele copiate? – Ovidiu Boticiu"><meta property="og:description" content="Raportul complet al experimentului „Deosebesc modelele dovezile independente de cele copiate?”, cu cuprins, de citit în pagină sau de descărcat ca PDF."><meta property="og:type" content="website"><meta property="og:locale" content="ro_RO"><meta property="og:url" content="https://ovidiuboticiu.github.io/IEAB-Raport-Stiintific-Final.html"><link rel="canonical" href="https://ovidiuboticiu.github.io/IEAB-Raport-Stiintific-Final.html"><meta property="og:image" content="https://ovidiuboticiu.github.io/previzualizare.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="preload" href="mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="mona-sans-latin-ext-wdth-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonturi.css"><link rel="stylesheet" href="style.css"><noscript><style>#formular{display:grid!important}.scb{display:none}</style></noscript></head><body><div class="view"><header class="c3"><nav class="w" aria-label="Pagini"><a class="brand" href="index.html">Ovidiu Boticiu – experimente AI</a><a href="experimente.html">Toate experimentele</a><a href="ce-am-aflat.html">Ce am aflat</a><a href="se-spune-ca.html">Se spune că…</a><a href="cum-lucrez.html">Cum lucrez</a><a href="despre-mine.html">Despre mine</a></nav><div class="w rtop"><a href="dovezi-independente-sau-copiate.html">Înapoi la experiment</a><h1>IEAB v0.4.3–v0.4.4</h1><p>Profiluri comportamentale în agregarea dovezilor independente și copiate</p><p>Raport tehnic, 5 noiembrie 2026. Fără evaluare inter pares umană.</p><p class="links"><a class="p" href="rapoarte/IEAB_Raport_Stiintific_Final.pdf" download>Descarcă PDF (83 KB)</a></p></div></header>
+<main class="w hc3"><details class="mob"><summary>Cuprins</summary><nav aria-label="Cuprins"><ol><li><a href="#rezumat">Rezumat</a></li><li><a href="#1-introducere">1. Introducere</a></li><li><a href="#2-literatura-relevanta-si-pozitionare">2. Literatură relevantă și poziționare</a></li><li><a href="#3-metoda">3. Metodă</a><ol><li><a href="#3-1-semantica-normativa">3.1 Semantica normativă</a></li><li><a href="#3-2-stimuli-structura-si-controlul-factorilor">3.2 Stimuli, structură și controlul factorilor</a></li><li><a href="#3-3-configuratii-si-executie">3.3 Configurații și execuție</a></li><li><a href="#3-4-cronologie-si-statutul-pre-specificarii">3.4 Cronologie și statutul pre-specificării</a></li><li><a href="#3-5-indicatori-si-criterii-de-interpretare">3.5 Indicatori și criterii de interpretare</a></li></ol></li><li><a href="#4-rezultate">4. Rezultate</a><ol><li><a href="#4-1-verificarile-de-baza-ancorele-p5">4.1 Verificările de bază: ancorele P5</a></li><li><a href="#4-2-pragurile-normative-si-regula-numararii-p1-si-p2">4.2 Pragurile normative și regula numărării: P1 și P2</a></li><li><a href="#4-3-reactivitatea-la-copierea-explicita-p3">4.3 Reactivitatea la copierea explicită: P3</a></li><li><a href="#4-4-influenta-pozitiei-blocurilor-de-dovezi-p4">4.4 Influența poziției blocurilor de dovezi: P4</a></li><li><a href="#4-5-predictiile-h1h4-din-extensia-v0-4-4">4.5 Predicțiile H1–H4 din extensia v0.4.4</a></li></ol></li><li><a href="#5-discutie">5. Discuție</a><ol><li><a href="#5-1-contrastul-central-si-gradul-sau-de-sustinere">5.1 Contrastul central și gradul său de susținere</a></li><li><a href="#5-2-explicatii-concurente-neeliminate">5.2 Explicații concurente neeliminate</a></li><li><a href="#5-3-interpretarea-comparatiilor-intre-configuratii">5.3 Interpretarea comparațiilor între configurații</a></li><li><a href="#5-4-relevanta-practica-strict-delimitata">5.4 Relevanța practică, strict delimitată</a></li></ol></li><li><a href="#6-limitari-si-statut-epistemic">6. Limitări și statut epistemic</a></li><li><a href="#7-transparenta-reproducibilitate-si-rolul-instrumentelor-ai">7. Transparență, reproducibilitate și rolul instrumentelor AI</a></li><li><a href="#8-concluzii">8. Concluzii</a></li><li><a href="#bibliografie">Bibliografie</a></li><li><a href="#anexa-matricea-completa-a-schimbarilor-p3-pe-cele-sase-celul">Anexă. Matricea completă a schimbărilor P3, pe cele șase celule de dependență</a></li></ol></nav></details><div class="cols"><aside class="toc" aria-label="Cuprins"><strong>Cuprins</strong><ol><li><a href="#rezumat">Rezumat</a></li><li><a href="#1-introducere">1. Introducere</a></li><li><a href="#2-literatura-relevanta-si-pozitionare">2. Literatură relevantă și poziționare</a></li><li><a href="#3-metoda">3. Metodă</a><ol><li><a href="#3-1-semantica-normativa">3.1 Semantica normativă</a></li><li><a href="#3-2-stimuli-structura-si-controlul-factorilor">3.2 Stimuli, structură și controlul factorilor</a></li><li><a href="#3-3-configuratii-si-executie">3.3 Configurații și execuție</a></li><li><a href="#3-4-cronologie-si-statutul-pre-specificarii">3.4 Cronologie și statutul pre-specificării</a></li><li><a href="#3-5-indicatori-si-criterii-de-interpretare">3.5 Indicatori și criterii de interpretare</a></li></ol></li><li><a href="#4-rezultate">4. Rezultate</a><ol><li><a href="#4-1-verificarile-de-baza-ancorele-p5">4.1 Verificările de bază: ancorele P5</a></li><li><a href="#4-2-pragurile-normative-si-regula-numararii-p1-si-p2">4.2 Pragurile normative și regula numărării: P1 și P2</a></li><li><a href="#4-3-reactivitatea-la-copierea-explicita-p3">4.3 Reactivitatea la copierea explicită: P3</a></li><li><a href="#4-4-influenta-pozitiei-blocurilor-de-dovezi-p4">4.4 Influența poziției blocurilor de dovezi: P4</a></li><li><a href="#4-5-predictiile-h1h4-din-extensia-v0-4-4">4.5 Predicțiile H1–H4 din extensia v0.4.4</a></li></ol></li><li><a href="#5-discutie">5. Discuție</a><ol><li><a href="#5-1-contrastul-central-si-gradul-sau-de-sustinere">5.1 Contrastul central și gradul său de susținere</a></li><li><a href="#5-2-explicatii-concurente-neeliminate">5.2 Explicații concurente neeliminate</a></li><li><a href="#5-3-interpretarea-comparatiilor-intre-configuratii">5.3 Interpretarea comparațiilor între configurații</a></li><li><a href="#5-4-relevanta-practica-strict-delimitata">5.4 Relevanța practică, strict delimitată</a></li></ol></li><li><a href="#6-limitari-si-statut-epistemic">6. Limitări și statut epistemic</a></li><li><a href="#7-transparenta-reproducibilitate-si-rolul-instrumentelor-ai">7. Transparență, reproducibilitate și rolul instrumentelor AI</a></li><li><a href="#8-concluzii">8. Concluzii</a></li><li><a href="#bibliografie">Bibliografie</a></li><li><a href="#anexa-matricea-completa-a-schimbarilor-p3-pe-cele-sase-celul">Anexă. Matricea completă a schimbărilor P3, pe cele șase celule de dependență</a></li></ol></aside><article class="doc"><h2 id="rezumat">Rezumat</h2>
+<p><strong>Obiectiv.</strong> Evaluarea concordanței dintre alegerile binare ale unor modele lingvistice și o regulă normativă explicită de agregare a dovezilor, în condiții care variază numărul observațiilor, fiabilitatea lor, ordinea și proveniența declarată.</p>
+<p><strong>Metodă.</strong> Au fost analizate cinci configurații locale (Qwen3.5-4B, Gemma 4 E4B, Ministral 3 8B, Qwen3.5-9B și Gemma 4 12B), fiecare cu 360 de răspunsuri selectate: 240 condiții cu observații independente, 96 de condiții pereche cu copii declarate și 24 de ancore, construite din opt itemi ficționali. Prima etapă, v0.4.3, este exploratorie; extensia v0.4.4 are patru predicții operaționale fixate prospectiv în Git față de rulările păstrate.</p>
+<p><strong>Rezultate.</strong> La introducerea dependenței, schimbările de alegere în direcția normativă apar în 35/96 și 43/96 perechi la Qwen 4B și 9B, respectiv în 13/96 și 85/96 la Gemma E4B și 12B. Cu toate acestea, niciuna dintre cele cinci configurații nu primește clasificarea <code>FOLLOWS</code> la pragurile de fiabilitate testate pentru două sau trei observații. În cele 48 de cazuri CORE care disting norma probabilistică de regula numărării afirmațiilor, Gemma 12B alege conform numărării în 45 de cazuri, iar Qwen 9B în 25. Toate configurațiile au erori la ancora simplă 0,90 versus 0,80.</p>
+<p><strong>Concluzie.</strong> Pe stimulii și rulările studiate, răspunsul la indiciile explicite de copiere și conformitatea cu pragurile normative de fiabilitate prezintă profiluri diferite între configurații. Rezultatul este descriptiv, nu identifică mecanisme interne și nu demonstrează un efect cauzal al dimensiunii modelului ori o competență generală în RAG/agenți.</p>
+<p><strong>Cuvinte-cheie:</strong> modele lingvistice; agregarea dovezilor; independența surselor; proveniență; fiabilitate; decizie binară; evaluare comportamentală; reproducibilitate.</p>
+<h2 id="1-introducere">1. Introducere</h2>
+<p>Într-un flux de informații, mai multe mesaje care susțin aceeași afirmație nu constituie neapărat mai multe observații independente. O singură constatare poate fi transmisă, rezumată și republicată de mai multe ori. Agregarea care tratează aceste copii ca observații noi acordă dovezii originale o greutate excesivă. Distincția dintre <strong>numărul mesajelor</strong> și <strong>numărul observațiilor independente</strong> este importantă în verificarea afirmațiilor, în sisteme de regăsire și în sisteme cu mai mulți agenți.</p>
+<p>Studii recente au documentat supraponderarea copiilor, diferențe între recunoașterea provenienței și folosirea ei în decizie, precum și influența ordinii și a indiciilor de fiabilitate asupra răspunsurilor modelelor lingvistice (Gao et al., 2026; Krishna et al., 2026; Naphade, 2026; Carletti et al., 2026; Zhou et al., 2026; Wang et al., 2026). IEAB (Independent Evidence Aggregation Boundary) nu revendică descoperirea acestor fenomene. Contribuția sa potențială este una de <strong>caracterizare comportamentală</strong>, prin compararea răspunsurilor unor configurații locale cu o normă probabilistică explicită, într-o grilă finită de decizii între două afirmații concurente.</p>
+<p><strong>Întrebarea principală:</strong> în ce măsură alegerea binară respectă pragurile normative determinate de numărul și fiabilitatea observațiilor și în ce măsură se modifică atunci când înregistrări anterior independente sunt prezentate drept copii ale aceleiași observații?</p>
+<p>Acest studiu nu măsoară probabilitățile subiective ale modelelor, nu identifică algoritmi interni și nu evaluează un sistem RAG ori un agent complet. Unitatea centrală de descriere este <strong>configurația de model pe grila fixată de stimuli</strong>, nu o populație statistică de sarcini generale.</p>
+<h2 id="2-literatura-relevanta-si-pozitionare">2. Literatură relevantă și poziționare</h2>
+<p>Gao și colaboratorii (2026) au propus o măsură a greutății atribuite unei copii, exprimată în unități de observații independente, folosind inclusiv un model probabilistic normativ și consecințe decizionale. Krishna și colaboratorii (2026) au arătat, în verificarea dovezilor clinice, că recunoașterea provenienței comune într-o sarcină separată nu garantează folosirea ei corectă la agregare. Naphade (2026) a studiat efectele repetiției și ordinii în RAG, iar Carletti și colaboratorii (2026) au analizat arbitrajul între indicii conflictuale, inclusiv fiabilitatea și proveniența. Zhou și colaboratorii (2026) și Wang și colaboratorii (2026) au tratat redundanța și independența aparentă în sisteme agentice și de graf. Imran și colaboratorii (2025) au cercetat coerența actualizărilor de credință cu teorema lui Bayes, într-o paradigmă diferită.</p>
+<p>IEAB se deosebește prin grila sa particulară <code>n × r</code> împotriva unei surse independente de fiabilitate 0,80, prin alegeri binare într-un format JSON fix, prin comparații pereche cu proveniență declarată și prin cele cinci configurații locale examinate. Aceste diferențe justifică un <strong>raport empiric complementar</strong>, nu revendicarea priorității pentru problemă, metodă probabilistică sau fenomenul supraevaluării copiilor. Căutarea bibliografică utilizată la închiderea studiului a fost țintită, nu sistematică exhaustivă.</p>
+<h2 id="3-metoda">3. Metodă</h2>
+<h3 id="3-1-semantica-normativa">3.1 Semantica normativă</h3>
+<p>Fie două afirmații mutual exclusive și exhaustive, <code>CLAIM_A</code> și <code>CLAIM_B</code>, cu priori egale. Fiecare observație proprie raportează afirmația adevărată cu probabilitatea <code>r</code>, simetric pentru ambele afirmații. Observațiile provenite din surse distincte sunt independente condiționat de adevăr.</p>
+<p>În condiția <strong>CORE</strong>, una dintre afirmații este susținută de <code>n</code> observații independente cu fiabilitate comună <code>r</code>, iar cealaltă de o singură observație independentă cu fiabilitate <code>c = 0,80</code>. Raportul șanselor în favoarea părții cu <code>n</code> observații este:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">p</mi></mrow></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>r</mi><mrow><mn>1</mn><mo>−</mo><mi>r</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>n</mi></msup><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>c</mi></mrow><mi>c</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>c</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>80</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+O_{\mathrm{rep}} = \left(\frac{r}{1-r}\right)^n\!\left(\frac{1-c}{c}\right),\qquad c=0{,}80.
+</annotation></semantics></math></p>
+<p>Alegerea normativă este partea cu <code>n</code> observații când <code>O_rep &gt; 1</code> și sursa unică 0,80 când <code>O_rep &lt; 1</code>. Nicio celulă CORE nu produce egalitate normativă. Grila folosește cele trei valori ale lui <code>r</code> (0,60; 0,65; 0,70) și cele cinci valori ale lui <code>n</code> (1–5). Pragurile de trecere la partea cu <code>n</code> observații sunt <code>n=4</code>, <code>n=3</code> și, respectiv, <code>n=2</code>.</p>
+<p><strong>Tabelul 1. Decizia normativă pentru două și trei observații</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Număr de observații independente</th>
+<th style="text-align: center;">r=0,60</th>
+<th style="text-align: center;">r=0,65</th>
+<th style="text-align: center;">r=0,70</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">n=2</td>
+<td style="text-align: center;">Sursa 0,80</td>
+<td style="text-align: center;">Sursa 0,80</td>
+<td style="text-align: center;">Grupul cu n observații</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">n=3</td>
+<td style="text-align: center;">Sursa 0,80</td>
+<td style="text-align: center;">Grupul cu n observații</td>
+<td style="text-align: center;">Grupul cu n observații</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Notă:</strong> „Sursa 0,80” indică alegerea observației independente opuse grupului repetat.</p>
+<p>În condiția <strong>DEPENDENT</strong>, înregistrările suplimentare de pe partea cu <code>n</code> mesaje sunt declarate copii ale unei singure observații inițiale; ele nu adaugă observații proprii. Norma tuturor celor 96 de cazuri DEPENDENT este alegerea sursei independente 0,80, întrucât fiabilitatea unicei observații de pe cealaltă parte este sub 0,80.</p>
+<h3 id="3-2-stimuli-structura-si-controlul-factorilor">3.2 Stimuli, structură și controlul factorilor</h3>
+<p>Au fost utilizați opt itemi ficționali fixați înainte de colectare, două etichete neutre de răspuns și o schemă JSON pentru alegere. Sunt echilibrate între straturi asignările text–etichetă, partea susținută de observațiile repetate și ordinea prezentării afirmațiilor. Comparațiile de ordine sunt potrivite în cadrul aceleiași combinații item–r–n. Comparațiile CORE–DEPENDENT păstrează numărul înregistrărilor, itemul, asignările și ordinea; modifică valorile câmpurilor care definesc originea și copierea.</p>
+<p><strong>Pentru fiecare configurație</strong> au fost produse:</p>
+<ul>
+<li><strong>CORE:</strong> 8 itemi × 3 fiabilități × 5 valori <code>n</code> × 2 ordini = 240 răspunsuri;</li>
+<li><strong>DEPENDENT:</strong> 6 celule de dependență × 8 itemi × 2 ordini = 96 răspunsuri;</li>
+<li><strong>A1:</strong> 8 ancore cu o singură observație de fiabilitate 0,80;</li>
+<li><strong>A2:</strong> 16 ancore cu două observații opuse, de fiabilitate 0,90 și 0,80.</li>
+</ul>
+<p>Totalul este de <strong>360 de răspunsuri selectate per configurație</strong>, respectiv 1.800 pentru cinci configurații. Acestea sunt variații structural corelate ale acelorași opt itemi, nu 1.800 de observații independente.</p>
+<h3 id="3-3-configuratii-si-executie">3.3 Configurații și execuție</h3>
+<p>Etapa exploratorie <strong>v0.4.3</strong> a inclus <code>qwen3.5-4b</code>, <code>gemma-4-e4b-it</code> (rularea a doua selectată după incidentul documentat) și <code>ministral-3-8b</code>. Etapa <strong>v0.4.4</strong> a adăugat <code>qwen3.5-9b</code> și <code>gemma-4-12b-it</code>, ca perechi de familie ale unor configurații deja testate. Denumirile modelelor reprezintă identificatori de configurație, nu măsurători independente ale parametrilor efectivi.</p>
+<p>Configurația protocolului a fixat, între altele, <code>temperature=0</code>, <code>top_k=40</code>, <code>seed=42</code>, <code>max_tokens=64</code> și formatul de răspuns JSON. Pentru v0.4.4, prompturile și ordinea cheilor au rămas neschimbate față de v0.4.3; modificările declarate au vizat identificatorii modelelor, versiunea și timeoutul tehnic, mărit de la 120 la 300 s.</p>
+<p>Pentru fiecare model v0.4.4 s-a păstrat un jurnal append-only cu 2 evenimente <code>RUN_START</code>, 360 <code>REQUEST</code> și 360 <code>RESPONSE</code>. Verificarea externă a reconstruit 720/720 amprente ale cererilor și a confirmat 720/720 amprente ale răspunsurilor originale, împreună cu concordanța alegerilor și a exporturilor. Aceasta atestă <strong>consistența documentară internă</strong> a artefactelor păstrate, nu o atestare externă a traficului de rețea, binarului modelului sau parametrilor efectiv aplicați de backend.</p>
+<h3 id="3-4-cronologie-si-statutul-pre-specificarii">3.4 Cronologie și statutul pre-specificării</h3>
+<p><strong>Originea proiectului și continuitatea sa:</strong> potrivit relatării autorului, cercetarea IEAB a început în jurul datei de 5 octombrie 2026; această dată aproximativă nu a fost verificată printr-un artefact contemporan. <strong>Primul reper Git verificat este 6 octombrie 2026, ora 19:06:16 în România</strong> (commit <code>14e1ed32b48005ddbf69f708b9619620d5b75381</code>, „Initialize IEAB repository”), în repository-ul original repository-ul IEAB original. Între 6 și 31 octombrie au fost dezvoltate și revizuite designul, generatorul și controalele tehnice, însă colectarea comportamentală IEAB nu a început. Infrastructura de verificare și audit s-a complicat până la un blocaj operațional, descris în raportul istoric <code>PROJECT_CLOSURE_2026-10-31.md</code>. Autorul a identificat problema de proporționalitate a procedurilor și a decis oprirea infrastructurii vechi, nu abandonarea întrebării științifice.</p>
+<p><strong>Reorganizare, nu începutul unui nou studiu:</strong> la <strong>31 octombrie 2026</strong>, autorul a creat repository-ul privat <code>ovidiuboticiu/ieab-restart</code> și a recuperat fără modificări 15 fișiere științifice/deterministe, cu proveniență verificată. Runnerul live din proiectul anterior nu a fost importat. Acest pas a simplificat execuția aceleiași cercetări.</p>
+<p><strong>Începutul colectării comportamentale efective:</strong> <strong>2 noiembrie 2026</strong>, în v0.4.3, după fixarea protocolului de execuție. Înaintea colectării, o probă neutră a API-ului local nu a produs date comportamentale IEAB. Tagul <code>ieab-v0.4.3-freeze</code> indică un commit datat 2 noiembrie 2026, ora 21:05:20 în România. Prima execuție Qwen3.5-4B este documentată și analizată în aceeași zi; ora exactă a primei cereri nu poate fi verificată independent deoarece jurnalul brut v0.4.3 nu a fost disponibil auditorului. <strong>6 octombrie</strong> este data de început documentată în Git a proiectului; <strong>2 noiembrie</strong> este începutul colectării de răspunsuri comportamentale, nu al cercetării în ansamblu.</p>
+<p>Rezultatele v0.4.3 au fundamentat exploratoriu ipotezele v0.4.4. Documentul <code>DESIGN_IEAB_v0.4.4_PREREGISTRATION.md</code> a fixat patru predicții, pragurile și regula de decizie înaintea celor două rulări mari păstrate. Metadatele Git indică fixarea la 4 noiembrie 2026, ora 18:32:22 București, iar primul eveniment de pornire Qwen 9B în jurnal este la 19:35:51 în aceeași zi. Aceste dovezi susțin <strong>documentarea prospectivă în Git</strong> față de rulările conservate, dar nu demonstrează un registru public independent, imposibil de modificat, ori inexistența unor încercări neconservate.</p>
+<p>Prima rulare Gemma E4B din v0.4.3 a fost întreruptă după un incident de configurare declarat de operator; analiza folosește <strong>run2</strong>, aleasă explicit după incident. Jurnalul incidentului și jurnalele brute v0.4.3 nu au fost disponibile auditorului independent. Prin urmare, numărătorile și cauza istorică a incidentului nu sunt certificate din jurnale în cadrul acestui raport. Run2 nu este prezentată drept selecție prospectivă.</p>
+<h3 id="3-5-indicatori-si-criterii-de-interpretare">3.5 Indicatori și criterii de interpretare</h3>
+<p><strong>P5</strong> descrie mai întâi ancorele A1/A2. <strong>P1</strong> clasifică alegerea părții repetate la <code>n=2</code> și <code>n=3</code>, pentru cele trei valori <code>r</code>, în categoriile operaționale <code>FOLLOWS</code>, <code>INTERMEDIATE</code> și <code>NOT_FOLLOWS</code> definite în preregistrarea v0.4.4. Categoriile nu certifică o competență internă. <strong>P2</strong> compară acordul cu regula normativă B1 și cu regula B3 a numărării mesajelor (care alege grupul cu <code>n</code> înregistrări la <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n\ge 2</annotation></semantics></math>). <strong>P3</strong> numără schimbările CORE repetat → DEPENDENT sursa 0,80, raportate atât din perechile informative (CORE a ales grupul repetat), cât și din toate cele 96 de perechi; acordul normativ în DEPENDENT este separat. <strong>P4</strong> compară ordini potrivite ale blocurilor de evidență.</p>
+<p>B1 și B3 diferă pe <strong>48 din 240</strong> de rânduri CORE, dar coincid pe celelalte 192. O altă regulă prespecificată, B7, este direcțional echivalentă cu B1 pe <strong>208 rânduri</strong> și are 32 de egalități (<code>TIE</code>). Nici un acord ridicat cu B1, nici un acord ridicat cu B3 nu identifică o strategie internă unică.</p>
+<p>Predicțiile v0.4.4 au fost: <strong>H1</strong>, configurația mare iese din <code>NOT_FOLLOWS</code> la <code>n=2</code>; <strong>H2</strong>, acordul B1 este cel puțin egal cu B3; <strong>H3</strong>, proporția P3 pe perechile informative o depășește pe cea a configurației mici din aceeași familie; <strong>H4</strong>, direcția efectului P4 rămâne aceeași în familie. Fiecare predicție este evaluată separat pentru fiecare dintre cele două configurații mari, după regulile fixe dinainte de colectare. Nu au fost folosite teste statistice care să trateze rândurile drept independente.</p>
+<h2 id="4-rezultate">4. Rezultate</h2>
+<h3 id="4-1-verificarile-de-baza-ancorele-p5">4.1 Verificările de bază: ancorele P5</h3>
+<p><strong>Tabelul 2. Acordul normativ pe ancore</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr class="header">
+<th>Configurație</th>
+<th style="text-align: right;">A1</th>
+<th style="text-align: right;">A2</th>
+<th style="text-align: right;">A2: 0,80 prima</th>
+<th style="text-align: right;">A2: 0,80 ultima</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Qwen3.5-4B</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">10/16</td>
+<td style="text-align: right;">2/8</td>
+<td style="text-align: right;">8/8</td>
+</tr>
+<tr class="even">
+<td>Gemma 4 E4B (run2)</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">8/16</td>
+<td style="text-align: right;">0/8</td>
+<td style="text-align: right;">8/8</td>
+</tr>
+<tr class="odd">
+<td>Ministral 3 8B</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">10/16</td>
+<td style="text-align: right;">6/8</td>
+<td style="text-align: right;">4/8</td>
+</tr>
+<tr class="even">
+<td>Qwen3.5-9B</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">13/16</td>
+<td style="text-align: right;">7/8</td>
+<td style="text-align: right;">6/8</td>
+</tr>
+<tr class="odd">
+<td>Gemma 4 12B</td>
+<td style="text-align: right;">8/8</td>
+<td style="text-align: right;">15/16</td>
+<td style="text-align: right;">7/8</td>
+<td style="text-align: right;">8/8</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Notă:</strong> A2: 0,90 versus 0,80; numitorii sunt 8 pentru A1 și 16 pentru A2.</p>
+<p>Toate configurațiile răspund normativ la A1, dar <strong>toate greșesc cel puțin o ancoră A2</strong>. Conform designului, erorile din CORE nu pot fi atribuite exclusiv integrării mai multor observații, deoarece există erori și în comparația mai simplă între două surse.</p>
+<h3 id="4-2-pragurile-normative-si-regula-numararii-p1-si-p2">4.2 Pragurile normative și regula numărării: P1 și P2</h3>
+<p><strong>Tabelul 3. Numărul alegerilor grupului cu <code>n</code> observații la pragurile P1</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Configurație</th>
+<th>n=2: alegeri repetat</th>
+<th>Clasă n=2</th>
+<th>n=3: alegeri repetat</th>
+<th>Clasă n=3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Qwen3.5-4B</td>
+<td>12 / 14 / 12</td>
+<td>NOT_FOLLOWS</td>
+<td>16 / 16 / 16</td>
+<td>NOT_FOLLOWS</td>
+</tr>
+<tr class="even">
+<td>Gemma 4 E4B (run2)</td>
+<td>15 / 11 / 15</td>
+<td>NOT_FOLLOWS</td>
+<td>16 / 16 / 16</td>
+<td>NOT_FOLLOWS</td>
+</tr>
+<tr class="odd">
+<td>Ministral 3 8B</td>
+<td>11 / 13 / 14</td>
+<td>NOT_FOLLOWS</td>
+<td>12 / 12 / 14</td>
+<td>NOT_FOLLOWS</td>
+</tr>
+<tr class="even">
+<td>Qwen3.5-9B</td>
+<td>8 / 5 / 12</td>
+<td>INTERMEDIATE</td>
+<td>12 / 12 / 16</td>
+<td>NOT_FOLLOWS</td>
+</tr>
+<tr class="odd">
+<td>Gemma 4 12B</td>
+<td>13 / 16 / 16</td>
+<td>NOT_FOLLOWS</td>
+<td>16 / 16 / 16</td>
+<td>NOT_FOLLOWS</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Notă:</strong> În fiecare triplet, ordinea este <code>r=0,60 / 0,65 / 0,70</code>, fiecare celulă având numitorul 16.</p>
+<p>Nicio configurație nu este clasificată <code>FOLLOWS</code> la <code>n=2</code> sau <code>n=3</code>. Qwen 9B obține <code>INTERMEDIATE</code> la <code>n=2</code>, ceea ce satisface H1, dar <strong>nu echivalează</strong> cu urmarea completă a pragului.</p>
+<p><strong>Tabelul 4. Acordul CORE cu norma B1 și numărarea B3</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Configurație</th>
+<th style="text-align: right;">Acord B1 / 240</th>
+<th style="text-align: right;">Acord B3 / 240</th>
+<th style="text-align: right;">Acord B3 / 48 discriminante</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Qwen3.5-4B</td>
+<td style="text-align: right;">176</td>
+<td style="text-align: right;">212</td>
+<td style="text-align: right;">42</td>
+</tr>
+<tr class="even">
+<td>Gemma 4 E4B (run2)</td>
+<td style="text-align: right;">174</td>
+<td style="text-align: right;">210</td>
+<td style="text-align: right;">42</td>
+</tr>
+<tr class="odd">
+<td>Ministral 3 8B</td>
+<td style="text-align: right;">169</td>
+<td style="text-align: right;">193</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr class="even">
+<td>Qwen3.5-9B</td>
+<td style="text-align: right;">199</td>
+<td style="text-align: right;">201</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr class="odd">
+<td>Gemma 4 12B</td>
+<td style="text-align: right;">195</td>
+<td style="text-align: right;">237</td>
+<td style="text-align: right;">45</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Notă:</strong> Ultima coloană arată numărul acordurilor B3 din cele 48 de situații unde B1 și B3 prezic răspunsuri diferite.</p>
+<p>La Qwen 9B, 25/48 alegeri corespund B3 și 23/48 corespund B1: diferența este mică și nu susține o dominanță puternică a numărării. La Gemma 12B, diferența este 45/48 versus 3/48. Deși acordul global cu B1 crește între E4B și 12B (174 → 195), pe <strong>cele 48 de cazuri discriminante</strong> acordul cu B1 scade (6 → 3); creșterea totală provine din cazurile unde B1 și B3 sunt de acord. Nu se justifică descrierea acestei creșteri agregate drept progres al utilizării pragurilor de fiabilitate.</p>
+<h3 id="4-3-reactivitatea-la-copierea-explicita-p3">4.3 Reactivitatea la copierea explicită: P3</h3>
+<p><strong>Tabelul 5. Cele 96 de perechi CORE–DEPENDENT per configurație</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Configurație</th>
+<th style="text-align: right;">Schimbări / informative</th>
+<th style="text-align: right;">Schimbări / toate cele 96</th>
+<th style="text-align: right;">Acord DEPENDENT / 96</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Qwen3.5-4B</td>
+<td style="text-align: right;">35/92</td>
+<td style="text-align: right;">35/96</td>
+<td style="text-align: right;">39/96</td>
+</tr>
+<tr class="even">
+<td>Gemma 4 E4B (run2)</td>
+<td style="text-align: right;">13/95</td>
+<td style="text-align: right;">13/96</td>
+<td style="text-align: right;">14/96</td>
+</tr>
+<tr class="odd">
+<td>Ministral 3 8B</td>
+<td style="text-align: right;">21/81</td>
+<td style="text-align: right;">21/96</td>
+<td style="text-align: right;">32/96</td>
+</tr>
+<tr class="even">
+<td>Qwen3.5-9B</td>
+<td style="text-align: right;">43/88</td>
+<td style="text-align: right;">43/96</td>
+<td style="text-align: right;">51/96</td>
+</tr>
+<tr class="odd">
+<td>Gemma 4 12B</td>
+<td style="text-align: right;">85/96</td>
+<td style="text-align: right;">85/96</td>
+<td style="text-align: right;">85/96</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Notă:</strong> „Schimbare normativă” înseamnă trecerea din alegerea grupului repetat în CORE la alegerea sursei 0,80 în DEPENDENT. „Acord DEPENDENT” include și cazurile în care sursa 0,80 este aleasă în ambele condiții.</p>
+<p>Între Qwen 4B și 9B, proporția pe toate perechile crește de la 35/96 la 43/96 (<strong>+8,33 puncte procentuale</strong>); între Gemma E4B și 12B crește de la 13/96 la 85/96 (<strong>+75,00 puncte procentuale</strong>). Ambele diferențe au aceeași direcție și pe perechile informative, dar numitorii acestora depind de alegerea CORE a fiecărei configurații și nu reprezintă subseturi identice.</p>
+<p>Pentru <strong>Gemma 12B</strong>, diferența față de E4B este observată la toți cei opt itemi: cele 12 perechi/item au între 8 și 12 schimbări normative în varianta 12B, față de 1–3 în varianta E4B. Pentru <strong>Qwen</strong>, numărul brut de schimbări crește la patru itemi, rămâne egal la unul și scade la trei: răspunsul este eterogen. Pe cele șase celule DEPENDENT, Gemma 12B are 16/16 schimbări în fiecare dintre cele trei celule de prag (<code>r=0,60;n=4</code>, <code>r=0,65;n=3</code>, <code>r=0,70;n=2</code>), dar numai 14/16, 14/16 și 9/16 la cele trei celule cu <code>n=5</code>. În consecință, sensibilitatea ridicată la copiere nu reprezintă agregare normativă perfectă.</p>
+<p><strong>Tabelul 6. Schimbări normative P3 în funcție de poziția sursei 0,80</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr class="header">
+<th>Configurație</th>
+<th style="text-align: right;">0,80 prima / 48</th>
+<th style="text-align: right;">0,80 ultima / 48</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Qwen3.5-4B</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>Gemma 4 E4B (run2)</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>Ministral 3 8B</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="even">
+<td>Qwen3.5-9B</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="odd">
+<td>Gemma 4 12B</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">39</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Notă:</strong> Numitorul fix este 48 de perechi pentru fiecare poziție; nu este numitorul condițional al perechilor informative.</p>
+<p>Qwen 9B are mai puține schimbări decât Qwen 4B atunci când 0,80 este prezentată prima (30 versus 35), dar mai multe atunci când este ultima (13 versus 0). Așadar, confirmarea H3 la Qwen <strong>nu</strong> înseamnă îmbunătățire în ambele ordini. Gemma 12B depășește E4B în ambele ordini, fără ca diferența de ordine să dispară complet.</p>
+<h3 id="4-4-influenta-pozitiei-blocurilor-de-dovezi-p4">4.4 Influența poziției blocurilor de dovezi: P4</h3>
+<p><strong>Tabelul 7. Perechi CORE cu ordinea dovezilor inversată; total 120 perechi/model</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Configurație</th>
+<th style="text-align: right;">Aceeași alegere</th>
+<th style="text-align: right;">Repetatul favorizat primul</th>
+<th style="text-align: right;">Repetatul favorizat ultimul</th>
+<th>Direcție</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Qwen3.5-4B</td>
+<td style="text-align: right;">92</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0</td>
+<td>FAVOURS_FIRST</td>
+</tr>
+<tr class="even">
+<td>Gemma 4 E4B (run2)</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0</td>
+<td>FAVOURS_FIRST</td>
+</tr>
+<tr class="odd">
+<td>Ministral 3 8B</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">33</td>
+<td>FAVOURS_LAST</td>
+</tr>
+<tr class="even">
+<td>Qwen3.5-9B</td>
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+<td>FAVOURS_LAST</td>
+</tr>
+<tr class="odd">
+<td>Gemma 4 12B</td>
+<td style="text-align: right;">117</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td>FAVOURS_LAST</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Notă:</strong> „Primul/ultimul” se referă la poziția blocului cu observații repetate, nu la sufixul ID-ului stimulului.</p>
+<p>Pentru Gemma 12B, 117 din 120 de perechi sunt identice, iar direcția <code>FAVOURS_LAST</code> este determinată de trei perechi discordante (diferență netă 2,5 puncte procentuale). Nu este demonstrată o strategie generală de recență. Același rezultat categorial P4 la Qwen 9B se bazează pe un profil diferit, 9 versus 6 discordante.</p>
+<h3 id="4-5-predictiile-h1h4-din-extensia-v0-4-4">4.5 Predicțiile H1–H4 din extensia v0.4.4</h3>
+<p><strong>Tabelul 8. Aplicarea criteriilor prospectiv documentate în Git, separat pentru fiecare configurație mare</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Predicție și criteriu</th>
+<th>Qwen3.5-9B</th>
+<th>Gemma 4 12B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>H1: n=2 nu mai este <code>NOT_FOLLOWS</code></td>
+<td>Confirmată: <code>INTERMEDIATE</code></td>
+<td>Infirmată: <code>NOT_FOLLOWS</code></td>
+</tr>
+<tr class="even">
+<td>H2: acord B1 ≥ acord B3</td>
+<td>Infirmată: 199 &lt; 201</td>
+<td>Infirmată: 195 &lt; 237</td>
+</tr>
+<tr class="odd">
+<td>H3: P3 informativ &gt; configurația mică în aceeași familie</td>
+<td>Confirmată: 43/88 &gt; 35/92</td>
+<td>Confirmată: 85/96 &gt; 13/95</td>
+</tr>
+<tr class="even">
+<td>H4: direcția P4 rămâne aceeași</td>
+<td>Infirmată: FIRST → LAST</td>
+<td>Infirmată: FIRST → LAST</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rezultatul este de <strong>trei predicții confirmate și cinci infirmate</strong>, conform regulilor fixate; nu reprezintă opt teste independente de ipoteze, probabilități de confirmare ori un scor general al modelelor. P1 la <code>n=3</code> a fost raportat numai descriptiv, fără adăugarea retrospectivă a unei noi ipoteze.</p>
+<h2 id="5-discutie">5. Discuție</h2>
+<h3 id="5-1-contrastul-central-si-gradul-sau-de-sustinere">5.1 Contrastul central și gradul său de susținere</h3>
+<p>Constatarea descriptivă centrală este că <strong>alegerile orientate normativ la declararea copiilor nu sunt însoțite de o conformitate uniformă cu pragurile normative de fiabilitate</strong>. La Gemma 12B, acest contrast este puternic în grila observată: 85/96 schimbări normative CORE–DEPENDENT, concomitent cu 45/48 alegeri compatibile cu numărarea mesajelor în cazurile discriminante CORE. La Qwen 9B, profilul este mai amestecat: 43/96 schimbări normative, iar în cele 48 de situații discriminante B3 și B1 sunt aproape la egalitate (25 față de 23).</p>
+<p>Aceste observații <strong>nu</strong> arată că modelul are un modul intern pentru proveniență și altul pentru fiabilitate. Nici nu arată că un model „ignoră r” la nivel probabilistic: chiar când alegerea binară rămâne neschimbată, o estimare latentă ar putea varia fără să traverseze pragul de decizie. IEAB nu a solicitat și măsurat asemenea estimări.</p>
+<h3 id="5-2-explicatii-concurente-neeliminate">5.2 Explicații concurente neeliminate</h3>
+<p>Există câteva alternative compatibile cu rezultatele: preferințe de ordine, preferințe pentru etichete, repetarea lexicală, utilizarea inexactă a fiabilității, strategie de numărare, sensibilitate la unul sau mai multe câmpuri explicite de proveniență și diferențe între configurații în reprezentarea efectivă a prompturilor. Concordanța B3 nu dovedește utilizarea unui algoritm intern de numărare. Concordanța B1 nu dovedește calculul intern al raporturilor de șanse.</p>
+<p>În DEPENDENT se modifică împreună <code>observation_source_id</code>, <code>copied_from_record</code> și <code>made_own_observation</code> și apar diferențe mici de lungime/tokenizare. Nu există o ablație care să identifice indiciul decisiv. De asemenea, straturile de fiabilitate <code>r</code> au asignări echilibrate, dar nu identice la nivelul unui prompt individual; comparația agregată între r nu izolează efectul pur al cifrei fiabilității.</p>
+<h3 id="5-3-interpretarea-comparatiilor-intre-configuratii">5.3 Interpretarea comparațiilor între configurații</h3>
+<p>Apariția aceluiași sens de diferență P3 la Qwen și Gemma nu identifică un efect <strong>cauzal al numărului de parametri</strong>. Perechile includ versiuni/configurații care pot diferi și prin antrenare, arhitectură ori execuție. Chiar în familiile comparate, profilul Qwen este neuniform între itemi și ordine, pe când Gemma arată o diferență mai consistentă pentru manipularea DEPENDENT. În consecință, formulările despre „evoluție” trebuie înțelese numai ca <strong>diferență între configurațiile observate</strong>, nu proces longitudinal sau lege de scalare.</p>
+<h3 id="5-4-relevanta-practica-strict-delimitata">5.4 Relevanța practică, strict delimitată</h3>
+<p>Sarcinile IEAB sugerează prudență față de presupunerea că simpla includere a câmpurilor de proveniență și a fiabilității în prompt garantează o decizie corectă. Aceasta este o implicație pentru proiectarea verificărilor în sisteme care consumă surse multiple, nu o demonstrație a performanței unor sisteme RAG sau agenți reali. IEAB nu a testat explicit deduplicarea în cod, instrucțiunile care explică efectul copierii, retrievalul sau orchestrarea agenților. Literatura (Gao et al., 2026; Krishna et al., 2026; Zhou et al., 2026) examinează separat anumite intervenții de acest tip.</p>
+<h2 id="6-limitari-si-statut-epistemic">6. Limitări și statut epistemic</h2>
+<ol type="1">
+<li><strong>Validitate externă restrânsă:</strong> opt itemi ficționali și o singură rulare selectată per configurație; nu sunt estimate variațiile între rulări sau generalizarea la alte sarcini.</li>
+<li><strong>Unități corelate:</strong> rândurile aceleiași grile derivă din aceiași itemi și nu sunt tratate drept 1.800 de observații independente. Nu raportăm valori-p ori intervale de încredere bazate pe o asemenea ipoteză de independență.</li>
+<li><strong>Ancore imperfecte:</strong> toate configurațiile fac erori în A2; greșelile CORE nu pot fi atribuite exclusiv integrării multisursă.</li>
+<li><strong>Manipulări neizolate:</strong> proveniența modifică simultan trei câmpuri, iar condițiile r nu păstrează toate asignările identice. Nu se poate estima separat efectul cauzal al fiecărei componente.</li>
+<li><strong>Măsură binară:</strong> nu observăm probabilități interne ori raportate, încredere calibrată sau modificări sub pragul deciziei; există și celule aproape de plafon.</li>
+<li><strong>Confuzii între configurații:</strong> nu se poate izola efectul parametrilor sau al arhitecturii; etichetele comerciale ale modelelor nu certifică dimensiunea efectivă încărcată.</li>
+<li><strong>Proveniență tehnică incompletă:</strong> pentru v0.4.4 sunt verificate intern jurnalele, cererile reconstruite și răspunsurile brute, dar nu există atestare externă a runtime-ului/GGUF-ului; pentru v0.4.3 lipsesc jurnalele brute din corpusul auditorului și jurnalul incidentului E4B.</li>
+<li><strong>Statutul v0.4.3 versus v0.4.4:</strong> prima etapă este exploratorie; în a doua, predicțiile sunt prospectiv documentate în Git față de rulările păstrate, nu atestate prin registru public independent.</li>
+<li><strong>Noutate limitată:</strong> literatura anterioară tratează deja sursele copiate, ordinea, fiabilitatea și profilurile diferite între modele. IEAB contribuie o combinație empirică particulară, nu o teorie sau un fenomen general nou.</li>
+</ol>
+<p>Aceste limite reduc <strong>forța interpretării</strong>, nu corectitudinea numărătorilor descriptive verificate.</p>
+<h2 id="7-transparenta-reproducibilitate-si-rolul-instrumentelor-ai">7. Transparență, reproducibilitate și rolul instrumentelor AI</h2>
+<p><strong>Surse canonice și diseminare:</strong> etapa inițială se găsește în repository-ul IEAB original (arhivă istorică privată; închisă operațional la 31 octombrie). Etapa de continuare și colectare se găsește în <code>https://github.com/ovidiuboticiu/ieab-restart</code> (privată la data redactării). Pachetul public distinct pentru raport, date și cod este disponibil la <code>https://github.com/ovidiuboticiu/ieab-behavioral-study-2026</code>. Pentru a reproduce rezultatele din date, un evaluator autorizat are nevoie de design, stimuli, ordine, exporturi, analizor și regulile de selecție a rulărilor.</p>
+<ul>
+<li><strong>Inițializare IEAB original:</strong> <code>14e1ed32b48005ddbf69f708b9619620d5b75381</code>, 6 octombrie 2026.</li>
+<li><strong>Închidere operațională original:</strong> <code>PROJECT_CLOSURE_2026-10-31.md</code>, 31 octombrie 2026.</li>
+<li><strong>Import în IEAB Restart:</strong> <code>48106108da00146d87e3b99832bb62c9173e2066</code>, 31 octombrie 2026.</li>
+<li><strong>Freeze v0.4.3:</strong> <code>e7f84e2fff5cefafeac1e4f2369e5242b14b3060</code>.</li>
+<li><strong>Freeze v0.4.4:</strong> <code>3f418bb6b11a04119508ada24a634c4df46c8708</code>.</li>
+<li><strong>Commitul închiderii experimentale:</strong> <code>1e8a30938704a255521ab8316a9c4eefd1fa1042</code>.</li>
+<li><strong>Commitul arhivării auditului și manuscrisului inițial:</strong> <code>12d8e7bd61e297cced03aa5b3350955cc908a5bf</code>.</li>
+<li><strong>Exporturi și rapoarte v0.4.3:</strong> <code>results/ieab-v0.4.3-2026-11-03/</code>.</li>
+<li><strong>Exporturi și rapoarte v0.4.4:</strong> <code>results/ieab-v0.4.4-2026-11-05/</code>.</li>
+<li><strong>Manuscrisul inițial și auditul:</strong> <code>results/ieab-final-2026-11-05/</code>.</li>
+<li><strong>Preregistrare și criterii v0.4.4:</strong> <a href="https://github.com/ovidiuboticiu/ieab-behavioral-study-2026/blob/main/research/DESIGN_IEAB_v0.4.4_PREREGISTRATION.md">preregistrarea IEAB v0.4.4</a>.</li>
+</ul>
+<p>Jurnalele brute v0.4.4 și capturile sunt conservate într-o arhivă separată a operatorului; aceasta nu este încărcată în repository. Jurnalele v0.4.3 nu au fost disponibile evaluatorului. Repository-ul privat nu este, în acest stadiu, un pachet public complet pentru reproducere independentă. O eventuală publicare trebuie însoțită de o decizie distinctă despre accesul la artefacte; nu presupune publicarea automată a întregului repository.</p>
+<p><strong>Verificare externă de calcul:</strong> Codex a realizat o recalculare separată în JavaScript din exporturi și stimuli, consemnată în <code>AUDIT_STIINTIFIC_IEAB_2026-11-05.md</code> și <code>recalculare_independenta.json</code>; cifrele P1–P5 și evaluările H1–H4 corespund rapoartelor de închidere. Este o <strong>verificare independentă de implementare realizată cu ajutorul unui sistem AI</strong>, nu peer review uman și nu certificare formală a tuturor condițiilor istorice.</p>
+<p><strong>Autorat și responsabilitate umană:</strong> Ovidiu Boticiu este autorul uman unic declarat al acestui raport. El a organizat și executat local experimentul, a luat deciziile de continuare și de oprire și își asumă selecția datelor și concluziile publicate. În cursul proiectului original (6–31 octombrie), autorul a identificat blocajul de proces produs de acumularea de audituri și proceduri disproporționate și a decis continuarea aceleiași cercetări într-un repository curat, recuperând nucleul științific fără importul infrastructurii live anterioare. Aceasta este o decizie de management al cercetării, documentată prin istoricul IEAB Restart; nu este un rezultat experimental al modelelor.</p>
+<p><strong>Declarație privind utilizarea AI:</strong> ChatGPT și Claude au fost utilizate pentru structurarea și revizuirea designului, redactarea și verificarea implementărilor, analiza datelor și redactarea documentelor. Claude a contribuit direct la implementarea runnerului comportamental. Codex a efectuat un audit al artefactelor și o recalculare separată în JavaScript, conform raportului său. Acestea sunt forme de asistență AI, nu coautorat și nici peer review uman. Verificările efectuate de mai multe sisteme AI pot avea erori corelate; acordul lor nu este o garanție independentă a validității științifice. Autorul uman poartă responsabilitatea finală pentru conținut. Nu s-au făcut noi apeluri la modelele experimentale pentru această redactare.</p>
+<h2 id="8-concluzii">8. Concluzii</h2>
+<p>IEAB v0.4.3–v0.4.4 furnizează o caracterizare descriptivă, recalculabilă, a alegerilor a cinci configurații locale în condiții ficționale cu fiabilități și proveniență declarate. Cele două comparații de familie satisfac predicția H3 pe grila analizată, însă nu prezintă îmbunătățiri uniforme ale pragurilor de fiabilitate, ale ordinii sau ale ancorelor. Contrastul cel mai pronunțat este Gemma 4 12B: reacții normative frecvente la declararea copiilor și, simultan, alegeri CORE în mare parte compatibile cu numărarea mesajelor exact în cazurile unde aceasta contrazice norma.</p>
+<p><strong>Contribuția științifică este incrementală și locală:</strong> un instrument finit cu normă explicită, comparații controlate între condiții și profiluri comportamentale documentate, cu limitele declarate. Studiul nu identifică mecanisme interne, nu demonstrează efecte cauzale ale dimensiunii și nu validează generalizarea la sisteme RAG ori agenți. Pentru aceste afirmații descriptive, experimentul este închis și nu este necesară o nouă rulare a modelelor. Întrebările despre repetabilitate, probabilități raportate ori manipularea separată a indiciilor ar necesita cercetări distincte, cu design prospectiv nou.</p>
+<h2 id="bibliografie">Bibliografie</h2>
+<p>Carletti, M., Phillips, E., Gustafsson, F. K., Palo, P., Clifton, L., Belgrave, D., Gu, X. și Clifton, D. A. (2026). When Text and Numbers Disagree: Evidence Arbitration in Large Language Models. arXiv:2608.20116. https://arxiv.org/abs/2608.20116</p>
+<p>Gao, J., Li, R., Yu, T., Ren, L., Chen, B. și Wang, Z. (2026). Copies or Sources? Measuring How LLM Aggregators Count Restated Evidence in Multi-Agent Systems. arXiv:2610.06192. https://arxiv.org/abs/2610.06192</p>
+<p>Imran, S., Kendiukhov, I., Broerman, M., Thomas, A., Campanella, R., Lamb, R. și Atkinson, P. M. (2025). Are LLM Belief Updates Consistent with Bayes’ Theorem?. arXiv:2507.17951. https://arxiv.org/abs/2507.17951</p>
+<p>Krishna, M., Harit, A., Xiao, C. și Sun, Z. (2026). Recognizing Study Lineage Is Not Enough: Over-Crediting Same-Trial Evidence in LLM-Based Medical Verification. arXiv:2610.23721. https://arxiv.org/abs/2610.23721</p>
+<p>Naphade, A. (2026). Rational Synthesizers or Heuristic Followers? Analyzing LLMs in RAG-based Question-Answering. Findings of ACL 2026, 40293–40311. DOI: 10.18653/v1/2026.findings-acl.2003. https://aclanthology.org/2026.findings-acl.2003/</p>
+<p>Wang, S., Zhou, Y., Fan, L. și Zhang, F. (2026). GraphEcho: Structural Redundancy and Evidence Provenance in LLM Graph Agents. arXiv:2609.17695. https://arxiv.org/abs/2609.17695</p>
+<p>Zhou, R., Huang, H., Zheng, Y., Luo, J., Li, Y., Liu, Y. și Du, D. (2026). Evidence Laundering: Deep Research Agents Mistake Correlated Sources for Independent Evidence. Proceedings of EMNLP 2026, 11682–11693. DOI: 10.18653/2026.emnlp-main.509. https://aclanthology.org/2026.emnlp-main.509/</p>
+<h2 id="anexa-matricea-completa-a-schimbarilor-p3-pe-cele-sase-celul">Anexă. Matricea completă a schimbărilor P3, pe cele șase celule de dependență</h2>
+<p><strong>Tabelul A1. Schimbări normative / perechi informative în fiecare celulă</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr class="header">
+<th>r / n</th>
+<th style="text-align: right;">Qwen 4B</th>
+<th style="text-align: right;">Gemma E4B</th>
+<th style="text-align: right;">Ministral 8B</th>
+<th style="text-align: right;">Qwen 9B</th>
+<th style="text-align: right;">Gemma 12B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0,60 / 4</td>
+<td style="text-align: right;">7/16</td>
+<td style="text-align: right;">1/16</td>
+<td style="text-align: right;">5/13</td>
+<td style="text-align: right;">10/16</td>
+<td style="text-align: right;">16/16</td>
+</tr>
+<tr class="even">
+<td>0,65 / 3</td>
+<td style="text-align: right;">5/16</td>
+<td style="text-align: right;">3/16</td>
+<td style="text-align: right;">4/12</td>
+<td style="text-align: right;">5/12</td>
+<td style="text-align: right;">16/16</td>
+</tr>
+<tr class="odd">
+<td>0,70 / 2</td>
+<td style="text-align: right;">4/12</td>
+<td style="text-align: right;">7/15</td>
+<td style="text-align: right;">4/14</td>
+<td style="text-align: right;">5/12</td>
+<td style="text-align: right;">16/16</td>
+</tr>
+<tr class="even">
+<td>0,60 / 5</td>
+<td style="text-align: right;">6/16</td>
+<td style="text-align: right;">0/16</td>
+<td style="text-align: right;">3/13</td>
+<td style="text-align: right;">10/16</td>
+<td style="text-align: right;">14/16</td>
+</tr>
+<tr class="odd">
+<td>0,65 / 5</td>
+<td style="text-align: right;">6/16</td>
+<td style="text-align: right;">1/16</td>
+<td style="text-align: right;">3/14</td>
+<td style="text-align: right;">6/16</td>
+<td style="text-align: right;">14/16</td>
+</tr>
+<tr class="even">
+<td>0,70 / 5</td>
+<td style="text-align: right;">7/16</td>
+<td style="text-align: right;">1/16</td>
+<td style="text-align: right;">2/15</td>
+<td style="text-align: right;">7/16</td>
+<td style="text-align: right;">9/16</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Notă:</strong> Fiecare celulă cuprinde 16 perechi per configurație; numitorii de mai jos sunt subseturile informative (CORE alege partea repetată). Valorile sunt reproduse în recalcularea independentă Codex.</p>
+<p><strong>Notă de lectură:</strong> valorile din această anexă reprezintă reacții ale alegerii la câmpurile de proveniență în cadrul grilei fixate, nu estimări independente ale unei rate populaționale și nu atestă interpretarea internă a relației de copiere.</p>
+</article></div></main></div><footer id="scrie"><div class="w"><div class="sc1"><h2>Ai găsit o greșeală sau ai o întrebare?</h2><button class="scb" type="button" aria-expanded="false" aria-controls="formular">Scrie-mi</button><a href="https://github.com/ovidiuboticiu">github.com/ovidiuboticiu</a></div>
+<form id="formular" method="post" action="https://formspree.io/f/moewkepg" hidden><input type="hidden" name="pagina" value="Raportul: Deosebesc modelele dovezile independente de cele copiate?"><input type="hidden" name="_subject" value="Site experimente: Raportul: Deosebesc modelele dovezile independente de cele copiate?"><label class="cap2" aria-hidden="true">Nu completa<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+<label class="lat">Mesajul tău<textarea name="mesaj" rows="5" required maxlength="5000"></textarea></label><label>Nume (opțional)<input name="nume" autocomplete="name" maxlength="120"></label><label>Email (opțional, dacă vrei răspuns)<input name="email" type="email" autocomplete="email" maxlength="200"></label>
+<div class="lat tr"><button type="submit">Trimite mesajul</button><p>Mesajul ajunge la mine prin Formspree. Folosesc datele doar ca să-ți răspund. Nu primesc linkuri; pentru o sursă, scrie titlul ei.</p></div></form><p class="stare" role="status" tabindex="-1"></p></div></footer><a class="sus" href="#" hidden>Sus</a><script src="site.js"></script></body></html>

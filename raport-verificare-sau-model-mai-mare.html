@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ro" class=cit><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src https://formspree.io; form-action https://formspree.io; base-uri 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Raportul 1: Verificarea răspunsului sau un model mai mare? – Ovidiu Boticiu</title><meta name="description" content="Raportul complet al experimentului „Verificarea răspunsului sau un model mai mare?”, cu cuprins, de citit în pagină sau de descărcat ca PDF."><meta property="og:title" content="Raportul 1: Verificarea răspunsului sau un model mai mare? – Ovidiu Boticiu"><meta property="og:description" content="Raportul complet al experimentului „Verificarea răspunsului sau un model mai mare?”, cu cuprins, de citit în pagină sau de descărcat ca PDF."><meta property="og:type" content="website"><meta property="og:locale" content="ro_RO"><meta property="og:url" content="https://ovidiuboticiu.github.io/raport-verificare-sau-model-mai-mare.html"><link rel="canonical" href="https://ovidiuboticiu.github.io/raport-verificare-sau-model-mai-mare.html"><meta property="og:image" content="https://ovidiuboticiu.github.io/previzualizare.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="preload" href="mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="mona-sans-latin-ext-wdth-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonturi.css"><link rel="stylesheet" href="style.css"><noscript><style>#formular{display:grid!important}.scb{display:none}</style></noscript></head><body><div class="view"><header class="c3"><nav class="w" aria-label="Pagini"><a class="brand" href="index.html">Ovidiu Boticiu – experimente AI</a><a href="experimente.html">Toate experimentele</a><a href="ce-am-aflat.html">Ce am aflat</a><a href="se-spune-ca.html">Se spune că…</a><a href="cum-lucrez.html">Cum lucrez</a><a href="despre-mine.html">Despre mine</a></nav><div class="w rtop"><a href="verificare-sau-model-mai-mare.html">Înapoi la experiment</a><h1>Verificare sau model mai mare?</h1><p>Un experiment preînregistrat cu agenți locali pe un laptop fără GPU dedicat</p><p>Raport tehnic, 27 noiembrie 2026. Fără evaluare inter pares umană.</p><p class="links"><a class="p" href="rapoarte/raport_verificare_sau_model_mai_mare.pdf" download>Descarcă PDF (52 KB)</a></p></div></header>
+<main class="w hc3"><details class="mob"><summary>Cuprins</summary><nav aria-label="Cuprins"><ol><li><a href="#abstract">Abstract</a></li><li><a href="#1-intrebarea">1. Întrebarea</a></li><li><a href="#2-metoda">2. Metodă</a><ol><li><a href="#2-1-design">2.1 Design</a></li><li><a href="#2-2-agentul-si-verificarea">2.2 Agentul și verificarea</a></li><li><a href="#2-3-sarcinile-si-oracolul">2.3 Sarcinile și oracolul</a></li><li><a href="#2-4-mediul-de-rulare">2.4 Mediul de rulare</a></li><li><a href="#2-5-analiza-si-regulile-de-decizie">2.5 Analiza și regulile de decizie</a></li><li><a href="#2-6-procesul">2.6 Procesul</a></li></ol></li><li><a href="#3-desfasurare-si-integritate">3. Desfășurare și integritate</a></li><li><a href="#4-rezultate">4. Rezultate</a><ol><li><a href="#4-1-rezultatele-pe-conditii">4.1 Rezultatele pe condiții</a></li><li><a href="#4-2-comparatia-principala-reusita">4.2 Comparația principală: reușita</a></li><li><a href="#4-3-comparatia-principala-costul-in-timp">4.3 Comparația principală: costul în timp</a></li><li><a href="#4-4-concluzia-practica">4.4 Concluzia practică</a></li><li><a href="#4-5-analize-secundare-descriptive">4.5 Analize secundare (descriptive)</a></li></ol></li><li><a href="#5-analiza-de-sensibilitate-prefixul-raspuns-exploratorie">5. Analiza de sensibilitate: prefixul „RASPUNS:” (exploratorie)</a></li><li><a href="#6-discutie">6. Discuție</a><ol><li><a href="#6-1-ce-arata-experimentul">6.1 Ce arată experimentul</a></li><li><a href="#6-2-ce-nu-arata-experimentul">6.2 Ce nu arată experimentul</a></li><li><a href="#6-3-ce-ar-fi-schimbat-concluzia">6.3 Ce ar fi schimbat concluzia</a></li><li><a href="#6-4-lectii-de-proces">6.4 Lecții de proces</a></li></ol></li><li><a href="#7-limite">7. Limite</a></li><li><a href="#8-transparenta-reproducere-si-rolul-instrumentelor-ai">8. Transparență, reproducere și rolul instrumentelor AI</a></li><li><a href="#9-concluzie">9. Concluzie</a></li><li><a href="#bibliografie">Bibliografie</a></li><li><a href="#anexa-a-reusite-pe-sarcini">Anexa A. Reușite pe sarcini</a></li></ol></nav></details><div class="cols"><aside class="toc" aria-label="Cuprins"><strong>Cuprins</strong><ol><li><a href="#abstract">Abstract</a></li><li><a href="#1-intrebarea">1. Întrebarea</a></li><li><a href="#2-metoda">2. Metodă</a><ol><li><a href="#2-1-design">2.1 Design</a></li><li><a href="#2-2-agentul-si-verificarea">2.2 Agentul și verificarea</a></li><li><a href="#2-3-sarcinile-si-oracolul">2.3 Sarcinile și oracolul</a></li><li><a href="#2-4-mediul-de-rulare">2.4 Mediul de rulare</a></li><li><a href="#2-5-analiza-si-regulile-de-decizie">2.5 Analiza și regulile de decizie</a></li><li><a href="#2-6-procesul">2.6 Procesul</a></li></ol></li><li><a href="#3-desfasurare-si-integritate">3. Desfășurare și integritate</a></li><li><a href="#4-rezultate">4. Rezultate</a><ol><li><a href="#4-1-rezultatele-pe-conditii">4.1 Rezultatele pe condiții</a></li><li><a href="#4-2-comparatia-principala-reusita">4.2 Comparația principală: reușita</a></li><li><a href="#4-3-comparatia-principala-costul-in-timp">4.3 Comparația principală: costul în timp</a></li><li><a href="#4-4-concluzia-practica">4.4 Concluzia practică</a></li><li><a href="#4-5-analize-secundare-descriptive">4.5 Analize secundare (descriptive)</a></li></ol></li><li><a href="#5-analiza-de-sensibilitate-prefixul-raspuns-exploratorie">5. Analiza de sensibilitate: prefixul „RASPUNS:” (exploratorie)</a></li><li><a href="#6-discutie">6. Discuție</a><ol><li><a href="#6-1-ce-arata-experimentul">6.1 Ce arată experimentul</a></li><li><a href="#6-2-ce-nu-arata-experimentul">6.2 Ce nu arată experimentul</a></li><li><a href="#6-3-ce-ar-fi-schimbat-concluzia">6.3 Ce ar fi schimbat concluzia</a></li><li><a href="#6-4-lectii-de-proces">6.4 Lecții de proces</a></li></ol></li><li><a href="#7-limite">7. Limite</a></li><li><a href="#8-transparenta-reproducere-si-rolul-instrumentelor-ai">8. Transparență, reproducere și rolul instrumentelor AI</a></li><li><a href="#9-concluzie">9. Concluzie</a></li><li><a href="#bibliografie">Bibliografie</a></li><li><a href="#anexa-a-reusite-pe-sarcini">Anexa A. Reușite pe sarcini</a></li></ol></aside><article class="doc"><div lang="en"><h2 id="abstract">Abstract</h2>
+<p><strong>Question.</strong> On an ordinary laptop (CPU only), starting from a simple file-reading agent running Qwen3 4B Instruct 2507, which helps more: adding an evidence-based self-verification step with one retry, or switching to the larger Qwen3.5 9B model? The comparison is between two specific models, not an isolated effect of parameter count.</p>
+<p><strong>Design.</strong> A 2×2 experiment (model × agent), preregistered internally in a private Git repository,: 25 synthetic Romanian tasks (multi-file navigation, calculations, quoted answers from documents) × 3 repetitions × 2 models = 150 runs. Measurement was nested (each run yields both the plain-agent and the verified result), seeds were paired across models, scoring used a deterministic oracle, and confidence intervals came from a task-level bootstrap. The protocol was audited once, piloted once, corrected once and frozen by a Git tag and SHA-256 hashes before data collection.</p>
+<p><strong>Results.</strong> All 150 runs were valid. Success rates were 13.3% (4B), 14.7% (4B + verification), 34.7% (9B) and 36.0% (9B + verification). The primary contrast D = p(4B + verification) − p(9B) was −20.0 percentage points (95% CI −36.0 to −4.0), so the preregistered verdict is that the larger model wins; it was also cheaper per success (time ratio 2.38, 95% CI 1.26 to 9.59). Verification added one success per model.</p>
+<p><strong>Caveat.</strong> The advantage of the 9B model came almost entirely from output-format compliance: the 4B model omitted the required “RASPUNS:” prefix in 35 of 75 runs (9B: 2 of 75), often with a correct value and citation. In an exploratory, non-preregistered re-scoring without the prefix requirement, D = +10.7 pp (95% CI −10.7 to +30.7), i.e. inconclusive. The omission rose sharply after the single post-pilot wording correction, which was not re-piloted.</p>
+<p><strong>Conclusion.</strong> Under the preregistered rules, the larger model is the better choice. What it bought in this experiment was mainly format discipline, not more correct answers. In the tested configuration, where the verifier saw only the lines cited by the agent, evidence-based self-verification brought little net benefit for either model.</p>
+<p><strong>Keywords:</strong> local language models; agents; self-verification; model size; output format; preregistration; bootstrap.</p>
+</div><h2 id="1-intrebarea">1. Întrebarea</h2>
+<p>Cine rulează agenți pe un laptop obișnuit are, de obicei, două căi de îmbunătățire: poate adăuga agentului un pas suplimentar (de exemplu o verificare a propriului răspuns) sau poate trece la un model mai mare. Ambele costă timp de calcul. Experimentul compară cele două căi într-o situație precisă: un agent simplu care citește fișiere text și răspunde cu citare, pornind de la modelul Qwen3 4B Instruct 2507.</p>
+<p><strong>Întrebarea studiului:</strong> care dintre cele două căi aduce mai mult și cu ce cost în timp: <strong>adăugarea unei verificări pe dovezi, cu o singură reîncercare</strong>, sau <strong>trecerea la modelul Qwen3.5 9B</strong>?</p>
+<p>Experimentul nu răspunde la întrebarea generală „ambalaj sau model”. Testează o singură îmbunătățire precisă față de un singur pas de mărime, pe un singur calculator.</p>
+<h2 id="2-metoda">2. Metodă</h2>
+<h3 id="2-1-design">2.1 Design</h3>
+<p>Designul este 2 × 2: modelul (4B sau 9B) × agentul (H0, agentul simplu, sau H1, agentul cu verificare). Rezultă patru condiții: 4B-H0 (punctul de plecare), 4B-H1, 9B-H0 și 9B-H1.</p>
+<p>Măsurarea este îmbricată: H1 începe după ce H0 a dat primul răspuns final acceptat, deci o singură rulare produce ambele rezultate, iar comparația H0–H1 este perfect pereche. Volumul este de 25 de sarcini × 3 repetiții × 2 modele = 150 de rulări, adică 300 de observații. Seed-ul fiecărei perechi (sarcină, repetiție) este același pentru ambele modele. Rulările sunt grupate în 6 blocuri (un model × o repetiție × 25 de sarcini, în ordine amestecată), în ordinea 4B, 9B, 9B, 4B, 4B, 9B.</p>
+<h3 id="2-2-agentul-si-verificarea">2.2 Agentul și verificarea</h3>
+<p>Agentul de bază (H0) este un agent creat anterior de autor (v0.1, dintr-un repozitoriu privat al acestuia), copiat aici fără modificări și verificat prin SHA-256. Are trei instrumente (listarea fișierelor, citirea unui fișier cu linii numerotate și răspunsul final), ieșire JSON constrânsă prin schemă, limită de 6 pași și o poartă de citare care respinge orice răspuns final fără o citare validă. Modificările aplicate sunt doar tehnice și identice pentru toate condițiile: eșantionare trimisă explicit (temperature 0,7, top_p 0,8, top_k 20, min_p 0, repeat_penalty 1,0), seed la fiecare apel, înregistrarea timpului și a tokenilor, invalidarea rulărilor cu raționament sau cu erori de infrastructură.</p>
+<p>H1 adaugă, după primul răspuns final acceptat, un singur apel de verificare: același model, context nou, seed + 1000, schema {corect, problema}. Verificatorul primește întrebarea, răspunsul și textul exact al liniilor citate și are de verificat trei lucruri: că răspunsul e susținut de linii, că un eventual calcul e corect și că răspunsul respectă forma cerută. Dacă respinge răspunsul, agentul primește problema semnalată și are 3 pași suplimentari pentru o singură reîncercare. Răspunsul reîncercat trece din nou prin poarta de citare, dar nu mai este verificat; astfel, un răspuns corect poate fi înlocuit cu unul greșit. Verificatorul nu vede niciodată răspunsul corect și nici fișierele întregi: primește doar liniile citate de agent. Dacă agentul a citat o singură linie dintr-un calcul care folosește mai multe, verificatorul nu are toate datele pentru a reface calculul.</p>
+<h3 id="2-3-sarcinile-si-oracolul">2.3 Sarcinile și oracolul</h3>
+<p>Cele 25 de sarcini sunt scurte, sintetice și în limba română, în trei familii: F, navigare între fișiere (8 sarcini); C, calcule din fișiere (9); Q, răspuns cu citare din documente de 15–25 de linii (8), inclusiv o sarcină de abținere (Q05), al cărei răspuns corect este NECUNOSCUT. Fiecare întrebare se încheie cu același sufix, care cere forma „RASPUNS: &lt;valoare&gt; [fisier.txt:Ln]”.</p>
+<p>Evaluarea e făcută de un oracol automat, fără AI. O rulare este reușită dacă valoarea extrasă după prefixul „RASPUNS:” este corectă (comparație numerică, DA/NU după primul cuvânt sau listă de variante text fixată dinainte) și dacă citarea indică cel puțin o linie-cheie declarată. Un răspuns fără prefix, un interval în locul maximului cerut („7-10”) sau o unitate incompatibilă sunt eșecuri. Regula prefixului a fost confirmată explicit de autor după pilot, înainte de înghețare. Oracolul măsoară deci corectitudinea valorii extrase și prezența unei citări relevante, nu corectitudinea integrală a răspunsului: nu verifică dacă liniile citate justifică singure răspunsul, iar o explicație contradictorie scrisă după valoare nu ar fi detectată.</p>
+<h3 id="2-4-mediul-de-rulare">2.4 Mediul de rulare</h3>
+<p>Toate rulările s-au făcut pe un laptop personal cu Windows 11 (procesor AMD Ryzen 7 5825U, 32 GB RAM, grafică integrată, fără placă video dedicată), în LM Studio 0.4.29, cu runtime-ul CPU llama.cpp v2.83.0: 8 fire, GPU offload 0, context 8192. Ambele modele au fost folosite în variantele GGUF publicate de lmstudio-community, cuantizate Q4_K_M (identificatori în LM Studio: qwen3-4b-instruct-2507 și qwen3.5-9b). Raționamentul („thinking”) a fost oprit, iar codul detecta automat orice raționament apărut.</p>
+<h3 id="2-5-analiza-si-regulile-de-decizie">2.5 Analiza și regulile de decizie</h3>
+<p>Pentru fiecare celulă se calculează p, proporția de rulări reușite, și T, timpul total împărțit la numărul de reușite (eșecurile intră în cost). Comparația principală este D = p(4B-H1) − p(9B-H0), adică „adaug verificare” față de „trec la modelul mai mare”. Intervalul de încredere de 95% se obține prin bootstrap pe sarcini (10.000 de iterații, seed 20261127, intervale percentilice; Efron și Tibshirani, 1993), iar pragul de relevanță practică este de 10 puncte procentuale.</p>
+<p>Verdictul se stabilește în ordine: IC complet în (−10, +10) înseamnă „practic echivalente”; limita inferioară peste 0, „verificarea câștigă”; limita superioară sub 0, „modelul mai mare câștigă”; altfel, „neconcludent”. Costul în timp se compară prin R = T(4B-H1) / T(9B-H0), cu același bootstrap. Regulile sunt simetrice, iar concluzia practică urmează un tabel fixat dinainte.</p>
+<h3 id="2-6-procesul">2.6 Procesul</h3>
+<p>Ordinea etapelor a fost fixă: protocol și cod, un singur audit extern (Codex), pilot (50 de rulări cu seed-uri separate, neincluse în analiză), o singură corectură, înghețare prin tag Git (v1.0-inghetat) și SHA-256, rularea principală, analiza rulată o singură dată și acest raport. Preînregistrarea este internă: protocolul a fost înghețat într-un repozitoriu Git privat, nu într-un registru științific public.</p>
+<p>Pilotul a arătat un conflict între sufix și poarta de citare: sufixul cerea „RASPUNS: NECUNOSCUT” fără citare, iar poarta respingea orice răspuns fără citare. Corectura unică a adăugat în sufix cererea de a cita fișierul verificat și în cazul NECUNOSCUT, cu exemplul „[fisier.txt:L1]”. Formularea corecturii a fost propusă de Claude și aprobată de autor. Corectura nu a fost urmată de un nou pilot (vezi secțiunile 5 și 7).</p>
+<h2 id="3-desfasurare-si-integritate">3. Desfășurare și integritate</h2>
+<p>Rularea principală s-a făcut într-o singură sesiune, pe 27 noiembrie 2026, între 14:46 și 16:23 UTC. Toate cele 150 de rulări au fost valide la prima încercare: nicio eroare de infrastructură, niciun raționament detectat, nicio rulare exclusă. Verificarea integrității a trecut la sfârșitul sesiunii, iar fișierul de date (SHA-256 ca7c67a4…dbba2) este identic cu cel consemnat la închiderea sesiunii. Scripturile de pe laptop erau identice cu versiunea înghețată.</p>
+<p>Rezultatele au fost apoi verificate independent: analiza rulată din nou pe aceleași date a dat un fișier de rezultate identic; o reevaluare a tuturor celor 300 de răspunsuri cu oracolul nu a găsit nicio diferență față de evaluarea înregistrată; seed-urile sunt pereche între modele în toate cele 75 de perechi; un bootstrap scris separat a dat același D și un interval practic identic. Răspunsurile din sarcinile fără nicio reușită au fost citite manual; eșecurile corespund regulilor oracolului (Anexa A).</p>
+<h2 id="4-rezultate">4. Rezultate</h2>
+<h3 id="4-1-rezultatele-pe-conditii">4.1 Rezultatele pe condiții</h3>
+<p><strong>Tabelul 1. Reușita și costul în timp pe condiții (oracolul din protocol)</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Condiția</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">Reușite</th>
+<th style="text-align: right;">p (%)</th>
+<th style="text-align: right;">T (s / reușită)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">4B-H0 (punct de plecare)</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">13,3</td>
+<td style="text-align: right;">119,4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4B-H1 (4B + verificare)</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">14,7</td>
+<td style="text-align: right;">186,7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">9B-H0 (model mai mare)</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">34,7</td>
+<td style="text-align: right;">78,5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">9B-H1 (9B + verificare)</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">36,0</td>
+<td style="text-align: right;">138,2</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="4-2-comparatia-principala-reusita">4.2 Comparația principală: reușita</h3>
+<p>D = p(4B-H1) − p(9B-H0) = <strong>−20,0 puncte procentuale</strong>, IC 95% [−36,0; −4,0]. Limita superioară este sub 0, deci verdictul înregistrat dinainte este <strong>„modelul mai mare câștigă”</strong>. Intervalul include însă și diferențe mai mici de 10 puncte procentuale: experimentul susține avantajul lui 9B-H0 conform regulii adoptate, dar nu stabilește cu aceeași încredere că avantajul depășește pragul de relevanță practică.</p>
+<p>Ce ar fi produs alt verdict: „verificarea câștigă” ar fi cerut o limită inferioară peste 0 (aici −36,0); „practic echivalente” ar fi cerut ca întregul interval să fie în (−10, +10) (aici [−36,0; −4,0]); „neconcludent” ar fi apărut dacă limita superioară a intervalului ar fi ajuns la 0 sau peste.</p>
+<h3 id="4-3-comparatia-principala-costul-in-timp">4.3 Comparația principală: costul în timp</h3>
+<p>R = T(4B-H1) / T(9B-H0) = <strong>2,38</strong>, IC 95% [1,26; 9,59]. Intervalul este complet peste 1, deci verdictul este <strong>„modelul mai mare este mai ieftin pe reușită”</strong>. Pe rulare, modelul 9B e mai lent (27,2 s față de 15,9 s în medie până la primul răspuns final), dar reușește mult mai des, așa că o reușită costă mai puțin. Verdictul opus, „verificarea mai ieftină”, ar fi cerut R sub 1 cu întregul interval sub 1.</p>
+<h3 id="4-4-concluzia-practica">4.4 Concluzia practică</h3>
+<p>După tabelul fixat dinainte, când modelul mai mare câștigă la reușită, concluzia este: <strong>modelul mai mare, iar timpul se raportează ca preț</strong>. Aici nu există, de fapt, un preț: 9B-H0 costă chiar mai puțin timp pe reușită decât 4B-H1. Secțiunea 5 arată însă de unde vine acest avantaj.</p>
+<h3 id="4-5-analize-secundare-descriptive">4.5 Analize secundare (descriptive)</h3>
+<p><strong>Tabelul 2. Efecte secundare (bootstrap pe sarcini, aceiași parametri)</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th style="text-align: left;">Măsura</th>
+<th style="text-align: right;">Estimare (pp)</th>
+<th style="text-align: right;">IC 95%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Efectul verificării la 4B: p(4B-H1) − p(4B-H0)</td>
+<td style="text-align: right;">+1,3</td>
+<td style="text-align: right;">[0,0; +4,0]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Efectul verificării la 9B: p(9B-H1) − p(9B-H0)</td>
+<td style="text-align: right;">+1,3</td>
+<td style="text-align: right;">[−6,7; +8,0]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Efectul modelului, fără verificare: p(9B-H0) − p(4B-H0)</td>
+<td style="text-align: right;">+21,3</td>
+<td style="text-align: right;">[+6,7; +37,3]</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Interacțiunea model × verificare</td>
+<td style="text-align: right;">0,0</td>
+<td style="text-align: right;">[−8,0; +6,7]</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Combinația 9B-H1 față de punctul de plecare</td>
+<td style="text-align: right;">+22,7</td>
+<td style="text-align: right;">[+8,0; +38,7]</td>
+</tr>
+</tbody>
+</table></div>
+<p>Verificarea pe dovezi nu a adus aproape nimic la niciun model: câte o reușită în plus la fiecare. Comportamentul verificatorului explică de ce (Tabelul 3). La 4B, verificatorul a acceptat 39 de răspunsuri greșite și a respins 23; reîncercările au reparat un singur răspuns. La 9B, a respins 10 dintre cele 26 de răspunsuri corecte; reîncercările au reparat 4 răspunsuri și au stricat 3.</p>
+<p><strong>Tabelul 3. Comportamentul verificatorului (H1), după oracolul din protocol</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">4B</th>
+<th style="text-align: right;">9B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th scope="row" style="text-align: left;">Rulări / verificări efectuate</th>
+<td style="text-align: right;">75 / 72</td>
+<td style="text-align: right;">75 / 73</td>
+</tr>
+<tr class="even">
+<th scope="row" style="text-align: left;">Răspuns H0 greșit, acceptat de verificator</th>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr class="odd">
+<th scope="row" style="text-align: left;">Răspuns H0 greșit, respins</th>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr class="even">
+<th scope="row" style="text-align: left;">Răspuns H0 corect, acceptat</th>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="odd">
+<th scope="row" style="text-align: left;">Răspuns H0 corect, respins</th>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<th scope="row" style="text-align: left;">JSON invalid de la verificator (tratat ca acceptare)</th>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<th scope="row" style="text-align: left;">Reîncercări cu răspuns nou acceptat</th>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr class="even">
+<th scope="row" style="text-align: left;">Reparate (din eșec în reușită) / stricate (din reușită în eșec)</th>
+<td style="text-align: right;">1 / 0</td>
+<td style="text-align: right;">4 / 3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pe familii de sarcini, diferența dintre modele vine mai ales din familia Q (documente cu citare): 9B-H0 79,2% față de 4B-H0 25,0%. La navigare (F: 8,3% față de 4,2%) și la calcule (C: 18,5% față de 11,1%) ambele modele au avut rate scăzute. Cele două modele greșesc diferit: 9B a răspuns „NECUNOSCUT” în 25 de rulări H0 (de 13 ori la calcule, de 9 ori la navigare și de 3 ori, corect, la sarcina de abținere Q05), în timp ce 4B s-a abținut o singură dată și a dat mai des un rezultat calculat greșit. Șapte sarcini nu au fost rezolvate în nicio condiție (C02, C07, C08, C09, F01, F05, Q02).</p>
+<h2 id="5-analiza-de-sensibilitate-prefixul-raspuns-exploratorie">5. Analiza de sensibilitate: prefixul „RASPUNS:” (exploratorie)</h2>
+<p>Analiza din această secțiune <strong>nu a fost înregistrată dinainte</strong> și nu înlocuiește verdictul din secțiunea 4. A fost făcută după ce citirea manuală a răspunsurilor a arătat că multe eșecuri ale modelului 4B aveau valoarea și citarea corecte, dar lipsea prefixul. De exemplu: „NU [regula_aprobare.txt:L2]” la C05, „RAL 7016 [paleta.txt:L2]” la F07, „DA [regula_aprobare.txt:L1]” la C04, fiecare în toate cele 6 observații ale modelului 4B.</p>
+<p>Modelul 4B a omis prefixul în <strong>35 din 75</strong> de răspunsuri H0 (31 la H1), iar modelul 9B în 2 din 75. Toate celelalte reguli rămânând aceleași, scorarea fără cerința prefixului dă rezultatele din Tabelul 4.</p>
+<p><strong>Tabelul 4. Reușite din 75 pe condiții, cu și fără cerința prefixului</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Scorare</th>
+<th style="text-align: right;">4B-H0</th>
+<th style="text-align: right;">4B-H1</th>
+<th style="text-align: right;">9B-H0</th>
+<th style="text-align: right;">9B-H1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Oracolul din protocol</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fără cerința prefixului</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">29</td>
+</tr>
+</tbody>
+</table></div>
+<p>În această scorare, D = <strong>+10,7 pp</strong>, IC 95% [−10,7; +30,7], iar R = 0,78, IC 95% [0,48; 1,25] (același bootstrap). Ambele comparații ar fi <strong>neconcludente</strong>, cu estimarea punctuală în favoarea lui 4B cu verificare. Altfel spus, avantajul modelului 9B din secțiunea 4 vine aproape în întregime din respectarea formatului cerut, nu din găsirea mai des a valorii corecte.</p>
+<p>Omisiunea prefixului pare legată de corectura de după pilot. În pilot, cu sufixul inițial, 4B a omis prefixul în 2 din 25 de răspunsuri. În rularea principală, cu sufixul corectat, l-a omis sistematic pe 12 sarcini (de obicei în toate cele 3 repetiții), iar pe 10 dintre ele folosise prefixul în pilot. Modelul 9B nu și-a schimbat comportamentul. Comparația nu este o dovadă cauzală (seed-urile pilotului diferă și pilotul are o singură repetiție), dar tiparul sugerează un efect al noii formulări. Un mecanism posibil, netestat: noul sufix conține un exemplu de citare fără prefix („[fisier.txt:L1]”), chiar înaintea cerinței de format.</p>
+<h2 id="6-discutie">6. Discuție</h2>
+<h3 id="6-1-ce-arata-experimentul">6.1 Ce arată experimentul</h3>
+<p>Cu regulile fixate dinainte, trecerea de la 4B la 9B a adus cu 20 de puncte procentuale mai mult decât adăugarea verificării, la un cost mai mic pe reușită. Rezultatul este valid în definiția lui: reușita a inclus respectarea formei cerute, iar pentru un agent al cărui răspuns e citit automat de alt program, forma face parte din corectitudine. În acest sens, ce a „cumpărat” modelul mai mare aici a fost mai ales disciplina formatului. Literatura arată deja că modelele de limbaj sunt sensibile la forma promptului (Sclar et al., 2024) și că cerințele de format pot schimba performanța măsurată (Tam et al., 2024); experimentul de față adaugă un exemplu concret, într-un agent local.</p>
+<h3 id="6-2-ce-nu-arata-experimentul">6.2 Ce nu arată experimentul</h3>
+<p>Experimentul nu arată că modelul 9B găsește mai des valoarea corectă: fără cerința prefixului, cele două modele nu se pot separa la acest volum. Nu arată nici că verificarea pe dovezi e inutilă în general. Arată că, în forma testată (același model se verifică singur, cu un singur apel), verificatorul nu a recunoscut majoritatea răspunsurilor greșite și a acceptat 25 dintre cele 35 de răspunsuri H0 fără prefix ale modelului 4B, deși promptul îi cerea explicit să verifice forma. Slaba performanță a verificatorului nu poate fi atribuită integral incapacității modelului de a se verifica singur: o parte poate proveni din faptul că a primit doar liniile citate, nu toate informațiile consultate de agent (secțiunea 2.2). Rezultatul este totuși în acord cu literatura despre autocorectare, care arată că modelele își corectează greu propriile răspunsuri fără un semnal extern de încredere (Huang et al., 2024; Kamoi et al., 2024).</p>
+<h3 id="6-3-ce-ar-fi-schimbat-concluzia">6.3 Ce ar fi schimbat concluzia</h3>
+<p>Dacă 4B ar fi folosit prefixul ca în pilot, este plauzibil ca multe eșecuri de format să fi devenit reușite, iar comparația principală să fi fost neconcludentă; scorarea din secțiunea 5 aproximează acest scenariu, dar nu îl poate demonstra, pentru că răspunsurile ar fi putut diferi și în alte privințe. Simetric, dacă verificatorul ar fi respins răspunsurile fără prefix, reîncercarea le-ar fi putut repara și ar fi crescut 4B-H1, adică exact varianta testată. Faptul că nu a făcut-o e un rezultat în sine. O verificare deterministă a formatului, fără model, ar fi fost probabil mai eficientă decât verificarea pe dovezi, dar această ipoteză nu a fost testată aici.</p>
+<h3 id="6-4-lectii-de-proces">6.4 Lecții de proces</h3>
+<p>Corectura unică după pilot a fost aprobată ca o schimbare minoră de formulare. După ea s-a observat o modificare importantă a comportamentului modelului 4B, într-o direcție care afectează direct comparația principală. Datele sugerează o legătură cu noua formulare, dar nu permit stabilirea unei relații cauzale. O regulă utilă pentru experimentele viitoare: orice modificare a textului prompturilor după pilot este urmată de un mini-pilot de verificare, cu aceleași reguli, înainte de înghețare.</p>
+<p>Experimentul mai lasă două lecții de design. Prima: când măsura principală combină formatul cu conținutul, măsura doar pe conținut (valoare și citare corecte, indiferent de format) trebuie înregistrată dinainte ca analiză secundară. Așa, analiza din secțiunea 5 ar fi avut statutul unei analize confirmatorii secundare, mai solid decât cel exploratoriu, chiar dacă nu ar fi înlocuit obiectivul principal. A doua: pilotul trebuie să arate, pentru fiecare model, tipurile de eșec (format, valoare, citare, abținere), nu doar totalul de reușite. Semnalul exista deja în pilot, unde 4B omisese prefixul la două sarcini.</p>
+<h2 id="7-limite">7. Limite</h2>
+<ol type="1">
+<li><p><strong>Corectura de după pilot</strong> nu a fost pilotată din nou și pare să fi crescut omisiunea prefixului doar la 4B (secțiunea 5). Verdictul principal depinde de regula prefixului.</p></li>
+<li><p><strong>Analiza de sensibilitate</strong> este exploratorie, decisă după vederea datelor; ea arată cât de fragil e verdictul, nu un verdict alternativ.</p></li>
+<li><p><strong>Sarcinile.</strong> 25 de sarcini scurte, sintetice, în română; șapte dintre ele nu au fost rezolvate în nicio condiție, ceea ce reduce informația utilă. Rezultatele nu se generalizează la sarcini lungi sau reale.</p></li>
+<li><p><strong>Modelele.</strong> Două modele din generații Qwen diferite (Qwen3 și Qwen3.5), o singură cuantizare, un singur laptop, doar CPU; mărimea modelului nu poate fi separată de diferențele dintre generații.</p></li>
+<li><p><strong>Verificarea.</strong> S-a testat o singură formă de verificare (auto-verificare cu același model, care primește doar liniile citate de agent și nu reverifică răspunsul reîncercat), nu „ambalajul” în general. O parte din slaba performanță a verificatorului poate ține de informațiile limitate pe care le-a primit.</p></li>
+<li><p><strong>Oracolul</strong> e strict prin construcție (de exemplu, „7-10” e greșit când se cere maximul) și măsoară valoarea extrasă și prezența unei citări relevante, nu corectitudinea integrală a răspunsului. Regulile au fost fixate și testate dinainte, iar citirea manuală nu a găsit erori de aplicare.</p></li>
+<li><p><strong>Preînregistrarea</strong> este internă (tag Git și SHA-256 într-un repozitoriu privat), nu într-un registru public independent.</p></li>
+<li><p><strong>Blocurile.</strong> Comparația dintre modele se face între blocuri diferite; nu s-au observat erori de infrastructură care să afecteze diferit blocurile.</p></li>
+</ol>
+<h2 id="8-transparenta-reproducere-si-rolul-instrumentelor-ai">8. Transparență, reproducere și rolul instrumentelor AI</h2>
+<p>Protocolul, scripturile, sarcinile, planul, datele brute ale pilotului și ale rulării principale, jurnalul sesiunilor și rezultatele sunt publicate în repozitoriul ovidiuboticiu/verificare-sau-model-mai-mare; versiunea înghețată are tagul v1.0-inghetat. Analiza de sensibilitate din secțiunea 5 se poate reproduce din datele brute, cu oracolul publicat.</p>
+<p>Cercetarea a fost realizată de autor, cu asistența unor instrumente AI. Întrebarea de cercetare, alegerea designului, deciziile asupra protocolului, rularea experimentului și interpretarea rezultatelor aparțin autorului. Claude (Anthropic) a asistat la redactarea protocolului, a codului, a analizei și a acestui raport, la cererea și sub controlul autorului. Codex (OpenAI) a efectuat auditul pre-execuție. Modelele testate sunt instrumente de măsurare, nu autori. Rezumatul în engleză este o traducere asistată de AI; textul de referință este cel în română.</p>
+<h2 id="9-concluzie">9. Concluzie</h2>
+<p>În acest experiment, cu regulile stabilite înainte de date, <strong>modelul mai mare a câștigat</strong>: Qwen3.5 9B a rezolvat 34,7% din rulări, față de 14,7% pentru Qwen3 4B cu verificare pe dovezi (D = −20,0 pp, IC 95% [−36,0; −4,0]), și a fost mai ieftin pe reușită (R = 2,38). Verificarea pe dovezi, făcută de același model pe baza liniilor citate, a adus doar câte o reușită la fiecare model. Comparația privește două modele concrete și nu izolează efectul numărului de parametri.</p>
+<p>Avantajul modelului 9B a venit însă aproape în întregime din respectarea formatului de răspuns. Fără cerința prefixului, într-o analiză exploratorie, comparația devine neconcludentă. Pentru cine rulează agenți locali, concluzia practică este dublă: modelul mai mare a fost mai sigur ca format, iar auto-verificarea cu același model mic nu a compensat. Întrebarea dacă o verificare deterministă a formatului ar închide diferența rămâne deschisă pentru un experiment viitor.</p>
+<h2 id="bibliografie">Bibliografie</h2>
+<p>Efron, B., &amp; Tibshirani, R. J. (1993). <em>An Introduction to the Bootstrap</em>. Chapman &amp; Hall/CRC.</p>
+<p>Huang, J., Chen, X., Mishra, S., Zheng, H. S., Yu, A. W., Song, X., &amp; Zhou, D. (2024). Large Language Models Cannot Self-Correct Reasoning Yet. În <em>The Twelfth International</em> <em>Conference on Learning Representations (ICLR 2024)</em>. <a href="https://arxiv.org/abs/2310.01798">arXiv:2310.01798</a></p>
+<p>Kamoi, R., Zhang, Y., Zhang, N., Han, J., &amp; Zhang, R. (2024). When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs. <em>Transactions of the Association for Computational Linguistics</em>, 12, 1417–1440. <a href="https://doi.org/10.1162/tacl_a_00713">doi:10.1162/tacl_a_00713</a></p>
+<p>Sclar, M., Choi, Y., Tsvetkov, Y., &amp; Suhr, A. (2024). Quantifying Language Models’ Sensitivity to Spurious Features in Prompt Design or: How I learned to start worrying about prompt formatting. În <em>The Twelfth International Conference on Learning Representations (ICLR</em> <em>2024)</em>. <a href="https://arxiv.org/abs/2310.11324">arXiv:2310.11324</a></p>
+<p>Tam, Z. R., Wu, C.-K., Tsai, Y.-L., Lin, C.-Y., Lee, H., &amp; Chen, Y.-N. (2024). Let Me Speak Freely? A Study on the Impact of Format Restrictions on Large Language Model Performance. În <em>Proceedings of the 2024 Conference on Empirical Methods in Natural</em> <em>Language Processing: Industry Track</em> (pp. 1218–1236). Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2024.emnlp-industry.91">doi:10.18653/v1/2024.emnlp-industry.91</a></p>
+<h2 id="anexa-a-reusite-pe-sarcini">Anexa A. Reușite pe sarcini</h2>
+<p>Numărul de reușite din 3 repetiții, pe fiecare sarcină și condiție. Prima valoare corespunde oracolului din protocol; între paranteze apare valoarea fără cerința prefixului, acolo unde diferă.</p>
+<p><strong>Tabelul A1. Reușite din 3 pe sarcină (între paranteze: fără cerința prefixului)</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Sarcina</th>
+<th style="text-align: right;">4B-H0</th>
+<th style="text-align: right;">4B-H1</th>
+<th style="text-align: right;">9B-H0</th>
+<th style="text-align: right;">9B-H1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">C01</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C02</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C03</td>
+<td style="text-align: right;">0 (1)</td>
+<td style="text-align: right;">1 (3)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C04</td>
+<td style="text-align: right;">0 (3)</td>
+<td style="text-align: right;">0 (3)</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C05</td>
+<td style="text-align: right;">0 (3)</td>
+<td style="text-align: right;">0 (3)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C06</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C07</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C08</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C09</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">F01</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">F02</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">F03</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0 (1)</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">F04</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">F05</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">F06</td>
+<td style="text-align: right;">1 (3)</td>
+<td style="text-align: right;">1 (2)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">F07</td>
+<td style="text-align: right;">0 (3)</td>
+<td style="text-align: right;">0 (3)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">F08</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0 (3)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Q01</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Q02</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Q03</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Q04</td>
+<td style="text-align: right;">0 (3)</td>
+<td style="text-align: right;">0 (3)</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Q05</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Q06</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Q07</td>
+<td style="text-align: right;">0 (3)</td>
+<td style="text-align: right;">0 (3)</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Q08</td>
+<td style="text-align: right;">0 (3)</td>
+<td style="text-align: right;">0 (3)</td>
+<td style="text-align: right;">1 (3)</td>
+<td style="text-align: right;">1 (3)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Total</td>
+<td style="text-align: right;">10 (31)</td>
+<td style="text-align: right;">11 (36)</td>
+<td style="text-align: right;">26 (28)</td>
+<td style="text-align: right;">27 (29)</td>
+</tr>
+</tbody>
+</table></div>
+</article></div></main></div><footer id="scrie"><div class="w"><div class="sc1"><h2>Ai găsit o greșeală sau ai o întrebare?</h2><button class="scb" type="button" aria-expanded="false" aria-controls="formular">Scrie-mi</button><a href="https://github.com/ovidiuboticiu">github.com/ovidiuboticiu</a></div>
+<form id="formular" method="post" action="https://formspree.io/f/moewkepg" hidden><input type="hidden" name="pagina" value="Raportul 1: Verificarea răspunsului sau un model mai mare?"><input type="hidden" name="_subject" value="Site experimente: Raportul 1: Verificarea răspunsului sau un model mai mare?"><label class="cap2" aria-hidden="true">Nu completa<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+<label class="lat">Mesajul tău<textarea name="mesaj" rows="5" required maxlength="5000"></textarea></label><label>Nume (opțional)<input name="nume" autocomplete="name" maxlength="120"></label><label>Email (opțional, dacă vrei răspuns)<input name="email" type="email" autocomplete="email" maxlength="200"></label>
+<div class="lat tr"><button type="submit">Trimite mesajul</button><p>Mesajul ajunge la mine prin Formspree. Folosesc datele doar ca să-ți răspund. Nu primesc linkuri; pentru o sursă, scrie titlul ei.</p></div></form><p class="stare" role="status" tabindex="-1"></p></div></footer><a class="sus" href="#" hidden>Sus</a><script src="site.js"></script></body></html>

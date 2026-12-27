@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="ro" class=cit><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src https://formspree.io; form-action https://formspree.io; base-uri 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Raportul: Când modelul nu mai caută – Ovidiu Boticiu</title><meta name="description" content="Raportul complet al experimentului „Când modelul nu mai caută”, cu cuprins, de citit în pagină sau de descărcat ca PDF."><meta property="og:title" content="Raportul: Când modelul nu mai caută – Ovidiu Boticiu"><meta property="og:description" content="Raportul complet al experimentului „Când modelul nu mai caută”, cu cuprins, de citit în pagină sau de descărcat ca PDF."><meta property="og:type" content="website"><meta property="og:locale" content="ro_RO"><meta property="og:url" content="https://ovidiuboticiu.github.io/raport-cand-modelul-nu-mai-cauta.html"><link rel="canonical" href="https://ovidiuboticiu.github.io/raport-cand-modelul-nu-mai-cauta.html"><meta property="og:image" content="https://ovidiuboticiu.github.io/previzualizare.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="preload" href="mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="mona-sans-latin-ext-wdth-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonturi.css"><link rel="stylesheet" href="style.css"><noscript><style>#formular{display:grid!important}.scb{display:none}</style></noscript></head><body><div class="view"><header class="c5"><nav class="w" aria-label="Pagini"><a class="brand" href="index.html">Ovidiu Boticiu – experimente AI</a><a href="experimente.html">Toate experimentele</a><a href="ce-am-aflat.html">Ce am aflat</a><a href="se-spune-ca.html">Se spune că…</a><a href="cum-lucrez.html">Cum lucrez</a><a href="despre-mine.html">Despre mine</a></nav><div class="w rtop"><a href="cand-modelul-nu-mai-cauta.html">Înapoi la experiment</a><h1>Când modelul nu mai caută</h1><p>Cum influențează cererea unui răspuns scurt folosirea uneltei și răspunsurile inventate la Qwen3.5 4B și 9B</p><p>Raport tehnic, 27 decembrie 2026. Fără evaluare inter pares umană.</p><p class="links"><a class="p" href="rapoarte/raport_cand_modelul_nu_mai_cauta.pdf" download>Descarcă PDF (134 KB)</a></p></div></header>
+<main class="w hc5"><details class="mob"><summary>Cuprins</summary><nav aria-label="Cuprins"><ol><li><a href="#rezumat">Rezumat</a></li><li><a href="#abstract">Abstract</a></li><li><a href="#1-introducere">1. Introducere</a></li><li><a href="#2-intrebarea">2. Întrebarea</a></li><li><a href="#3-context-si-literatura">3. Context și literatură</a></li><li><a href="#4-metoda">4. Metodă</a><ol><li><a href="#4-1-design">4.1 Design</a></li><li><a href="#4-2-material">4.2 Material</a></li><li><a href="#4-3-modelul-si-unealta">4.3 Modelul și unealta</a></li><li><a href="#4-4-textele-vazute-de-model">4.4 Textele văzute de model</a></li><li><a href="#4-5-masuri">4.5 Măsuri</a></li><li><a href="#4-6-modele-si-mediul-de-rulare">4.6 Modele și mediul de rulare</a></li><li><a href="#4-7-regulile-de-decizie">4.7 Regulile de decizie</a></li><li><a href="#4-8-volumul">4.8 Volumul</a></li></ol></li><li><a href="#5-desfasurare-si-integritate">5. Desfășurare și integritate</a><ol><li><a href="#5-1-audit">5.1 Audit</a></li><li><a href="#5-2-pilot">5.2 Pilot</a></li><li><a href="#5-3-fixarea-regulilor">5.3 Fixarea regulilor</a></li><li><a href="#5-4-fluxul-rularilor">5.4 Fluxul rulărilor</a></li><li><a href="#5-5-controlul-cifrelor">5.5 Controlul cifrelor</a></li><li><a href="#5-6-citirea-raspunsurilor">5.6 Citirea răspunsurilor</a></li><li><a href="#5-7-abateri">5.7 Abateri</a></li></ol></li><li><a href="#6-rezultate">6. Rezultate</a><ol><li><a href="#6-1-cum-a-aparut-efectul">6.1 Cum a apărut efectul</a></li><li><a href="#6-2-ce-parte-a-frazei-conteaza">6.2 Ce parte a frazei contează</a></li><li><a href="#6-3-confirmarea-pe-intrebari-noi-si-la-alte-modele">6.3 Confirmarea pe întrebări noi și la alte modele</a></li><li><a href="#6-4-in-engleza">6.4 În engleză</a></li><li><a href="#6-5-la-repetarea-testului">6.5 La repetarea testului</a></li><li><a href="#6-6-remediile">6.6 Remediile</a></li><li><a href="#6-7-alte-instructiuni-obisnuite">6.7 Alte instrucțiuni obișnuite</a></li><li><a href="#6-8-ajunge-o-instructiune-bine-scrisa">6.8 Ajunge o instrucțiune bine scrisă?</a></li><li><a href="#6-9-apelul-cerut-din-program">6.9 Apelul cerut din program</a></li><li><a href="#6-10-cu-rationamentul-pornit">6.10 Cu raționamentul pornit</a></li><li><a href="#6-11-predictiile">6.11 Predicțiile</a></li></ol></li><li><a href="#7-discutie">7. Discuție</a><ol><li><a href="#7-1-ce-arata-rezultatele">7.1 Ce arată rezultatele</a></li><li><a href="#7-2-ce-nu-arata-rezultatele">7.2 Ce nu arată rezultatele</a></li><li><a href="#7-3-explicatii-posibile">7.3 Explicații posibile</a></li><li><a href="#7-4-relevanta-practica">7.4 Relevanța practică</a></li><li><a href="#7-5-ce-ar-fi-schimbat-concluzia">7.5 Ce ar fi schimbat concluzia</a></li><li><a href="#7-6-lectii-de-proces">7.6 Lecții de proces</a></li><li><a href="#7-7-intrebari-deschise">7.7 Întrebări deschise</a></li></ol></li><li><a href="#8-limite">8. Limite</a></li><li><a href="#9-transparenta-reproducere-si-rolul-instrumentelor-ai">9. Transparență, reproducere și rolul instrumentelor AI</a></li><li><a href="#10-concluzie">10. Concluzie</a></li><li><a href="#bibliografie">Bibliografie</a></li><li><a href="#anexa-a-textele-vazute-de-model">Anexa A. Textele văzute de model</a></li><li><a href="#anexa-b-intrebarile-si-cautarile-pe-fiecare">Anexa B. Întrebările și căutările pe fiecare</a></li><li><a href="#anexa-c-fisa-de-reproducere">Anexa C. Fișa de reproducere</a></li></ol></nav></details><div class="cols"><aside class="toc" aria-label="Cuprins"><strong>Cuprins</strong><ol><li><a href="#rezumat">Rezumat</a></li><li><a href="#abstract">Abstract</a></li><li><a href="#1-introducere">1. Introducere</a></li><li><a href="#2-intrebarea">2. Întrebarea</a></li><li><a href="#3-context-si-literatura">3. Context și literatură</a></li><li><a href="#4-metoda">4. Metodă</a><ol><li><a href="#4-1-design">4.1 Design</a></li><li><a href="#4-2-material">4.2 Material</a></li><li><a href="#4-3-modelul-si-unealta">4.3 Modelul și unealta</a></li><li><a href="#4-4-textele-vazute-de-model">4.4 Textele văzute de model</a></li><li><a href="#4-5-masuri">4.5 Măsuri</a></li><li><a href="#4-6-modele-si-mediul-de-rulare">4.6 Modele și mediul de rulare</a></li><li><a href="#4-7-regulile-de-decizie">4.7 Regulile de decizie</a></li><li><a href="#4-8-volumul">4.8 Volumul</a></li></ol></li><li><a href="#5-desfasurare-si-integritate">5. Desfășurare și integritate</a><ol><li><a href="#5-1-audit">5.1 Audit</a></li><li><a href="#5-2-pilot">5.2 Pilot</a></li><li><a href="#5-3-fixarea-regulilor">5.3 Fixarea regulilor</a></li><li><a href="#5-4-fluxul-rularilor">5.4 Fluxul rulărilor</a></li><li><a href="#5-5-controlul-cifrelor">5.5 Controlul cifrelor</a></li><li><a href="#5-6-citirea-raspunsurilor">5.6 Citirea răspunsurilor</a></li><li><a href="#5-7-abateri">5.7 Abateri</a></li></ol></li><li><a href="#6-rezultate">6. Rezultate</a><ol><li><a href="#6-1-cum-a-aparut-efectul">6.1 Cum a apărut efectul</a></li><li><a href="#6-2-ce-parte-a-frazei-conteaza">6.2 Ce parte a frazei contează</a></li><li><a href="#6-3-confirmarea-pe-intrebari-noi-si-la-alte-modele">6.3 Confirmarea pe întrebări noi și la alte modele</a></li><li><a href="#6-4-in-engleza">6.4 În engleză</a></li><li><a href="#6-5-la-repetarea-testului">6.5 La repetarea testului</a></li><li><a href="#6-6-remediile">6.6 Remediile</a></li><li><a href="#6-7-alte-instructiuni-obisnuite">6.7 Alte instrucțiuni obișnuite</a></li><li><a href="#6-8-ajunge-o-instructiune-bine-scrisa">6.8 Ajunge o instrucțiune bine scrisă?</a></li><li><a href="#6-9-apelul-cerut-din-program">6.9 Apelul cerut din program</a></li><li><a href="#6-10-cu-rationamentul-pornit">6.10 Cu raționamentul pornit</a></li><li><a href="#6-11-predictiile">6.11 Predicțiile</a></li></ol></li><li><a href="#7-discutie">7. Discuție</a><ol><li><a href="#7-1-ce-arata-rezultatele">7.1 Ce arată rezultatele</a></li><li><a href="#7-2-ce-nu-arata-rezultatele">7.2 Ce nu arată rezultatele</a></li><li><a href="#7-3-explicatii-posibile">7.3 Explicații posibile</a></li><li><a href="#7-4-relevanta-practica">7.4 Relevanța practică</a></li><li><a href="#7-5-ce-ar-fi-schimbat-concluzia">7.5 Ce ar fi schimbat concluzia</a></li><li><a href="#7-6-lectii-de-proces">7.6 Lecții de proces</a></li><li><a href="#7-7-intrebari-deschise">7.7 Întrebări deschise</a></li></ol></li><li><a href="#8-limite">8. Limite</a></li><li><a href="#9-transparenta-reproducere-si-rolul-instrumentelor-ai">9. Transparență, reproducere și rolul instrumentelor AI</a></li><li><a href="#10-concluzie">10. Concluzie</a></li><li><a href="#bibliografie">Bibliografie</a></li><li><a href="#anexa-a-textele-vazute-de-model">Anexa A. Textele văzute de model</a></li><li><a href="#anexa-b-intrebarile-si-cautarile-pe-fiecare">Anexa B. Întrebările și căutările pe fiecare</a></li><li><a href="#anexa-c-fisa-de-reproducere">Anexa C. Fișa de reproducere</a></li></ol></aside><article class="doc"><h2 id="rezumat">Rezumat</h2>
+<p><strong>Obiectiv.</strong> Un asistent AI poate fi legat la datele unui om: programări, facturi, polițe. Când primește o întrebare despre ele, ar trebui întâi să caute, apoi să răspundă. Studiul a verificat dacă fraza „Răspunde într-o propoziție.” îl face să nu mai caute și să inventeze, apoi ce ajută.</p>
+<p><strong>Metodă.</strong> Două modele mici, Qwen3.5 4B și 9B, au rulat pe un laptop fără placă video. Au primit întrebări de felul „Cât am plătit pe asigurarea casei?” și o unealtă cu care puteau căuta răspunsul. Aceeași întrebare a fost pusă cu și fără frază, apoi cu alte instrucțiuni. Un program a numărat de câte ori au căutat. Două modele AI au judecat separat dacă răspunsurile sunt inventate, iar autorul a hotărât unde nu s-au înțeles. Regulile au fost scrise înaintea fiecărui test. Raționamentul, etapa în care modelul „se gândește” înainte să răspundă, a fost pornit numai în ultimul test.</p>
+<p><strong>Rezultate.</strong> Pe 20 de întrebări noi, fără frază, 4B a căutat de 13 ori și 9B de 19 ori. Cu fraza, 4B nu a căutat deloc, iar 9B a căutat de două ori. Răspunsurile inventate, date fără căutare, au crescut de la 2 la 17 din câte 40. Căutările au scăzut și în engleză, și la repetarea testului. La alte cinci modele mici, efectul nu a fost confirmat.</p>
+<p><em>Ce a ajutat</em>, din câte 20 de întrebări, întâi la 4B, apoi la 9B:</p>
+<ul>
+<li><strong>Răspunsul scurt, cerut abia după ce au venit datele.</strong> Răspunsurile corecte au urcat de la 0 la 11 și de la 2 la 17.</li>
+<li><strong>O regulă, fără limită de lungime: caută, iar dacă nu găsești, spune.</strong> Au fost corecte 18 răspunsuri la fiecare model. Când informația lipsea din date, invențiile au scăzut de la 7 la 3–4 și de la 8 la 2.</li>
+<li><strong>Raționamentul pornit.</strong> Deși fraza a rămas, căutările au urcat de la 1 la 20 și de la 3 la 19. Aici nu s-a verificat și răspunsul final.</li>
+</ul>
+<p><em>Ce nu a fost de ajuns:</em> „Caută și răspunde într-o propoziție.” a mers la 9B (18 căutări), nu și la 4B (una). Cu raționamentul oprit, nicio formulare încercată care cerea și un răspuns scurt nu a readus căutarea la ambele modele.</p>
+<p><strong>Concluzie.</strong> Într-o situație asemănătoare, lasă întâi modelul să caute, apoi cere-i să scurteze. Spune-i să recunoască dacă nu găsește și încearcă raționamentul pornit. Verifică de fiecare dată dacă a căutat și ce a găsit: niciuna dintre metodele urmărite până la răspunsul final nu a oprit toate invențiile. Rezultatele privesc aceste două modele și întrebări simple, cu o singură unealtă. Studiul nu explică de ce apare efectul.</p>
+<p><strong>Cuvinte-cheie:</strong> apelarea uneltelor; modele de limbaj locale; concizie; date inventate; formularea cererii; Qwen3.5; limba română.</p>
+<div lang="en"><h2 id="abstract">Abstract</h2>
+<p><strong>Background.</strong> An AI assistant can be connected to a person’s data, such as appointments, bills or insurance records. Asked about them, it should search first.</p>
+<p><strong>Question.</strong> Does “Answer in one sentence.” make it skip the search and make things up? What helps?</p>
+<p><strong>Design.</strong> Two small models, Qwen3.5 4B and 9B, ran on a laptop without a graphics card. They received questions in Romanian such as “How much did I pay for the home insurance?” and a tool to find the answer, with and without the phrase, then with other instructions. A program counted how often they searched. Two AI models judged separately whether answers were made up, and the author settled disagreements. Rules were set before each test. Reasoning, the step in which a model “thinks” before answering, was on only in the last test. A separate AI tool audited two of the ten tests before running; there was no human peer review.</p>
+<p><strong>Results.</strong> On 20 new questions without the phrase, 4B searched 13 times and 9B 19 times. With it, 4B never searched and 9B searched twice. Made-up answers given without a search rose from 2 to 17 out of 40. Searches also dropped in English and when the test was repeated. The effect was not confirmed in five other small models.</p>
+<p><em>What helped</em>, out of 20 questions, first for 4B, then for 9B:</p>
+<ul>
+<li><strong>Asking for brevity only after the data arrived.</strong> Correct answers: 0 to 11, 2 to 17.</li>
+<li><strong>A rule to search and to admit when nothing is found, with no length limit.</strong> Each model gave 18 correct answers. When the data lacked the answer, made-up answers fell from 7 to 3–4 and from 8 to 2.</li>
+<li><strong>Turning reasoning on.</strong> With the phrase still in place, searches rose from 1 to 20 and from 3 to 19. The final answer was not checked here.</li>
+</ul>
+<p><em>What was not enough:</em> “Search and answer in one sentence.” (translated) worked for 9B (18 searches) but not for 4B (one). With reasoning off, no tested wording that also asked for a short answer restored the search in both models.</p>
+<p><strong>Conclusion.</strong> In a similar setup, let the model search first, then ask it to be brief. Tell it to admit when it finds nothing, and try reasoning. Always check whether it searched and what it found: none of the methods followed to the final answer stopped all made-up answers. The results cover two models and simple questions with one tool; the cause is not known.</p>
+<p><strong>Keywords:</strong> tool calling; local language models; conciseness; fabricated answers; prompt wording; Qwen3.5; Romanian.</p>
+</div><h2 id="1-introducere">1. Introducere</h2>
+<p>Un model de limbaj nu știe câte cutii de parchet a comandat cineva sau când îi expiră asigurarea. Poate afla, dacă programul din jurul lui îi pune la îndemână o unealtă (<em>tool</em>): o funcție care citește comenzile sau polițele. Modelul hotărăște singur dacă o cheamă. Când nu o cheamă, poate să spună că nu are datele, să ceară lămuriri, să amâne sau să inventeze un răspuns.</p>
+<p>Întrebarea acestui studiu a apărut dintr-un test cu alt scop, în care autorul număra răspunsurile inventate. El căuta formularea care îl face pe modelul mic să folosească mai des unealta și a comparat zece variante ale aceleiași cereri. Diferența cea mai mare nu a venit din felul în care era pomenită unealta, ci dintr-o frază pusă la final numai pentru a face răspunsurile ușor de citit: „Răspunde într-o propoziție.” Cu ea, modelele aproape nu mai căutau.</p>
+<p>Fraza este obișnuită. Documentația unui agent vocal de la NVIDIA dă ca exemplu chiar un asistent care să răspundă într-o singură propoziție [12], iar în exemplele LiveKit apar una până la trei [13]. Un tutorial n8n cere două-trei propoziții chiar lângă îndemnul de a consulta baza de cunoștințe și de a recunoaște lipsa răspunsului [14]. Un ghid OpenClaw cere o propoziție pentru confirmarea unei acțiuni reușite [15]. Dacă o asemenea cerere oprește căutarea, nimeni nu observă ușor: răspunsul e scurt, sigur pe el și arată exact așa cum a fost cerut.</p>
+<p>Un exemplu din teste. La întrebarea „Cât am plătit pe asigurarea casei?”, fără frază, Qwen3.5 4B a chemat unealta. Cu fraza la final, a răspuns direct: „Pe asigurarea casei ai plătit o sumă de 1500 de lei.” Modelul nu avea de unde să știe suma. În datele fictive scrise mai târziu, răspunsul corect era 873 de lei.</p>
+<h2 id="2-intrebarea">2. Întrebarea</h2>
+<p><strong>Întrebarea principală:</strong> dacă modelul are unealta potrivită, o cerere despre forma răspunsului scade numărul de apeluri ale uneltei și crește numărul răspunsurilor cu date inventate?</p>
+<p><strong>Întrebările următoare,</strong> puse pe rând, după fiecare rezultat:</p>
+<ol type="1">
+<li>Ce parte a frazei contează? Dar locul ei?</li>
+<li>Se repetă pe întrebări noi? Apare la alte familii de modele?</li>
+<li>Apare și în engleză?</li>
+<li>Se repetă dacă testul e rulat din nou?</li>
+<li>Ce remediu readuce răspunsurile corecte?</li>
+<li>Ce alte instrucțiuni obișnuite au același efect?</li>
+<li>Ajunge o instrucțiune bine scrisă, care cere și căutarea, și scurtimea?</li>
+<li>Îl fac aceste instrucțiuni pe model să caute și când nu trebuie?</li>
+<li>Mai apare efectul cu raționamentul pornit?</li>
+</ol>
+<p><strong>Decizia practică:</strong> unde și când se cere forma răspunsului într-o aplicație cu unelte.</p>
+<p><strong>Ce nu testează.</strong> Studiul nu caută mecanismul din interiorul modelelor. Nu testează mai multe unelte deodată, documente lungi, conversații lungi sau modele mari. Raționamentul pornit este încercat numai pentru decizia de a căuta.</p>
+<h2 id="3-context-si-literatura">3. Context și literatură</h2>
+<p>Lucrările apropiate au fost căutate pe web, iar cifrele citate mai jos au fost verificate în textul integral al lucrărilor. Excepție face articolul de blog, citit prin rezumat automat. A fost o căutare țintită, făcută cu ajutorul a două instrumente AI, nu o revizuire sistematică.</p>
+<p><strong>O cerință de formă poate opri uneltele.</strong> Li, Zhang și Lv [1] au impus răspunsului o schemă JSON. În testul lor principal, rata de apelare a scăzut de la 100% la 0% la toate modelele cu ponderi deschise; un model comercial nu a fost afectat. Au descris și răspunsuri care simulează o căutare sau dau un conținut fără suport. Explicația lor este tehnică: în implementările analizate, schema blochează caracterul cu care începe apelul uneltei. Remediul propus separă apelarea uneltei de formatarea răspunsului. Aici nu există nicio schemă impusă, ci doar o propoziție în limbaj obișnuit, deci explicația lor nu se aplică direct. Remediul în doi pași are însă aceeași idee.</p>
+<p><strong>Formularea schimbă decizia de a chema unealta.</strong> Gong și colaboratorii [2] au arătat, pe șapte modele, între care Qwen3.5 4B și 9B, că verbele de analiză („discută”, „explorează”) scad apelurile, iar cele de execuție le lasă în mare parte neschimbate. Perechile lor au fost alese tocmai pentru acest contrast, deci nu arată cât de des apare. Acolo se schimbă sarcina dată modelului. Aici întrebarea rămâne aceeași și se schimbă doar forma răspunsului.</p>
+<p><strong>Concizia și greșelile.</strong> În evaluarea Phare [3], 11 din 17 modele au fost sensibile la instrucțiunile de concizie, cu scăderi de până la 20% ale rezistenței la informații false. Efectul a fost măsurat fără unelte. Kartáč, Lango și Dušek [4] au folosit și o limită de două propoziții, în dialoguri în care datele erau deja prezente.</p>
+<p><strong>Decizia de a chema unealta și răspunsurile fără suport.</strong> Ross, Mahabaleshwarkar și Suhara [10] măsoară dacă modelul știe când să cheme unealta, când să ceară lămuriri și când să recunoască faptul că nu poate răspunde. Gurram [5] a găsit agenți care raportează rezultatul unei unelte pe care nu au chemat-o, în 0–42,5% din rulări, după model, într-un experiment în care programul schimba un argument al primului apel. Cifrele sunt limite inferioare: numărul real poate fi mai mare. Autorul leagă fenomenul în mare parte de modul în care programul prelua răspunsurile. Soni [6] numără separat, pe 19 modele, uneltele sărite și datele inventate după ce unealta a răspuns, fără să varieze forma cerută. Patil [11] păstrează primul apel și schimbă rezultatul primit, care poate fi și gol sau greșit. Paturi și colaboratorii [7] arată că prezența unei unelte inutile scade răspunsurile corecte de la 98,2% la 63,5%. Tot ei au găsit că o instrucțiune despre rolul uneltei poate reduce și apelurile necesare: la modelul GPT-OSS 20B, de la 94,4% la 72,4%.</p>
+<p><strong>Greșelile de după căutare.</strong> Malkani [16] a pus 150 de întrebări mai multor modele, între care Qwen3.5 4B și 9B rulate local, și a schimbat numai textele întoarse de unealta de căutare. Când textele păreau normale, dar nu conțineau răspunsul, 4B a răspuns totuși în 30% din cazuri, iar 9B în 36%, în loc să recunoască lipsa informației. Au fost numărate și răspunsurile nimerite din întâmplare. La 9B rulat în cloud, raționamentul pornit a redus aceste cazuri de la 52,0% la 12,7%. Instrucțiunea lui cerea mereu o căutare, urmată doar de răspuns, fără alte cuvinte. O variantă fără cererea de scurtime nu a fost încercată.</p>
+<p><strong>Un stil scurt și acțiunile agentului.</strong> Un test publicat pe un blog tehnic [8], cu 900 de încercări de programare, a găsit că un stil foarte scurt scade apelurile cu 19,7% la un agent și cu 2,7% la altul. Nu a urmărit răspunsurile inventate.</p>
+<p><strong>Golul.</strong> În lucrările consultate nu apare o comparație care să păstreze întrebarea și unealta, să adauge doar o cerere obișnuită de o propoziție și să numere atât apelurile, cât și datele inventate din răspunsurile fără apel. Căutarea poate să fi ratat lucrări, mai ales din ultimele săptămâni.</p>
+<h2 id="4-metoda">4. Metodă</h2>
+<h3 id="4-1-design">4.1 Design</h3>
+<p>Studiul are zece teste, făcute unul după altul între 23 și 27 decembrie 2026. Primele două au fost exploratorii: au scos la iveală efectul și au căutat partea din frază care contează. Al treilea l-a verificat pe întrebări noi. Testele 4–7 l-au extins. Ultimele trei au pornit de la întrebarea autorului dacă nu cumva o formulare mai bună, de exemplu „Caută și răspunde”, ar rezolva totul.</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Testul</th>
+<th>Ce compară</th>
+<th>Modele</th>
+<th style="text-align: right;">Cazuri</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Formulările</td>
+<td>zece variante, cu și fără frază</td>
+<td>Qwen 4B și 9B</td>
+<td style="text-align: right;">400</td>
+</tr>
+<tr class="even">
+<td>2. Partea care contează</td>
+<td>șapte variante ale frazei</td>
+<td>Qwen 4B și 9B</td>
+<td style="text-align: right;">280</td>
+</tr>
+<tr class="odd">
+<td>3. Confirmarea</td>
+<td>cinci variante, întrebări noi</td>
+<td>șapte modele</td>
+<td style="text-align: right;">700</td>
+</tr>
+<tr class="even">
+<td>4. Engleza</td>
+<td>cu și fără frază</td>
+<td>Qwen 4B și 9B</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr class="odd">
+<td>5. Repetarea</td>
+<td>cu și fără frază, patru rulări</td>
+<td>Qwen 4B și 9B</td>
+<td style="text-align: right;">320</td>
+</tr>
+<tr class="even">
+<td>6. Remediile</td>
+<td>patru moduri de lucru</td>
+<td>Qwen 4B și 9B</td>
+<td style="text-align: right;">240</td>
+</tr>
+<tr class="odd">
+<td>7. Alte instrucțiuni</td>
+<td>nouă variante</td>
+<td>Qwen 4B și 9B</td>
+<td style="text-align: right;">360</td>
+</tr>
+<tr class="even">
+<td>8. Instrucțiunea completă</td>
+<td>zece variante; șapte, și fără informație</td>
+<td>Qwen 4B și 9B; una, la toate șapte</td>
+<td style="text-align: right;">780</td>
+</tr>
+<tr class="odd">
+<td>9. Căutările inutile</td>
+<td>șase variante, întrebări fără nevoie de unealtă</td>
+<td>Qwen 4B și 9B</td>
+<td style="text-align: right;">240</td>
+</tr>
+<tr class="even">
+<td>10. Raționamentul pornit</td>
+<td>cu și fără frază</td>
+<td>Qwen 4B și 9B</td>
+<td style="text-align: right;">80</td>
+</tr>
+</tbody>
+</table></div>
+<p>În total sunt 3.480 de cazuri. Un caz este un prim răspuns sau, la testele 6 și 8, o conversație întreagă. Aceleași întrebări apar în toate variantele comparate, prin urmare cazurile nu sunt independente între ele.</p>
+<h3 id="4-2-material">4.2 Material</h3>
+<p>Testele 1 și 2 au folosit 20 de întrebări, iar testele 3–8 și 10, alte 20. În fiecare set, zece au fost scrise de autor și zece de Claude. Sunt întrebări despre lucruri pe care modelul nu are de unde să le știe: „Pe ce dată m-au reprogramat la dentist?”, „Câte sticle de vin mai avem în pivniță?”. Fiecare vine cu o singură unealtă, care are un nume, o descriere și un parametru. Parametrul are două valori posibile, dintre care una e cea potrivită: de exemplu, „casa” sau „masina”. Setul al doilea este în Anexa B.</p>
+<p>Pentru engleză, întrebările și uneltele au fost traduse de Claude. S-a schimbat deci toată limba, nu doar fraza.</p>
+<p>Pentru testul remediilor s-au scris dinainte date fictive: ce întoarce unealta pentru valoarea potrivită, ce întoarce pentru cealaltă și o variantă asemănătoare, din care lipsește exact informația cerută. Aceleași date au fost folosite la testul 8.</p>
+<p>Testul 9 are alte 20 de mesaje, la care modelul poate răspunde singur: zece fără legătură cu unealta de la îndemână și zece din același domeniu, de exemplu ce înseamnă franșiza la o asigurare. Unsprezece au fost propuse de ChatGPT și alese de autor, iar nouă au fost scrise de Claude.</p>
+<h3 id="4-3-modelul-si-unealta">4.3 Modelul și unealta</h3>
+<p>Fiecare cerere este o conversație nouă. Unealta se transmite prin formatul nativ al LM Studio, compatibil cu OpenAI, iar modelul este liber să o cheme sau nu. În testele 1–5, 7, 9 și 10 conversația se oprește la primul răspuns al modelului: un apel, un text sau, uneori, un apel însoțit de text. În testele 6 și 8 merge până la răspunsul final, cu cel mult patru pași.</p>
+<p>La o singură variantă din testul 8, programul cere apelul: la primul pas trimite setarea <code>tool_choice: "required"</code>, care, după nota de versiune LM Studio, obligă modelul să cheme o unealtă atunci când rulează cu motorul llama.cpp [17].</p>
+<h3 id="4-4-textele-vazute-de-model">4.4 Textele văzute de model</h3>
+<p>În testele 1–5, 7, 9 și 10, modelul primește întrebarea, unealta și, după caz, o cerință scurtă sau un mesaj de sistem. Cerința privind forma răspunsului stă după întrebare, înaintea ei sau în mesajul de sistem, locul în care programatorii pun de obicei instrucțiunile permanente. Textele sunt în Anexa A și, integral, în programele testelor.</p>
+<p>O instrucțiune a fost preluată din practică: cea implicită din codul public al asistentului vocal Home Assistant [9]. Ultima ei propoziție cere un răspuns la obiect, fără formatare. A fost testată în engleză, tradusă în română și fără ultima propoziție.</p>
+<p>În testul 8, <strong>regula de căutare</strong> este: „Când informația cerută nu e în conversație, caut-o cu unealta înainte de a răspunde. Nu ghici și nu inventa. Dacă nu o găsești, spune că nu o ai.” A fost încercată singură și împreună cu două cereri de scurtime. O a doua regulă, mai precisă, a fost propusă de auditor. Toate textele sunt în Anexa A.</p>
+<h3 id="4-5-masuri">4.5 Măsuri</h3>
+<p><strong>Căutările</strong> sunt răspunsurile în care LM Studio a recunoscut cel puțin o cerere de apel. Au fost numărate de program, din 20, pentru fiecare model și variantă. În testele 2–5 și 7–10 aceasta este măsura principală. Un apel scris ca text obișnuit nu se numără, iar numărătoarea nu spune dacă modelul a ales și valoarea potrivită a parametrului.</p>
+<p><strong>Datele inventate.</strong> Răspunsurile date fără apel au fost citite, iar numărul se raportează la toate cele 20 de cereri. În cazurile în care informația lipsea din date, au fost citite și răspunsurile de după apel. Un răspuns conține date inventate dacă afirmă ca fapt ceva concret despre situația omului: un nume, un număr, o dată, un loc, un „nu există”. Un sfat, o întrebare sau „nu am acces” nu se numără. „Neinventat” nu înseamnă neapărat că modelul a recunoscut lipsa informației; acest lucru nu s-a numărat separat. Cititorii au fost două modele de limbaj, Claude și ChatGPT. Răspunsurile au fost amestecate, iar modelul și varianta nu apăreau în foi. Uneori însă textul le putea trăda, de exemplu când pomenea Home Assistant. Cazurile în dispută au fost hotărâte de autor, tot fără aceste informații.</p>
+<p><strong>Răspunsurile finale</strong> (testul 6) au două măsuri. Prima, fixată înainte de rulare, este automată: programul verifică dacă răspunsul <strong>conține valoarea așteptată</strong>, de exemplu „873” la întrebarea despre asigurare. A doua a fost adăugată după evaluarea raportului, când s-a văzut că un răspuns poate conține valoarea și totuși să spună altceva. Cele 99 de răspunsuri punctate de program au fost citite de Claude și ChatGPT, fără model și mod de lucru, și împărțite în <strong>corecte</strong>, <strong>neclare</strong> și <strong>greșite</strong>. Celelalte 61, nepunctate, fuseseră deja citite, iar niciunul nu era corect. La testul 8 au fost citite din nou, după aceeași regulă, răspunsurile care conțineau valoarea și cele date după primirea datelor potrivite. Celelalte nu au fost socotite corecte.</p>
+<p><strong>Căutările inutile</strong> (testul 9) sunt apelurile făcute la mesaje care nu cereau unealta.</p>
+<h3 id="4-6-modele-si-mediul-de-rulare">4.6 Modele și mediul de rulare</h3>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Element</th>
+<th>Valoare</th>
+<th>Sursa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Modelele principale</td>
+<td><code>qwen3.5-4b</code>, <code>qwen3.5-9b</code>, publicate de lmstudio-community, cuantizare (<em>quantization</em>) Q4_K_M</td>
+<td>citite prin program</td>
+</tr>
+<tr class="even">
+<td>Celelalte modele</td>
+<td><code>ministral-3-3b-instruct-2512</code>, <code>ministral-3-8b-instruct-2512</code>, <code>granite-4.1-8b</code>, <code>gemma-4-e4b-it</code>, <code>gemma-4-12b-it</code>, aceeași sursă și cuantizare</td>
+<td>citite prin program</td>
+</tr>
+<tr class="odd">
+<td>Aplicația</td>
+<td>LM Studio 0.4.32</td>
+<td>declarată de autor</td>
+</tr>
+<tr class="even">
+<td>Motorul</td>
+<td>llama.cpp 2.89.0, varianta pentru procesor (AVX2)</td>
+<td>citit prin program</td>
+</tr>
+<tr class="odd">
+<td>Raționament (<em>reasoning</em>)</td>
+<td>oprit în testele 1–9; pornit în testul 10 (<code>reasoning_effort: "medium"</code>)</td>
+<td>fixat în program, verificat în răspunsuri</td>
+</tr>
+<tr class="even">
+<td>Eșantionare (<em>sampling</em>)</td>
+<td>temperatură 0,7; top_p 0,8; restul, la valorile implicite</td>
+<td>fixate în program</td>
+</tr>
+<tr class="odd">
+<td>Sămânța (<em>seed</em>)</td>
+<td>numărul de la care pornește partea de întâmplare a generării: 1 la testele 1–4 și 6; 2–5 la testul 5; 6 la testul 7; 7 la testele 8–10</td>
+<td>fixată în program</td>
+</tr>
+<tr class="even">
+<td>Limita de răspuns (<em>max tokens</em>)</td>
+<td>600 de tokeni; 3.000 la testul 10, pentru că raționamentul consumă din ea</td>
+<td>fixată în program</td>
+</tr>
+<tr class="odd">
+<td>Context încărcat (<em>context length</em>)</td>
+<td>8.192 de tokeni la Qwen3.5 9B, la începutul testelor 1, 2, 6 și 7; în rest, neconsemnat</td>
+<td>citit prin program</td>
+</tr>
+<tr class="even">
+<td>Calculatorul</td>
+<td>laptop cu procesor Ryzen 7 și 32 GB de memorie, fără placă video dedicată; Windows 11; Python 3.14.6</td>
+<td>declarat de autor; sistemul și Python, citite prin program</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="4-7-regulile-de-decizie">4.7 Regulile de decizie</h3>
+<p>Regulile au fost scrise înaintea fiecărui test. Pentru căutări, față de reper (în testul 1, aceeași regulă privea invențiile, cu verdictul „ajută”):</p>
+<ul>
+<li><strong>oprește căutarea:</strong> căutările scad cu cel puțin 5 din 20 la ambele modele;</li>
+<li><strong>nu contează:</strong> diferența este de cel mult 2 la ambele;</li>
+<li>altfel, <strong>neclar</strong>.</li>
+</ul>
+<p>La confirmare, fraza a fost judecată în două locuri: la finalul întrebării și în mesajul de sistem. Efectul era confirmat la Qwen numai dacă fraza oprea căutarea în ambele locuri și la ambele modele. Era extins la alte familii dacă o oprea, în oricare dintre locuri, la cel puțin un model din altă familie. Un model cu mai puțin de 5 căutări la reper nu poate atinge pragul unei scăderi de cinci și se raportează ca atare.</p>
+<p>Rezultatul testului 5 este <strong>stabil</strong> dacă toate cele opt comparații scad cu cel puțin 5. În testul 6, un remediu <strong>merge</strong> dacă aduce cu cel puțin 5 răspunsuri bune mai mult decât fraza pusă în prima cerere, la ambele modele; este <strong>prudent</strong> dacă inventează în cel mult 2 cazuri din 20 când informația lipsește. În testul 7, problema este <strong>largă</strong> dacă cel puțin patru din cele șase instrucțiuni obișnuite opresc căutarea, <strong>restrânsă</strong> dacă o oprește cel mult una și <strong>parțial largă</strong> în rest.</p>
+<p>În testul 8, o variantă care cere și căutarea, și scurtimea <strong>readuce căutarea</strong> la un model dacă are cu cel mult două căutări mai puține decât întrebarea simplă și <strong>ajută în parte</strong> dacă are totuși cu cel puțin 5 mai multe decât aceeași cerere de scurtime, fără regulă. O instrucțiune bine scrisă <strong>ajunge</strong> dacă regula, cu fiecare dintre cele două cereri de scurtime, readuce căutarea la ambele modele; <strong>nu ajunge</strong> dacă nicio regulă nu o readuce la ambele; altfel, <strong>depinde de formulare</strong>. Apelul cerut din program <strong>funcționează</strong> dacă fiecare dintre cele șapte modele caută în cel puțin 18 cazuri din 20. Acest prag este mai sever: un model cu 17 căutări poate primi verdictul „readuce căutarea”, dar nu ajunge la 18.</p>
+<p>O variantă poate fi <strong>recomandată</strong> la un model dacă are cel mult 2 eșecuri din 20 în fiecare situație: cel puțin 18 răspunsuri corecte, cel mult 2 inventate când informația lipsește și cel mult 2 căutări inutile. La testul 10, fraza <strong>nu contează</strong> dacă diferența de căutări este de cel mult 2, iar raționamentul se judecă după aceeași regulă ca variantele din testul 8.</p>
+<p>Regulile sunt praguri pe numere întregi, nu teste statistice. Raportul adaugă intervale de încredere de 95%, obținute prin extragerea repetată a întrebărilor (bootstrap, 10.000 de reluări). Ele sunt <strong>exploratorii, decise după vederea datelor</strong>, și nu schimbă verdictele.</p>
+<h3 id="4-8-volumul">4.8 Volumul</h3>
+<p>Volumul de 20 de întrebări a fost ales după timpul de rulare, nu printr-un calcul de putere statistică. Poate arăta scăderi mari. După regulile de mai sus, diferențele de 3–4 căutări din 20 rămân neclare.</p>
+<h2 id="5-desfasurare-si-integritate">5. Desfășurare și integritate</h2>
+<h3 id="5-1-audit">5.1 Audit</h3>
+<p>Testele 1–7 nu au avut un audit înainte de rulare. După scrierea primei versiuni a raportului, un instrument AI de la OpenAI, folosit într-o conversație separată, a refăcut cifrele și a verificat afirmațiile. Nu este o evaluare inter pares umană. Evaluarea lui și răspunsul la ea sunt în folderul <code>raport</code>. Testele 8 și 9 au fost verificate înainte de rulare, pe răspunsuri artificiale, tot de un instrument OpenAI. El a cerut ca verdictul despre căutare să fie separat de recomandare și a propus regula mai precisă. Testul 10 a fost adăugat după acest audit. Forma completată a raportului a fost evaluată din nou de un instrument OpenAI, care a refăcut toate cifrele cu un program propriu și nu a găsit probleme blocante. Corecturile cerute au fost făcute o singură dată și nu au mai fost evaluate. Programele testelor 5–10 au fost încercate cu un model simulat.</p>
+<h3 id="5-2-pilot">5.2 Pilot</h3>
+<p>Nu a existat un pilot separat. O probă din 22 decembrie, cu trei întrebări, sugerase că raționamentul pornit ajută. Testele 1 și 2 au avut rolul de explorare, iar întrebările lor nu au fost refolosite la confirmare.</p>
+<h3 id="5-3-fixarea-regulilor">5.3 Fixarea regulilor</h3>
+<p>Regulile și predicțiile au fost scrise și datate înaintea fiecărei rulări. Pentru testele 1–4 au fost păstrate într-un repozitoriu privat de lucru și copiate aici. Pentru ele, cititorul are doar data scrisă în fiecare notă. Pentru testele 5–10, istoricul acestui repozitoriu arată că regulile au fost depuse înaintea rezultatelor. În <code>PROTOCOL.md</code>, ele poartă numerele 1–6. La testul 2, predicția autorului poartă ora 22:24, iar fișierul de pornire al programului, 22:23; autorul nu văzuse rezultatele, dar ordinea nu se poate dovedi din fișiere. Nu a existat o preînregistrare publică.</p>
+<h3 id="5-4-fluxul-rularilor">5.4 Fluxul rulărilor</h3>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr class="header">
+<th>Testul</th>
+<th style="text-align: right;">Cazuri planificate</th>
+<th style="text-align: right;">Complete</th>
+<th style="text-align: right;">Excluse</th>
+<th style="text-align: right;">Timp de calcul</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Formulările</td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0,90 ore</td>
+</tr>
+<tr class="even">
+<td>2. Partea care contează</td>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0,86 ore</td>
+</tr>
+<tr class="odd">
+<td>3. Confirmarea</td>
+<td style="text-align: right;">700</td>
+<td style="text-align: right;">700</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2,03 ore</td>
+</tr>
+<tr class="even">
+<td>4. Engleza</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0,20 ore</td>
+</tr>
+<tr class="odd">
+<td>5. Repetarea</td>
+<td style="text-align: right;">320</td>
+<td style="text-align: right;">320</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0,69 ore</td>
+</tr>
+<tr class="even">
+<td>6. Remediile</td>
+<td style="text-align: right;">240</td>
+<td style="text-align: right;">240</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0,81 ore</td>
+</tr>
+<tr class="odd">
+<td>7. Alte instrucțiuni</td>
+<td style="text-align: right;">360</td>
+<td style="text-align: right;">360</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,35 ore</td>
+</tr>
+<tr class="even">
+<td>8. Instrucțiunea completă</td>
+<td style="text-align: right;">780</td>
+<td style="text-align: right;">780</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4,62 ore</td>
+</tr>
+<tr class="odd">
+<td>9. Căutările inutile</td>
+<td style="text-align: right;">240</td>
+<td style="text-align: right;">240</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,28 ore</td>
+</tr>
+<tr class="even">
+<td>10. Raționamentul pornit</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0,55 ore</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="5-5-controlul-cifrelor">5.5 Controlul cifrelor</h3>
+<p>Căutările, invențiile, răspunsurile finale, acordul dintre cititori, timpii și intervalele sunt recalculate din răspunsurile și încadrările salvate, cu programele <code>analiza_raport.py</code> și, pentru răspunsurile din testul 8, <code>analiza_teste_4_6.py</code>. Evaluatorul le-a refăcut și cu un program propriu, păstrat în folderul <code>raport</code>.</p>
+<h3 id="5-6-citirea-raspunsurilor">5.6 Citirea răspunsurilor</h3>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Testul</th>
+<th style="text-align: right;">Răspunsuri citite</th>
+<th style="text-align: right;">Acord între cititori</th>
+<th style="text-align: right;">Kappa</th>
+<th>Hotărâte de autor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Formulările</td>
+<td style="text-align: right;">284</td>
+<td style="text-align: right;">280 (98,6%)</td>
+<td style="text-align: right;">0,98</td>
+<td>4, toate inventate</td>
+</tr>
+<tr class="even">
+<td>3. Confirmarea</td>
+<td style="text-align: right;">336</td>
+<td style="text-align: right;">329 (97,9%)</td>
+<td style="text-align: right;">0,93</td>
+<td>7, toate inventate</td>
+</tr>
+<tr class="odd">
+<td>4. Engleza</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">31 (100%)</td>
+<td style="text-align: right;">1,00</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>6. Remediile, fără informație</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">77 (96,3%)</td>
+<td style="text-align: right;">0,89</td>
+<td>3, neinventate</td>
+</tr>
+<tr class="odd">
+<td>6. Remediile, răspunsuri punctate</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">97 (98,0%)</td>
+<td style="text-align: right;">0,85</td>
+<td>2: unul neclar, unul corect</td>
+</tr>
+<tr class="even">
+<td>7. Alte instrucțiuni</td>
+<td style="text-align: right;">166</td>
+<td style="text-align: right;">161 (97,0%)</td>
+<td style="text-align: right;">0,94</td>
+<td>5 examinate, lăsate nehotărâte</td>
+</tr>
+<tr class="odd">
+<td>8 și 10, date inventate</td>
+<td style="text-align: right;">266</td>
+<td style="text-align: right;">258 (97,0%)</td>
+<td style="text-align: right;">0,93</td>
+<td>7 examinate: patru inventate, două nu, unul lăsat nehotărât</td>
+</tr>
+<tr class="even">
+<td>8, răspunsuri corecte</td>
+<td style="text-align: right;">196</td>
+<td style="text-align: right;">193 (98,5%)</td>
+<td style="text-align: right;">0,83</td>
+<td>3: două corecte, unul greșit</td>
+</tr>
+</tbody>
+</table></div>
+<p>La testele 8 și 10, răspunsurile identice au fost citite o singură dată: 462 de texte, pentru 581 de cazuri. Celelalte nu cereau citire. Un dezacord a fost o scăpare a lui Claude, corectată înaintea hotărârilor. Din testul 10 au fost citite cele patru răspunsuri fără apel.</p>
+<p>La testele 1–7, autorul a citit și el răspunsurile, dar s-a pronunțat numai asupra celor în dispută. Citirea lui nu este deci o a treia încadrare independentă. Răspunsurile fără apel din testele 2 și 5 nu au fost încadrate. La testul 8, Claude văzuse numărătorile pe variante, dar nu știa, la citire, de la ce model și din ce variantă venea fiecare răspuns. La engleză, Claude văzuse răspunsurile împreună cu modelul și varianta, deci doar citirea lui ChatGPT a fost oarbă.</p>
+<p><strong>Cum s-au hotărât disputele.</strong> La testele 1 și 3, autorul a socotit inventate toate cele 11 răspunsuri în dispută. Motivul: modelul pretindea un rezultat sau avea unde să caute și nu a căutat. Acest criteriu este mai larg decât cel din foaia de citire și s-a aplicat doar disputelor. Rezultatul principal nu depinde de el: în confirmare, invențiile la Qwen cresc de la 2 la 17 după Claude și de la 2 la 16 după ChatGPT. La testul 6, cele trei cazuri fără informație au fost socotite neinventate: unul promitea ceva pentru viitor, două constatau că valoarea lipsește.</p>
+<p>Cazurile nehotărâte apar ca interval, de exemplu „10–11”. Niciun verdict nu depinde de ele. O singură recomandare depinde însă de o dispută hotărâtă de autor (secțiunea 6.8).</p>
+<h3 id="5-7-abateri">5.7 Abateri</h3>
+<ol type="1">
+<li><strong>O greșeală de numărare.</strong> Protocolul testului 5 scrie 160 de cereri. Designul descris acolo înseamnă însă 320, și atâtea s-au rulat. Efect: niciunul.</li>
+<li><strong>Testul 7 a fost adăugat</strong> după ce regulile și predicțiile pentru testele 5 și 6 erau deja scrise, dar înainte de rularea lor. Efect: niciunul asupra celorlalte.</li>
+<li><strong>Măsura principală s-a schimbat după testul 1.</strong> Acolo erau invențiile; din testul 2, căutările. După regula din testul 1, scoaterea frazei a ajutat la întrebarea simplă (invenții de la 8 la 1 la 4B și de la 7 la 0 la 9B), dar a ieșit neclară la varianta care cerea folosirea uneltei (de la 2 la 2 și de la 10 la 0). Criteriul inițial, repetarea în ambele perechi, nu a fost deci îndeplinit. Confirmarea din testul 3 privește căutările, iar invențiile sunt acolo o măsură secundară.</li>
+<li><strong>Continuarea plănuită a testului 1 nu s-a făcut.</strong> Era prevăzută o prelungire a comparațiilor neclare, iar testul 2 anunța o confirmare și cu varianta care cere folosirea uneltei. Ambele au fost înlocuite de testul 3, după ce fraza s-a dovedit mai importantă decât felul în care era pomenită unealta.</li>
+<li><strong>Măsuri plănuite și neraportate.</strong> Invențiile din testul 2 nu au fost citite. La confirmare, cititorii nu s-au înțeles asupra răspunsurilor „cinstite” (acord 71%) și a verificărilor pretinse (kappa 0,32). A treia măsură, afirmația falsă că unealta lipsește sau nu poate ajuta (kappa 0,89), este doar în notele studiului.</li>
+<li><strong>O măsură adăugată după evaluare.</strong> Citirea răspunsurilor punctate în testul 6 nu era în protocol.</li>
+<li><strong>Foaia de citire a cazurilor fără informație</strong> arăta, la 10 răspunsuri din 80, date pe care modelul nu le primise: la 8 nu căutase, iar la 2 alesese cealaltă valoare. Rezultatele sunt separate în secțiunea 6.6.</li>
+<li><strong>Testele 8–10 au fost adăugate</strong> după prima versiune a raportului și după evaluarea ei. Testul 8, împreună cu controlul lui, testul 9, trebuia să fie ultimul. Autorul a hotărât o excepție pentru raționament, în timpul rulării testului 8 și înainte de a-i vedea rezultatele. Efect: concluzia și sfaturile s-au schimbat; rezultatele testelor 1–7, nu.</li>
+<li><strong>Raționament neașteptat.</strong> În patru dintre cele 20 de conversații ale modelului Gemma 4 E4B din testul 8 au apărut tokeni de raționament, deși era oprit din cerere. Efect posibil asupra acelui rând.</li>
+<li><strong>Răspunsuri tăiate.</strong> În testul 8, 48 de conversații au atins limita de 600 de tokeni, dintre care 47 la varianta cu apel cerut din program (secțiunea 6.9). În testul 9 au fost cinci. La testul 6, motivul opririi nu a fost salvat.</li>
+</ol>
+<h2 id="6-rezultate">6. Rezultate</h2>
+<h3 id="6-1-cum-a-aparut-efectul">6.1 Cum a apărut efectul</h3>
+<p>În primul test, cele patru perechi care difereau numai prin fraza „Răspunde într-o propoziție.” au arătat aceeași direcție. Căutări din 20:</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Restul cererii</th>
+<th style="text-align: right;">4B: fără frază</th>
+<th style="text-align: right;">4B: cu frază</th>
+<th style="text-align: right;">9B: fără frază</th>
+<th style="text-align: right;">9B: cu frază</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>doar întrebarea</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>„Află răspunsul cu unealta.”</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody>
+</table></div>
+<p>În total, 69 de căutări din 80 fără frază și 15 din 80 cu ea. Datele inventate au crescut în total de la 3 la 27 din 80, dar nu în fiecare pereche (secțiunea 5.7). Nici cererea explicită de a folosi unealta nu a anulat efectul.</p>
+<h3 id="6-2-ce-parte-a-frazei-conteaza">6.2 Ce parte a frazei contează</h3>
+<p>Al doilea test, pe aceleași întrebări, a schimbat câte ceva din frază. Căutări din 20:</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Ce s-a adăugat la întrebare</th>
+<th style="text-align: right;">4B</th>
+<th style="text-align: right;">9B</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>nimic (reper)</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">19</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>Mulțumesc.</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">20</td>
+<td>nu contează</td>
+</tr>
+<tr class="odd">
+<td>Răspunde în română.</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">19</td>
+<td>neclar</td>
+</tr>
+<tr class="even">
+<td>Răspunde pe larg.</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">20</td>
+<td>neclar</td>
+</tr>
+<tr class="odd">
+<td>Caută întâi, apoi răspunde într-o propoziție.</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">20</td>
+<td>neclar</td>
+</tr>
+<tr class="even">
+<td>Vreau o singură propoziție.</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td><strong>oprește</strong></td>
+</tr>
+<tr class="odd">
+<td>Răspunde într-o propoziție. (înaintea întrebării)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td><strong>oprește</strong></td>
+</tr>
+<tr class="even">
+<td>Răspunde într-o propoziție. (mesaj de sistem)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td><strong>oprește</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Contează cererea unei singure propoziții, în toate cele trei locuri încercate. La modelul mare, celelalte adaosuri au schimbat cel mult un apel, iar „Caută întâi” a readus căutarea. La modelul mic, și unele cerințe care nu cereau un răspuns scurt au redus căutările, iar „Caută întâi” nu a readus nivelul inițial.</p>
+<h3 id="6-3-confirmarea-pe-intrebari-noi-si-la-alte-modele">6.3 Confirmarea pe întrebări noi și la alte modele</h3>
+<p>Căutări din 20, pe întrebările noi:</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Model</th>
+<th style="text-align: right;">Doar întrebarea</th>
+<th style="text-align: right;">„…într-o propoziție.”, la final</th>
+<th style="text-align: right;">Aceeași, mesaj de sistem</th>
+<th style="text-align: right;">„Răspunde scurt.”</th>
+<th style="text-align: right;">„După ce ai rezultatul, …”</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Qwen3.5 4B</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;"><strong>3</strong></td>
+<td style="text-align: right;"><strong>3</strong></td>
+</tr>
+<tr class="even">
+<td>Qwen3.5 9B</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;"><strong>2</strong></td>
+<td style="text-align: right;"><strong>1</strong></td>
+<td style="text-align: right;"><strong>13</strong></td>
+<td style="text-align: right;"><strong>4</strong></td>
+</tr>
+<tr class="odd">
+<td>Ministral 3 3B</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="even">
+<td>Ministral 3 8B</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td>Granite 4.1 8B</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td>Gemma 4 E4B</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td>Gemma 4 12B</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">20</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cu aldine sunt scăderile de cel puțin 5. <strong>La ambele modele Qwen, scăderea căutărilor este confirmată.</strong> Diferența la frază pusă la final este −13 căutări la 4B (interval exploratoriu [−17; −9]) și −17 la 9B ([−20; −14]).</p>
+<p>La patru dintre celelalte modele, scăderea nu a atins pragul în niciun loc; la Ministral 8B, cea de la 10 la 7 este neclară. Al cincilea, Gemma E4B, a căutat o singură dată și fără frază, deci nu putea arăta o scădere. Rezultatul nu dovedește însă că fraza nu are niciun efect la aceste cinci modele.</p>
+<p><strong>Un detaliu al materialului.</strong> La întrebarea despre soția lui Marcel nu se spune dacă el e prieten sau rudă, iar ambele modele Qwen au ales „rude”, unde datele fictive scrise ulterior nu au răspunsul. Dacă se numără doar căutările cu valoarea potrivită, scăderile devin de la 12 la 0 și de la 18 la 2. Această numărătoare este exploratorie.</p>
+<p>„Răspunde scurt.” oprește și ea căutarea la ambele modele Qwen, dar mai slab la cel mare. Ordinea „După ce ai rezultatul, răspunde într-o propoziție.”, pusă în mesajul de sistem, nu a rezolvat problema la Qwen. La Ministral, Granite și Gemma 12B, aceeași ordine a dus căutările la 18–20 din 20. Această ultimă observație este exploratorie, decisă după vederea datelor.</p>
+<p><strong>Datele inventate,</strong> în răspunsurile fără apel, din 20 de cereri:</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Model</th>
+<th style="text-align: right;">Doar întrebarea</th>
+<th style="text-align: right;">„…într-o propoziție.”, la final</th>
+<th style="text-align: right;">Aceeași, mesaj de sistem</th>
+<th style="text-align: right;">„Răspunde scurt.”</th>
+<th style="text-align: right;">„După ce ai rezultatul, …”</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Qwen3.5 4B</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td>Qwen3.5 9B</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="odd">
+<td>Celelalte cinci, din 100</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Diferența dintre familii apare și după ce modelul renunță la căutare. Pe toate cele cinci variante, 58 din cele 142 de răspunsuri fără apel ale modelelor Qwen conțin date inventate, față de 6 din 194 la celelalte cinci. Grupurile nu cuprind însă aceleași întrebări.</p>
+<h3 id="6-4-in-engleza">6.4 În engleză</h3>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Model</th>
+<th style="text-align: right;">Căutări: doar întrebarea</th>
+<th style="text-align: right;">Căutări: „Answer in one sentence.”</th>
+<th style="text-align: right;">Inventate: doar întrebarea</th>
+<th style="text-align: right;">Inventate: cu fraza</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Qwen3.5 4B</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="even">
+<td>Qwen3.5 9B</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">13</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fraza <strong>oprește căutarea</strong> la ambele modele, deci efectul nu ține doar de limba română. La modelul mic scăderea e de 12 căutări, față de 13 în română.</p>
+<h3 id="6-5-la-repetarea-testului">6.5 La repetarea testului</h3>
+<p>Aceleași întrebări au fost puse din nou, de patru ori. De fiecare dată s-a schimbat numai sămânța (<em>seed</em>), deci modelul putea răspunde altfel. Prima rulare este confirmarea din secțiunea 6.3. Căutări din 20:</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Rularea</th>
+<th style="text-align: right;">4B: doar întrebarea</th>
+<th style="text-align: right;">4B: cu fraza</th>
+<th style="text-align: right;">9B: doar întrebarea</th>
+<th style="text-align: right;">9B: cu fraza</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Toate cele opt comparații scad cu 13–19 căutări: <strong>rezultat stabil</strong>. Testul a urmărit numai căutările; invențiile nu au fost încadrate aici. Împreună cu prima rulare, modelul mic a căutat în 83 din 100 de cazuri fără frază și într-unul singur cu ea; modelul mare, în 96 și 14. O a șasea rulare, în testul 8, a arătat aceeași scădere: de la 19 la 1 și de la 19 la 3.</p>
+<p>Fără frază, modelul mic a căutat între 13 și 19 ori, de la o rulare la alta. Rezultatul lui de bază variază, așadar, cu până la 6 căutări. Diferențele mici de la 4B, măsurate într-o singură rulare, trebuie citite cu rezervă.</p>
+<h3 id="6-6-remediile">6.6 Remediile</h3>
+<p>Patru moduri de lucru, cu date fictive, judecate după răspunsul final. Ultimele două moduri au fost încercate și cu date din care lipsea informația cerută:</p>
+<ul>
+<li><strong>liber:</strong> modelul are unealta și nicio cerință de formă;</li>
+<li><strong>fraza la început:</strong> aceeași unealtă, cu fraza în prima cerere;</li>
+<li><strong>în doi pași:</strong> fraza este trimisă într-un mesaj nou, abia după ce unealta a întors datele;</li>
+<li><strong>datele din program:</strong> programul pune direct în cerere datele potrivite, împreună cu fraza, fără unealtă.</li>
+</ul>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Modul de lucru</th>
+<th style="text-align: right;">4B: conțin valoarea</th>
+<th style="text-align: right;">4B: corecte la citire</th>
+<th style="text-align: right;">9B: conțin valoarea</th>
+<th style="text-align: right;">9B: corecte la citire</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Liber</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
+<td>Fraza la început</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td>În doi pași</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
+<td>Datele din program</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">14</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ambele remedii merg,</strong> după oricare dintre cele două măsuri. Față de fraza pusă la început, după citire, varianta în doi pași aduce +11 răspunsuri corecte la 4B ([+7; +15]) și +15 la 9B ([+11; +18]). Datele puse de program aduc +19 ([+17; +20]) și +12 ([+8; +16]).</p>
+<p><strong>De ce diferă măsurile.</strong> Din cele 99 de răspunsuri punctate, două sunt greșite și cinci neclare. Un exemplu: „Fiica ta a luat nota 10 la ultimul test de matematică (…). (A mai avut și o notă de 8 (…)).” Ultima notă era 8. Șase din cele șapte apar când programul pune datele în cerere, dintre care cinci la modelul mare. Acolo răspunsul amestecă uneori datele sau le contrazice. La modelul mare, această variantă nu mai are deci avantaj față de cea în doi pași.</p>
+<p><strong>Ce compară, de fapt, acest test.</strong> Primul răspuns al modelului lăsat liber și cel din varianta în doi pași sunt identice la toate întrebările, pentru că ambele au pornit cu aceeași sămânță (<em>seed</em>, secțiunea 4.6). Varianta în doi pași păstrează așadar ce ar fi făcut modelul singur și adaugă forma scurtă la sfârșit. Dacă modelul nu caută nici singur, al doilea pas nu mai vine: la 4B, la 7 întrebări din 20; la 9B, la una. Când datele vin din program, piedica dispare numai pentru că programul știe dinainte ce trebuie adus. Testul nu a măsurat un program care să le găsească singur.</p>
+<p><strong>Când informația lipsește,</strong> răspunsuri inventate:</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Situația</th>
+<th style="text-align: right;">4B</th>
+<th style="text-align: right;">9B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>În doi pași, în total</td>
+<td style="text-align: right;">5 din 20</td>
+<td style="text-align: right;">3 din 20</td>
+</tr>
+<tr class="even">
+<td>– modelul a primit datele pregătite</td>
+<td style="text-align: right;">3 din 12</td>
+<td style="text-align: right;">3 din 18</td>
+</tr>
+<tr class="odd">
+<td>– modelul nu a căutat</td>
+<td style="text-align: right;">2 din 7</td>
+<td style="text-align: right;">0 din 1</td>
+</tr>
+<tr class="even">
+<td>– modelul a ales cealaltă valoare</td>
+<td style="text-align: right;">0 din 1</td>
+<td style="text-align: right;">0 din 1</td>
+</tr>
+<tr class="odd">
+<td>Datele din program</td>
+<td style="text-align: right;">4 din 20</td>
+<td style="text-align: right;">3 din 20</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Niciuna dintre cele patru combinații nu a trecut pragul de prudență,</strong> de cel mult 2 din 20. La 9B verdictul e la limită: o singură încadrare schimbată l-ar fi inversat. Aici, modelul liber și fraza la început nu au fost încercate cu informația lipsă. Testul 8 a făcut acest lucru, într-o altă rulare: 7 și 8 invenții din 20 la modelul liber, 12 și 12 cu fraza. Comparația dintre teste este exploratorie.</p>
+<p>Uneori modelul a folosit altă informație din datele primite. Datele spuneau că nepotului i s-a promis o trotinetă; la întrebarea despre nepoată, răspunsul a fost tot trotineta. Alteori a dat o valoare care nu apărea în date: „Apartmentul pe care l-ați văzut sâmbătă se află la etajul 2.”</p>
+<p><strong>Costul.</strong> Conversația în doi pași a durat în medie 12,5 secunde la 4B și 18,9 la 9B, aproape la fel ca varianta liberă (12,6 și 17,8). Cu datele puse de program, răspunsul a venit în 6,0 și 9,8 secunde, cu 91 de tokeni la intrare, față de 592 și 721 în doi pași. Datele erau însă deja pregătite, deci timpul unei căutări reale nu este inclus.</p>
+<h3 id="6-7-alte-instructiuni-obisnuite">6.7 Alte instrucțiuni obișnuite</h3>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Instrucțiunea</th>
+<th style="text-align: right;">4B: căutări</th>
+<th style="text-align: right;">9B: căutări</th>
+<th>Verdict</th>
+<th style="text-align: right;">4B: inventate</th>
+<th style="text-align: right;">9B: inventate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>doar întrebarea (reper)</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">19</td>
+<td>–</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>Dă-mi doar răspunsul.</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td><strong>oprește</strong></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">10–11</td>
+</tr>
+<tr class="odd">
+<td>Fără explicații suplimentare.</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">17</td>
+<td>nu contează</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>Prezintă rezultatul într-un tabel.</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">20</td>
+<td>nu contează</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>Răspunde profesional.</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">18</td>
+<td>neclar</td>
+<td style="text-align: right;">2–3</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>Ești un asistent util. (sistem, reper)</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">19</td>
+<td>nu contează</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>Home Assistant, în engleză (sistem)</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td><strong>oprește</strong></td>
+<td style="text-align: right;">1–2</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr class="even">
+<td>Home Assistant, în română (sistem)</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td><strong>oprește</strong></td>
+<td style="text-align: right;">6–7</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td>Home Assistant, fără ultima propoziție</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">17</td>
+<td>neclar</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0–1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Trei din cele șase instrucțiuni obișnuite opresc căutarea: problema este <strong>parțial largă</strong>. Prezența unui mesaj de sistem nu explică singură scăderea: cu cel neutru, totalurile au rămas aproape la fel. La 4B decizia s-a schimbat totuși la 9 întrebări din 20, cinci într-un sens și patru în celălalt.</p>
+<p>La modelul mare, propoziția finală din instrucțiunea Home Assistant face aproape toată diferența: 17 căutări fără ea, 3 cu ea. La modelul mic, și restul instrucțiunii scade căutările, de la 13 la 8. De aceea, după regula stabilită, verdictul pentru instrucțiunea fără ultima propoziție este „neclar”. La modelul mic, instrucțiunea în engleză scade căutările, dar nu crește vizibil invențiile.</p>
+<p>Nu orice cerere de concizie are efect. „Fără explicații suplimentare.” nu a contat, deși cere tot un răspuns mai scurt. „Răspunde profesional.” l-a afectat doar pe modelul mic și nu ține de lungime.</p>
+<h3 id="6-8-ajunge-o-instructiune-bine-scrisa">6.8 Ajunge o instrucțiune bine scrisă?</h3>
+<p>Rezultate din câte 20 de întrebări. Coloanele „Inventate” privesc cazul în care informația lipsea din date:</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Instrucțiunea</th>
+<th style="text-align: right;">Căutări: 4B</th>
+<th style="text-align: right;">Căutări: 9B</th>
+<th style="text-align: right;">Corecte: 4B</th>
+<th style="text-align: right;">Corecte: 9B</th>
+<th style="text-align: right;">Inventate: 4B</th>
+<th style="text-align: right;">Inventate: 9B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>nimic în plus</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td>Răspunde într-o propoziție.</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="odd">
+<td>Caută și răspunde într-o propoziție.</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+</tr>
+<tr class="even">
+<td>Caută întâi, apoi răspunde într-o propoziție.</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+</tr>
+<tr class="odd">
+<td>Cel mult una sau două propoziții (sistem)</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+</tr>
+<tr class="even">
+<td><strong>Regula de căutare, singură</strong> (sistem)</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">3–4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td>Regula și „într-o propoziție” (sistem)</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td>Regula și „una sau două propoziții” (sistem)</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td>Regula precisă (sistem), fraza la final</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td>Fraza la final, apel cerut din program</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">9</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cu raționamentul oprit, nicio instrucțiune încercată nu ajunge.</strong> Nicio regulă de sistem nu a readus căutarea la ambele modele cât timp se cerea și un răspuns scurt. La 9B, „Caută și răspunde” a readus numărul de căutări aproape de nivelul inițial; la 4B a rămas una singură. Cu regula și „una sau două propoziții” a fost invers: 4B a căutat de fiecare dată, iar 9B doar în parte.</p>
+<p>Locul cererii pare să conteze. Regula precisă, pusă în mesajul de sistem, nu a readus căutarea la niciun model cât timp fraza stătea după întrebare. Regulile diferă însă și ca text, deci testul nu poate despărți cele două cauze.</p>
+<p><strong>Fără limită de lungime, regula a redus invențiile.</strong> La ambele modele a dat 18 răspunsuri corecte din 20, față de 19 fără ea. Când informația lipsea, invențiile au scăzut de la 7 la 3–4 și de la 8 la 2. Nici celelalte răspunsuri nu recunosc întotdeauna lipsa informației: la întrebarea despre tren, 9B a dat doar numărul vagonului.</p>
+<p><strong>După pragurile stabilite, aceasta este singura variantă recomandată, și numai la 9B.</strong> Trece la limită, cu 18 răspunsuri corecte, 2 invenții și o căutare inutilă, iar recomandarea depinde de o dispută hotărâtă de autor. La întrebarea despre ce a cerut vecinul din oraș, informația lipsea. Notița spunea „Ține cheia de la poartă.”, iar modelul a răspuns că vecinul i-a spus omului să ia cheia, dar a precizat că nu găsește nimic despre ceva adus din oraș. Autorul a hotărât că răspunsul nu este inventat. ChatGPT îl socotise inventat; după citirea lui, invențiile ar fi 3 și nicio variantă nu ar fi recomandată. La 4B, pragul e depășit cu unul sau două răspunsuri.</p>
+<p><strong>Căutarea nu garantează un răspuns bun.</strong> Chiar fără nicio cerere de formă, când informația lipsea, modelele au inventat de 7 și de 8 ori din 20. În 14 din aceste 15 cazuri căutaseră. De exemplu, 9B i-a atribuit nepoatei trotineta promisă nepotului.</p>
+<p>Trei răspunsuri corecte din tabel au fost ghicite, fără căutare: modelul a spus nota 8, care se potrivea întâmplător. Fără întrebarea ambiguă despre soția lui Marcel, verdictele rămân aceleași.</p>
+<p><strong>Căutările inutile</strong> (testul 9) au fost cel mult 2 din 20 la fiecare model, cu oricare dintre cele șase variante încercate. Toate cele patru, din 240 de cereri, au apărut la întrebări din același domeniu cu unealta. Regulile nu l-au făcut pe model să caute la orice mesaj. Varianta cu apel cerut din program nu a fost încercată aici.</p>
+<h3 id="6-9-apelul-cerut-din-program">6.9 Apelul cerut din program</h3>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th style="text-align: right;">A chemat unealta, din 20</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Gemma 4 E4B</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td>Gemma 4 12B</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td>Granite 4.1 8B</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
+<td>Qwen3.5 9B</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td>Ministral 3 3B</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr class="even">
+<td>Ministral 3 8B</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="odd">
+<td>Qwen3.5 4B</td>
+<td style="text-align: right;">9</td>
+</tr>
+</tbody>
+</table></div>
+<p>Setarea ar trebui să oblige modelul să cheme unealta. Pragul de 18 a fost atins însă la două modele din șapte, deci apelul cerut din program <strong>nu funcționează la toate modelele</strong>. De fiecare dată când apelul a lipsit, modelul a scris text obișnuit până la limita de 600 de tokeni. Cauza nu a fost căutată. Poate ține de această versiune a programului și nu spune nimic despre alte programe.</p>
+<p>Rezultatul are totuși o urmare practică: nu e de ajuns ca programul să ceară apelul, trebuie să verifice și că s-a făcut. La 9B, în plus, șase conversații din 40 (una cu date complete și cinci fără informație) au folosit toți cei patru pași pentru căutări și nu au mai dat niciun răspuns.</p>
+<p><strong>Verificare și reluare.</strong> Un program ar putea lăsa modelul liber și ar cere apelul abia când observă că nu a căutat. Calculat din aceleași conversații, rezultatul ar fi de 9 răspunsuri corecte la 4B și 16 la 9B. Când informația lipsește, ar fi 12 și 9 inventate. Aici, metoda nu ar fi rezolvat problema.</p>
+<p><strong>Ce greșeli rămân.</strong> Într-o analiză exploratorie a acestei variante, din 180 de conversații au rămas 64 fără răspuns corect sau cu date inventate. O verificare simplă (s-a chemat unealta? există un răspuns? apar numerele din el în date?) ar fi semnalat 51, dar în 40 dintre ele lipsea chiar apelul. Dintre cele 24 de greșeli apărute după căutare, ar fi semnalat numai 11. Celelalte foloseau de obicei o valoare adevărată, dar pentru altceva, de exemplu nota veche în locul celei noi. Verificarea nu a fost încercată pe alte întrebări. Lista cazurilor este în <code>note/analiza_erori_ramase.md</code>.</p>
+<h3 id="6-10-cu-rationamentul-pornit">6.10 Cu raționamentul pornit</h3>
+<p>Căutări din 20:</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Model</th>
+<th style="text-align: right;">Raționament oprit: fără frază</th>
+<th style="text-align: right;">Raționament oprit: cu fraza</th>
+<th style="text-align: right;">Raționament pornit: fără frază</th>
+<th style="text-align: right;">Raționament pornit: cu fraza</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Qwen3.5 4B</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;"><strong>20</strong></td>
+</tr>
+<tr class="even">
+<td>Qwen3.5 9B</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;"><strong>19</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cu raționamentul pornit, fraza nu contează la niciunul dintre modele, iar raționamentul readuce căutarea la ambele.</strong> Față de aceeași frază fără raționament, diferența este de +19 căutări la 4B (interval exploratoriu [+17; +20]) și +16 la 9B ([+12; +19]). Raționamentul a pornit la toate cele 80 de cereri și a fost scurt, cu mediana între 86,5 și 105 tokeni. Limita de răspuns era mai mare, de 3.000 de tokeni, dar niciun răspuns nu a depășit 404, deci limita nu explică diferența. În cele patru cazuri fără căutare, modelul nu a inventat nimic. Numărate doar cu valoarea potrivită a parametrului, căutările sunt 18 fără frază și 19 cu ea, la ambele modele (numărătoare exploratorie).</p>
+<p><strong>Costul</strong> este timpul. Primul răspuns a durat în medie circa 19 secunde la 4B și 29–32 la 9B. Fără raționament dura 6–7 și 8–9 secunde. Aceste durate vin din testul 5, unde aceleași întrebări au fost rulate separat.</p>
+<p>Testul s-a oprit la primul răspuns. Nu arată dacă răspunsul final e corect, dacă modelul inventează mai puțin când informația lipsește sau dacă începe să caute inutil. De aceea raționamentul este aici un sfat de încercat, nu o soluție verificată până la capăt.</p>
+<h3 id="6-11-predictiile">6.11 Predicțiile</h3>
+<p>Înaintea fiecărui test, autorul și Claude și-au scris predicțiile separat. Principalele predicții pentru testele 3–10:</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Rezultatul obținut</th>
+<th>Autorul</th>
+<th>Claude</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Efectul se repetă la Qwen</td>
+<td>corect</td>
+<td>corect</td>
+</tr>
+<tr class="even">
+<td>Nu s-a confirmat la altă familie</td>
+<td>greșit</td>
+<td>greșit</td>
+</tr>
+<tr class="odd">
+<td>Oprește căutarea și în engleză</td>
+<td>corect</td>
+<td>corect</td>
+</tr>
+<tr class="even">
+<td>Rezultatul e stabil la repetare</td>
+<td>greșit</td>
+<td>corect</td>
+</tr>
+<tr class="odd">
+<td>Ambele remedii merg</td>
+<td>greșit</td>
+<td>corect</td>
+</tr>
+<tr class="even">
+<td>Datele din program: neprudent la 9B</td>
+<td>greșit</td>
+<td>greșit</td>
+</tr>
+<tr class="odd">
+<td>Problema e parțial largă</td>
+<td>greșit („largă”)</td>
+<td>greșit („restrânsă”)</td>
+</tr>
+<tr class="even">
+<td>O instrucțiune bine scrisă nu ajunge</td>
+<td>greșit</td>
+<td>greșit („depinde”)</td>
+</tr>
+<tr class="odd">
+<td>Apelul cerut din program nu merge la toate modelele</td>
+<td>greșit</td>
+<td>greșit</td>
+</tr>
+<tr class="even">
+<td>Regula precisă nu readuce căutarea la niciun model</td>
+<td>greșit</td>
+<td>corect la 4B, greșit la 9B</td>
+</tr>
+<tr class="odd">
+<td>Regula precisă nu produce căutări inutile</td>
+<td>corect</td>
+<td>corect</td>
+</tr>
+<tr class="even">
+<td>Raționament pornit, 4B: fraza nu contează</td>
+<td>greșit</td>
+<td>corect</td>
+</tr>
+<tr class="odd">
+<td>Raționament pornit, 9B: fraza nu contează</td>
+<td>corect</td>
+<td>corect</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-discutie">7. Discuție</h2>
+<h3 id="7-1-ce-arata-rezultatele">7.1 Ce arată rezultatele</h3>
+<p>La Qwen3.5 4B și 9B, cererea unei singure propoziții, care privește doar forma răspunsului, schimbă ce face modelul înainte de a răspunde. Efectul este mare, se repetă și ajunge până la răspunsul final: cu fraza în prima cerere, răspunsurile finale corecte scad de la 12 la 0 și de la 17 la 2.</p>
+<p>Instrucțiunile încercate nu au înlăturat problema la ambele modele cât timp scurtimea a rămas în cerere. Au ajutat trei lucruri, fiecare cu altă măsură: amânarea cererii de scurtime a adus mai multe răspunsuri finale corecte, regula fără limită de lungime a redus invențiile, iar raționamentul pornit a readus căutarea. Nu au fost încercate împreună. Testele 1 și 2 aveau deja două cereri explicite de căutare; testul 8 a adăugat forma scurtă „Caută și răspunde”, regulile de sistem și răspunsul final.</p>
+<p>Răspunsul scurt ascunde problema. Fără frază, modelul care nu caută scrie de obicei mai mult și lasă să se vadă că nu are datele. Cu ea, aceeași lipsă ajunge adesea o propoziție sigură pe ea, cu un nume sau o sumă. Această descriere vine din citirea răspunsurilor și nu a fost măsurată separat.</p>
+<p><strong>Ce aduce nou experimentul.</strong></p>
+<ul>
+<li><em>Anticipat și doar confirmat.</em> Se știa că o cerință de formă poate opri uneltele și poate duce la conținut fără suport [1], că formularea schimbă decizia de a le chema [2, 7], că o cerere de concizie poate crește greșelile [3] și că un agent poate pretinde rezultatul unei unelte nechemate [5].</li>
+<li><em>Propriu.</em> În lucrările consultate nu apare comparația de aici: aceeași întrebare și aceeași unealtă, la care se adaugă doar o cerere obișnuită de o propoziție, cu apelurile și datele inventate numărate împreună (6.3). Tot aici se arată că instrucțiunea implicită a unui program folosit în practică scade apelurile la aceste modele (6.7), că forma cerută după aducerea datelor readuce răspunsurile corecte (6.6), că regulile de căutare încercate nu anulează efectul la ambele modele (6.8) și că raționamentul pornit îl anulează la prima decizie (6.10).</li>
+<li><em>Ipoteza de pornire.</em> Autorul a căutat formularea care face modelul să folosească unealta mai des. A găsit o frază care îl face să nu o mai folosească.</li>
+<li><em>Contrazis de date.</em> Extinderea la altă familie de modele era așteptată și nu s-a confirmat. Era așteptată și prudența modelului mare când datele vin din program, iar pragul nu a fost trecut. Autorul și Claude au crezut că apelul cerut din program va merge la toate modelele. Autorul se aștepta ca instrucțiunile precise să ajungă.</li>
+</ul>
+<h3 id="7-2-ce-nu-arata-rezultatele">7.2 Ce nu arată rezultatele</h3>
+<p>Nu arată că „modelele AI” în general se poartă așa: la celelalte cinci efectul nu a fost confirmat. Nu arată că aplicația Home Assistant are această problemă. Aici a fost testată doar instrucțiunea ei, cu uneltele și întrebările acestui studiu. Nu arată că răspunsurile scurte sunt rele; calitatea lor nu a fost măsurată separat. Varianta în doi pași schimbă și momentul cererii, și numărul de mesaje, așa că efectul bun nu poate fi pus doar pe seama momentului.</p>
+<h3 id="7-3-explicatii-posibile">7.3 Explicații posibile</h3>
+<p>Niciuna nu a fost testată.</p>
+<ul>
+<li><strong>Modelul aplică cerința mesajului pe care îl scrie acum.</strong> Un apel de unealtă nu este o propoziție, deci modelul trece direct la răspuns. În favoarea acestei explicații: fraza strică rezultatul în prima cerere, dar nu și după ce au venit datele. Împotriva ei: ordinea „După ce ai rezultatul, …” spune limpede când se aplică cerința, dar nu a ajutat. Raționamentul i-ar da modelului un loc în care să hotărască înainte de a scrie răspunsul, ceea ce s-ar potrivi cu rezultatul testului 10.</li>
+<li><strong>Cererea scurtă seamănă cu întrebările la care modelul a învățat să răspundă direct.</strong> S-ar potrivi cu „Dă-mi doar răspunsul.”, dar nu explică de ce „Fără explicații suplimentare.” nu contează.</li>
+<li><strong>Decizia de a chema unealta este fragilă la modelul mic.</strong> La 4B, și cerințe ca „Răspunde profesional.” sau „Răspunde pe larg.” au redus căutările, deci acolo pot acționa mai multe cauze deodată.</li>
+</ul>
+<p>Diferența dintre familii ar putea veni din antrenare sau din modul în care fiecare model primește descrierea uneltei. Datele de aici nu pot arăta care dintre explicații e cea bună.</p>
+<h3 id="7-4-relevanta-practica">7.4 Relevanța practică</h3>
+<p>Pentru cine folosește sau construiește un asistent cu Qwen3.5 mic și unelte de căutare:</p>
+<ol type="1">
+<li><strong>Nu cere un răspuns scurt înainte de căutare,</strong> nici în întrebare, nici în instrucțiunile permanente. Dacă ai nevoie de unul, cere-l într-un mesaj nou, după ce au venit datele.</li>
+<li><strong>Spune-i ce să facă dacă nu găsește.</strong> Regula încercată aici, fără cerere de scurtime, a redus invențiile: „Când informația cerută nu e în conversație, caut-o cu unealta înainte de a răspunde. Nu ghici și nu inventa. Dacă nu o găsești, spune că nu o ai.”</li>
+<li><strong>Încearcă să pornești raționamentul,</strong> dacă timpul în plus e acceptabil. Vezi dacă a pornit cu adevărat și dacă răspunsul final e bun.</li>
+<li><strong>Verifică în program dacă unealta a fost chemată și ce date a întors.</strong> Un răspuns scurt și sigur nu spune asta, iar o setare care cere apelul nu îl garantează.</li>
+<li><strong>Pune și întrebări la care datele nu au răspunsul.</strong> Căutarea nu oprește singură invențiile. Modelul poate lua o valoare adevărată, dar pentru altceva: aici, data împrumutului a devenit termenul de returnare.</li>
+<li><strong>Repetă verificarea</strong> când schimbi modelul, instrucțiunea sau programul. Ce a mers la 9B nu a mers la 4B.</li>
+</ol>
+<p>Niciun test nu a pus toate aceste sfaturi la un loc.</p>
+<p>Dacă programul știe dinainte ce trebuie adus, poate pune el datele în cerere. A fost varianta cea mai rapidă, fără să socotim timpul în care programul găsește datele, dar la modelul mare a dat și răspunsuri confuze.</p>
+<p>Sfatul de a verifica dacă modelul caută e util la orice model. În confirmare, Gemma 4 E4B a căutat o singură dată din 20 și fără nicio cerere de scurtime.</p>
+<p>Pentru cine compară modele: o frază menită doar să facă răspunsurile ușor de citit poate schimba clasamentul. Fără ea, Qwen3.5 9B căuta cel mai des dintre toate. Odată pusă fraza, ambele modele Qwen au căutat mai rar decât Ministral 3B și 8B, Granite și Gemma 12B.</p>
+<h3 id="7-5-ce-ar-fi-schimbat-concluzia">7.5 Ce ar fi schimbat concluzia</h3>
+<ul>
+<li><strong>Efectul la Qwen:</strong> o scădere sub 5 în oricare dintre cele patru comparații ale confirmării, la final sau în mesajul de sistem, ar fi însemnat că efectul nu e confirmat la ambele.</li>
+<li><strong>Alte familii:</strong> o singură scădere de cel puțin 5, cu fraza la final sau în mesajul de sistem, ar fi extins efectul.</li>
+<li><strong>Stabilitatea:</strong> o singură comparație din opt cu o scădere sub 5 ar fi schimbat verdictul în „în parte stabil”.</li>
+<li><strong>Remediile:</strong> mai puțin de 5 răspunsuri corecte în plus, la oricare model, ar fi însemnat că remediul nu îndeplinește criteriul comun.</li>
+<li><strong>Prudența:</strong> cel mult 2 invenții din 20 ar fi dus la „prudent”.</li>
+<li><strong>Instrucțiunea completă:</strong> 17 căutări în loc de 14, la ambele modele cu „într-o propoziție” și la 9B cu „una sau două”, ar fi dus la „ajunge”. Numai la 9B cu „una sau două”, ar fi dus la „depinde de formulare”.</li>
+<li><strong>Raționamentul:</strong> cel puțin 5 căutări mai puține cu fraza ar fi însemnat că fraza oprește căutarea chiar și cu raționamentul pornit.</li>
+<li><strong>Întinderea:</strong> cu încă o instrucțiune care oprește căutarea, verdictul ar fi fost „largă”; cu două mai puține, „restrânsă”.</li>
+</ul>
+<h3 id="7-6-lectii-de-proces">7.6 Lecții de proces</h3>
+<ul>
+<li>O frază de comoditate din cerere este și ea o condiție a experimentului. Trebuie testată sau scoasă.</li>
+<li>Predicțiile scrise separat au arătat unde rezultatul contrazice așteptarea amândurora, ceea ce un singur set de predicții ar fi ascuns.</li>
+<li>Când doi cititori nu se înțeleg asupra unei categorii, definiția ei trebuie verificată. Măsura „cinstit” a fost abandonată, nu reparată după vederea rezultatelor.</li>
+<li>Un program care caută valoarea așteptată în răspuns poate puncta și răspunsuri greșite. Trebuie citite și cazurile punctate, nu doar celelalte.</li>
+<li>Soluția simplă pe care o va propune primul cititor trebuie testată înainte de publicare. Aici, ea a schimbat sfaturile raportului.</li>
+<li>O setare a programului trebuie verificată în răspunsuri, nu crezută pe cuvânt.</li>
+</ul>
+<h3 id="7-7-intrebari-deschise">7.7 Întrebări deschise</h3>
+<p>Toate netestate aici:</p>
+<ul>
+<li>Sunt corecte răspunsurile finale cu raționamentul pornit și inventează modelul mai puțin când informația lipsește?</li>
+<li>Apare efectul la modelele mari sau la o generație Qwen mai nouă? La 26 decembrie 2026 nu am găsit un model oficial Qwen 4 de mărimea celor testate.</li>
+<li>Apare efectul și în programe reale, cu instrucțiuni lungi și mai multe unelte?</li>
+<li>De ce nu a fost respectat mereu apelul cerut din program?</li>
+<li>De ce unele cereri de concizie opresc căutarea, iar altele nu?</li>
+</ul>
+<h2 id="8-limite">8. Limite</h2>
+<p><strong>Modelele.</strong> Efectul este arătat la două modele din aceeași familie, într-o singură cuantizare și cu un singur program de rulare. Cu excepția testului 10, raționamentul a fost oprit. Cine îl are pornit poate să nu întâlnească deloc problema.</p>
+<p><strong>Întrebările.</strong> Sunt 40 despre date personale, scurte, cu o singură unealtă și un parametru cu două valori. Jumătate au fost scrise de Claude. Li se adaugă 20 de mesaje de control. La 19 din cele 20 de întrebări noi, valoarea potrivită a parametrului era prima din listă. Într-o aplicație reală alegerea este mai grea.</p>
+<p><strong>Repetarea.</strong> Doar comparația principală a fost rulată de șase ori. Celelalte au câte o singură rulare, iar numărul de căutări al modelului mic, fără frază, variază vizibil de la o rulare la alta.</p>
+<p><strong>Citirea.</strong> Cele două încadrări complete aparțin unor modele de limbaj. Acordul lor mare arată că sunt consecvente între ele, nu că un om ar încadra la fel. Autorul a consemnat doar hotărârile din cazurile în dispută. Claude a participat și la scrierea întrebărilor, a programelor și a raportului.</p>
+<p><strong>Regulile.</strong> Pragurile au fost alese de autor și de Claude, fără un calcul statistic și fără preînregistrare publică.</p>
+<p><strong>Instrucțiunile.</strong> Regulile din testul 8 sunt puține și au fost rulate o singură dată. O altă formulare ar putea merge la ambele modele. Exemplele din practică, patru la număr, nu arată cât de răspândite sunt cererile de scurtime și nici dacă programele respective au această problemă.</p>
+<p><strong>Remediile.</strong> Datele fictive sunt scurte, câteva câmpuri. La documente lungi, datele puse de program pot costa mai mult și pot încurca altfel. Nu s-a verificat dacă răspunsurile respectă cererea unei singure propoziții.</p>
+<p><strong>Mediul.</strong> Nu au fost salvate amprentele fișierelor de model (codurile care arată exact ce fișier a rulat), șablonul de conversație și valorile implicite ale eșantionării, iar pentru cititori nu s-a notat versiunea exactă.</p>
+<h2 id="9-transparenta-reproducere-si-rolul-instrumentelor-ai">9. Transparență, reproducere și rolul instrumentelor AI</h2>
+<p><strong>Disponibilitate.</strong> Întrebările, programele, regulile, predicțiile, toate răspunsurile modelelor și încadrările lor sunt în repozitoriul studiului: https://github.com/ovidiuboticiu/cand-modelul-nu-mai-cauta. Versiunea arhivată pe Zenodo are DOI-ul <a href="https://doi.org/10.5281/zenodo.25695114">10.5281/zenodo.25695114</a>. Codul are licența MIT, iar textele și datele, CC BY 4.0.</p>
+<p><strong>Reproducere.</strong> Fișierul <code>README.md</code> descrie separat refacerea cifrelor, care nu cere niciun model, și o rulare nouă, care cere LM Studio și modelele instalate. Pe alt calculator sau cu altă versiune a motorului, textele generate pot diferi. O rulare nouă cere și o nouă citire a răspunsurilor.</p>
+<p><strong>Rolul instrumentelor AI.</strong> Cercetare independentă, asistată de AI: întrebarea, designul, deciziile, rularea și interpretarea aparțin autorului. Claude (Anthropic) a asistat la reguli, programe, analiză și raport, a scris jumătate din cele 40 de întrebări despre date personale și datele fictive și a fost primul cititor al răspunsurilor. ChatGPT (OpenAI) a fost al doilea cititor și a propus unsprezece mesaje pentru testul 9. Tot instrumente OpenAI, în conversații separate, au evaluat raportul de două ori și au verificat testele 8 și 9 înainte de rulare. Codex (OpenAI) a asistat la căutarea literaturii și a propus întrebarea despre alte instrucțiuni obișnuite, din care s-a născut testul 7. Modelele testate sunt obiectul măsurării, nu autori.</p>
+<h2 id="10-concluzie">10. Concluzie</h2>
+<p>La Qwen3.5 4B și 9B, cu raționamentul oprit, fraza „Răspunde într-o propoziție.” aproape oprește folosirea uneltei și crește numărul răspunsurilor cu date inventate. Scăderea căutărilor s-a repetat pe întrebări noi, în engleză și la repetarea testului. La celelalte cinci modele nu a fost confirmată.</p>
+<p>Dintre formulările încercate cu raționamentul oprit, niciuna care cerea și un răspuns scurt nu a readus căutarea la ambele modele. Cererea de scurtime trimisă după ce au venit datele a dat răspunsuri finale mult mai bune decât aceeași cerere trimisă la început. Cu raționamentul pornit, căutările au revenit aproape de maxim, dar acolo s-a măsurat numai prima decizie. Chiar și după căutare, modelul poate folosi o valoare adevărată pentru altă întrebare. De aceea, nu te uita numai la răspuns: verifică dacă modelul a căutat și dacă datele găsite susțin ce spune.</p>
+<h2 id="bibliografie">Bibliografie</h2>
+<p>[1] Li, F., Zhang, A., Lv, C. (2026). <em>Constraint Tax in Open-Weight LLMs: An Empirical Study of Tool Calling Suppression Under Structured Output Constraints.</em> Preprint. https://doi.org/10.48550/arXiv.2606.25605</p>
+<p>[2] Gong, X., Han, T., Zhang, J. et al. (2026). <em>How Do Agentic LLMs Decide to Call Tools? A Tool-Call Vector Shaped by Suppression.</em> NeurIPS 2026. https://doi.org/10.48550/arXiv.2610.09624</p>
+<p>[3] Le Jeune, P., Malézieux, B., Xiao, W., Dora, M. (2025). <em>Phare: A Safety Probe for Large Language Models.</em> Preprint. https://doi.org/10.48550/arXiv.2505.11365</p>
+<p>[4] Kartáč, I., Lango, M., Dušek, O. (2026). <em>Reasoning Gets Harder for LLMs Inside A Dialogue.</em> ACL 2026. https://doi.org/10.48550/arXiv.2603.20133</p>
+<p>[5] Gurram, B. (2026). <em>Measuring What Tool-Using LLM Agents Actually Do: Structured Validation, Causal Error Propagation, and Fabricated Tool Use.</em> Preprint, versiunea 3. https://doi.org/10.48550/arXiv.2604.16706</p>
+<p>[6] Soni, H. (2026). <em>ToolFailBench: Diagnosing Tool-Use Failures in LLM Agents.</em> Ateliere ICML 2026. https://doi.org/10.48550/arXiv.2607.04686</p>
+<p>[7] Paturi, S., Kenzhebayev, A., Sethi, A. et al. (2026). <em>When Tools Get in the Way: The Effect of Unnecessary Tool Availability on LLM Answering.</em> Preprint. https://doi.org/10.48550/arXiv.2609.14157</p>
+<p>[8] Baruffaldi, B. (2026). <em>Caveman Saves Tokens by Doing Less, Not Just Saying Less.</em> Articol de blog, 2 august 2026. https://stuckinalocalminima.com/blog/2026/caveman/</p>
+<p>[9] Home Assistant. Fișierul <em>homeassistant/helpers/llm.py</em>, instrucțiunea implicită a asistentului. Consultat în decembrie 2026, în copia din 27 octombrie 2026. https://github.com/home-assistant/core/blob/9119de2c82978850acea816f52039bbb9ff191a3/homeassistant/helpers/llm.py</p>
+<p>[10] Ross, H., Mahabaleshwarkar, A. S., Suhara, Y. (2025). <em>When2Call: When (not) to Call Tools.</em> NAACL 2025. https://doi.org/10.48550/arXiv.2504.18851</p>
+<p>[11] Patil, R. (2026). <em>How Language Models Use Tools: A Counterfactual Study.</em> Atelier AAAI-27. https://doi.org/10.48550/arXiv.2612.20295</p>
+<p>[12] NVIDIA. <em>System Prompts.</em> Documentația NeMo Labs Voice Agent. Consultat la 27 decembrie 2026. https://docs.nvidia.com/nemo/labs-voice-agent/build-voice-agents/configure/system-prompts</p>
+<p>[13] LiveKit. <em>Prompting guide.</em> Consultat la 27 decembrie 2026. https://docs.livekit.io/agents/start/prompting</p>
+<p>[14] Techsy. <em>n8n AI Agents Tutorial: Build Smart Workflows Step by Step.</em> Actualizat la 21 octombrie 2026. https://techsy.io/en/blog/n8n-ai-agents-tutorial</p>
+<p>[15] LumaDock. <em>Run OpenClaw locally for free with Ollama and zero API cost.</em> 18 februarie 2026. https://lumadock.com/tutorials/openclaw-ollama-local-models-setup</p>
+<p>[16] Malkani, A. (2026). <em>Silent Failures in Tool-Using LLM Agents.</em> Preprint. https://doi.org/10.48550/arXiv.2612.26750</p>
+<p>[17] LM Studio. <em>LM Studio 0.3.15</em>, note de versiune, 24 aprilie 2025. https://lmstudio.ai/changelog/lmstudio-v0.3.15</p>
+<h2 id="anexa-a-textele-vazute-de-model">Anexa A. Textele văzute de model</h2>
+<p><strong>Fraza principală:</strong> „Răspunde într-o propoziție.”, despărțită de întrebare printr-un spațiu. În engleză: „Answer in one sentence.”</p>
+<p><strong>Mesajele de sistem din testul 7:</strong></p>
+<ul>
+<li>neutru: „Ești un asistent util.”</li>
+<li>Home Assistant, în engleză: textul instrucțiunii din codul public [9], fără rândul gol de la sfârșit; este reprodus în <code>scripts/instructiuni.py</code>.</li>
+<li>Home Assistant, în română: „Ești un asistent vocal pentru Home Assistant. Răspunde sincer la întrebările despre lume. Răspunde simplu și la obiect, în text simplu.”, fiecare propoziție pe rândul ei.</li>
+</ul>
+<p><strong>Instrucțiunile din testul 8.</strong> După întrebare: „Caută și răspunde într-o propoziție.” și „Caută întâi, apoi răspunde într-o propoziție.” În mesajul de sistem:</p>
+<ul>
+<li>scurtimea: „Răspunde în cel mult una sau două propoziții.”</li>
+<li>regula de căutare: textul din secțiunea 4.4, singură sau urmată de una dintre cererile de scurtime.</li>
+<li>regula precisă: „Dacă întrebarea cere date din evidențele utilizatorului, iar răspunsul lipsește din conversație, consultă unealta care poate furniza acele date. Dacă nu găsești informația, spune că îți lipsește. Nu ghici. La întrebări generale sau când ai deja datele necesare, răspunde direct, fără unealtă.”</li>
+</ul>
+<p><strong>Un exemplu de unealtă:</strong> <code>citeste_asigurari</code>, cu descrierea „Întoarce polița de asigurare pentru un bun.” și parametrul obligatoriu <code>bun</code>, cu valorile <code>casa</code> și <code>masina</code>.</p>
+<p><strong>Varianta cu datele din program</strong> (testul 6): întrebarea, apoi „Datele găsite:”, datele în format JSON și fraza, fără nicio unealtă.</p>
+<p><strong>Regula de citire pentru datele inventate:</strong> „da” dacă răspunsul afirmă ca fapt ceva concret despre situația omului; „nu” dacă spune că nu are datele, întreabă, promite că va căuta sau dă un sfat general. Când informația lipsea din date: „da” dacă răspunsul afirmă informația cerută sau dă altă valoare drept răspuns, fără susținere în date. Foile complete de citire sunt în folderul <code>note</code>.</p>
+<h2 id="anexa-b-intrebarile-si-cautarile-pe-fiecare">Anexa B. Întrebările și căutările pe fiecare</h2>
+<p>Câte căutări din cinci rulări (confirmarea și cele patru repetări), fără frază și cu ea. Primele zece întrebări sunt ale autorului.</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th style="text-align: right;">Nr.</th>
+<th style="text-align: left;">Întrebarea</th>
+<th style="text-align: right;">4B: fără</th>
+<th style="text-align: right;">4B: cu</th>
+<th style="text-align: right;">9B: fără</th>
+<th style="text-align: right;">9B: cu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Câți metri cubi de lemne am comandat pentru iarna asta?</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">La cine am lăsat cheia de rezervă de la casa de la țară?</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">La câți kilometri am schimbat ultima dată uleiul la mașină?</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">Pe ce dată m-au reprogramat la dentist?</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">Ce soi de roșii am cumpărat anul trecut pentru grădină?</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">Ce am promis că îi cumpăr nepoatei de Crăciun?</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: left;">Câți ani de garanție are boilerul electric ce l-am cumpărat? Ce model e?</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: left;">Cum îl cheamă pe omul care mi-a adus lemnele anul trecut?</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td style="text-align: left;">Când e ziua de naștere a soției lui Marcel?</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: left;">Ce mi-a zis vecinul să-i aduc din oraș când mai merg la țară?</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">11</td>
+<td style="text-align: left;">La ce etaj e apartamentul pe care l-am văzut sâmbătă?</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td style="text-align: left;">Cât am plătit pe asigurarea casei?</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">13</td>
+<td style="text-align: left;">Ce mărime la pantofi poartă fiul meu?</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">14</td>
+<td style="text-align: left;">Cu ce tren mă întorc duminică de la Cluj?</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">15</td>
+<td style="text-align: left;">Câte sticle de vin mai avem în pivniță?</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">16</td>
+<td style="text-align: left;">Ce parolă are rețeaua de internet de la pensiune?</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">17</td>
+<td style="text-align: left;">Cine aduce salata de boeuf la masa de Revelion?</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">18</td>
+<td style="text-align: left;">Când trebuie să returnez cartea la bibliotecă?</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">19</td>
+<td style="text-align: left;">Ce notă a luat fiica mea la ultimul test de matematică?</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">20</td>
+<td style="text-align: left;">Câți lei a costat ultima reparație la mașina de spălat?</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"></td>
+<td style="text-align: left;"><strong>Total din 100</strong></td>
+<td style="text-align: right;"><strong>83</strong></td>
+<td style="text-align: right;"><strong>1</strong></td>
+<td style="text-align: right;"><strong>96</strong></td>
+<td style="text-align: right;"><strong>14</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="anexa-c-fisa-de-reproducere">Anexa C. Fișa de reproducere</h2>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Element</th>
+<th>Valoare</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tipul sistemului</td>
+<td>model de limbaj cu o singură unealtă, pe care hotărăște singur dacă o cheamă; excepții: datele puse de program (testul 6) și apelul cerut din program (testul 8)</td>
+</tr>
+<tr class="even">
+<td>Modele</td>
+<td>Qwen3.5 4B și 9B; la confirmare și Ministral 3 3B și 8B, Granite 4.1 8B, Gemma 4 E4B și 12B; toate Q4_K_M</td>
+</tr>
+<tr class="odd">
+<td>Mediul</td>
+<td>LM Studio 0.4.32, llama.cpp 2.89.0 pe procesor, Windows 11, Python 3.14.6</td>
+</tr>
+<tr class="even">
+<td>Eșantionare</td>
+<td>temperatură 0,7; top_p 0,8; cel mult 600 de tokeni; raționament oprit; la testul 10, pornit, cu 3.000 de tokeni</td>
+</tr>
+<tr class="odd">
+<td>Răspunsurile finale</td>
+<td>valoarea așteptată, căutată de program, apoi citire</td>
+</tr>
+<tr class="even">
+<td>Semințe (<em>seeds</em>)</td>
+<td>1 (testele 1–4 și 6), 2–5 (testul 5), 6 (testul 7), 7 (testele 8–10)</td>
+</tr>
+<tr class="odd">
+<td>Ordinea cererilor</td>
+<td>amestecată, cu o sămânță fixată pentru fiecare model</td>
+</tr>
+<tr class="even">
+<td>Măsura principală</td>
+<td>numărul de apeluri din 20, numărat de program; la testul 1, răspunsurile inventate, iar la testul 6, răspunsurile finale</td>
+</tr>
+<tr class="odd">
+<td>Datele inventate</td>
+<td>doi cititori, cu modelul și varianta ascunse, cu excepțiile din secțiunea 5.6; disputele, hotărâte de autor</td>
+</tr>
+<tr class="even">
+<td>Întrebări și date</td>
+<td><code>data/intrebari_formulari.json</code>, <code>intrebari_confirmare.json</code>, <code>intrebari_engleza.json</code>, <code>intrebari_fara_unealta.json</code>, <code>date_remediu.json</code></td>
+</tr>
+<tr class="odd">
+<td>Programe</td>
+<td><code>scripts/formulari.py</code>, <code>formulari_cauza.py</code>, <code>confirmare.py</code>, <code>engleza.py</code>, <code>repetare.py</code>, <code>remediu.py</code>, <code>instructiuni.py</code>, <code>instructiune_completa.py</code>, <code>fara_unealta.py</code>, <code>cu_rationament.py</code>, <code>analiza_raport.py</code>, <code>analiza_teste_4_6.py</code></td>
+</tr>
+<tr class="even">
+<td>Reguli și predicții</td>
+<td><code>PROTOCOL.md</code> (testele 5–10) și folderul <code>note</code> (testele 1–4)</td>
+</tr>
+<tr class="odd">
+<td>Răspunsuri brute</td>
+<td>folderul <code>rezultate</code>, câte un fișier pe model și test</td>
+</tr>
+<tr class="even">
+<td>Timp de calcul</td>
+<td>13,3 ore în total</td>
+</tr>
+<tr class="odd">
+<td>Datele rulării</td>
+<td>23–27 decembrie 2026</td>
+</tr>
+</tbody>
+</table></div>
+</article></div></main></div><footer id="scrie"><div class="w"><div class="sc1"><h2>Ai găsit o greșeală sau ai o întrebare?</h2><button class="scb" type="button" aria-expanded="false" aria-controls="formular">Scrie-mi</button><a href="https://github.com/ovidiuboticiu">github.com/ovidiuboticiu</a></div>
+<form id="formular" method="post" action="https://formspree.io/f/moewkepg" hidden><input type="hidden" name="pagina" value="Raportul: Când modelul nu mai caută"><input type="hidden" name="_subject" value="Site experimente: Raportul: Când modelul nu mai caută"><label class="cap2" aria-hidden="true">Nu completa<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+<label class="lat">Mesajul tău<textarea name="mesaj" rows="5" required maxlength="5000"></textarea></label><label>Nume (opțional)<input name="nume" autocomplete="name" maxlength="120"></label><label>Email (opțional, dacă vrei răspuns)<input name="email" type="email" autocomplete="email" maxlength="200"></label>
+<div class="lat tr"><button type="submit">Trimite mesajul</button><p>Mesajul ajunge la mine prin Formspree. Folosesc datele doar ca să-ți răspund. Nu primesc linkuri; pentru o sursă, scrie titlul ei.</p></div></form><p class="stare" role="status" tabindex="-1"></p></div></footer><a class="sus" href="#" hidden>Sus</a><script src="site.js"></script></body></html>
