@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://ovidiuboticiu.github.io/sitemap.xml
+Sitemap: https://ovidiuboticiu.github.io/lexicon-ai/sitemap.xml
