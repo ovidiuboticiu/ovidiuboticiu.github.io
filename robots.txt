@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 Sitemap: https://ovidiuboticiu.github.io/sitemap.xml
 Sitemap: https://ovidiuboticiu.github.io/lexicon-ai/sitemap.xml
+Sitemap: https://ovidiuboticiu.github.io/ai-pas-cu-pas/sitemap.xml
+Sitemap: https://ovidiuboticiu.github.io/laboratorul-ai/sitemap.xml
