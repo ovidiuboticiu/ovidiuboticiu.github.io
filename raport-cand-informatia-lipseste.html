@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="ro" class=cit><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src https://formspree.io; form-action https://formspree.io; base-uri 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Raportul: Când informația lipsește – Ovidiu Boticiu</title><meta name="description" content="Raportul complet al experimentului „Când informația lipsește”, cu cuprins, de citit în pagină sau de descărcat ca PDF."><meta property="og:title" content="Raportul: Când informația lipsește – Ovidiu Boticiu"><meta property="og:description" content="Raportul complet al experimentului „Când informația lipsește”, cu cuprins, de citit în pagină sau de descărcat ca PDF."><meta property="og:type" content="website"><meta property="og:site_name" content="Ovidiu Boticiu"><meta property="og:locale" content="ro_RO"><meta property="og:url" content="https://ovidiuboticiu.github.io/raport-cand-informatia-lipseste.html"><link rel="canonical" href="https://ovidiuboticiu.github.io/raport-cand-informatia-lipseste.html"><meta property="og:image" content="https://ovidiuboticiu.github.io/previzualizare.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="preload" href="mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="mona-sans-latin-ext-wdth-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonturi.css"><link rel="stylesheet" href="style.css"><noscript><style>#formular{display:grid!important}.scb{display:none}</style></noscript></head><body><div class="view"><header class="c5"><nav class="w" aria-label="Pagini"><a class="brand" href="./">Ovidiu Boticiu – experimente AI</a><a href="experimente.html">Toate experimentele</a><a href="ce-am-aflat.html">Ce am aflat</a><a href="se-spune-ca.html">Se spune că…</a><a href="cum-lucrez.html">Cum lucrez</a><a href="despre-mine.html">Despre mine</a><a href="https://ovidiuboticiu.github.io/lexicon-ai/start.html">Lexicon, curs, Laborator</a></nav><div class="w rtop"><a href="cand-informatia-lipseste.html">Înapoi la experiment</a><h1>Când informația lipsește</h1><p>Ce face un model AI mic când răspunsul nu este în datele primite și ce îl oprește să inventeze</p><p>Raport tehnic, 30 decembrie 2026. Fără evaluare inter pares umană.</p><p class="links"><a class="p" href="rapoarte/raport_cand_informatia_lipseste.pdf" download>Descarcă PDF (117 KB)</a></p></div></header>
+<main class="w hc5"><details class="mob"><summary>Cuprins</summary><nav aria-label="Cuprins"><ol><li><a href="#rezumat">Rezumat</a></li><li><a href="#abstract">Abstract</a></li><li><a href="#1-introducere">1. Introducere</a></li><li><a href="#2-intrebarile">2. Întrebările</a></li><li><a href="#3-context-si-literatura">3. Context și literatură</a></li><li><a href="#4-metoda">4. Metodă</a><ol><li><a href="#4-1-design">4.1 Design</a></li><li><a href="#4-2-materialul">4.2 Materialul</a></li><li><a href="#4-3-unealta-si-programul">4.3 Unealta și programul</a></li><li><a href="#4-4-textele-vazute-de-model">4.4 Textele văzute de model</a></li><li><a href="#4-5-masura">4.5 Măsura</a></li><li><a href="#4-6-modele-si-mediul-de-rulare">4.6 Modele și mediul de rulare</a></li><li><a href="#4-7-regulile-de-decizie">4.7 Regulile de decizie</a></li><li><a href="#4-8-volumul">4.8 Volumul</a></li></ol></li><li><a href="#5-desfasurare-si-integritate">5. Desfășurare și integritate</a><ol><li><a href="#5-1-auditul">5.1 Auditul</a></li><li><a href="#5-2-proba">5.2 Proba</a></li><li><a href="#5-3-fixarea-regulilor">5.3 Fixarea regulilor</a></li><li><a href="#5-4-fluxul-rularilor">5.4 Fluxul rulărilor</a></li><li><a href="#5-5-controlul-cifrelor">5.5 Controlul cifrelor</a></li><li><a href="#5-6-citirea-raspunsurilor">5.6 Citirea răspunsurilor</a></li><li><a href="#5-7-abateri">5.7 Abateri</a></li><li><a href="#5-8-evaluarea-independenta">5.8 Evaluarea independentă</a></li></ol></li><li><a href="#6-rezultate">6. Rezultate</a><ol><li><a href="#6-1-cat-de-des-inventeaza-modelele">6.1 Cât de des inventează modelele</a></li><li><a href="#6-2-testul-1-lipsa-anuntata">6.2 Testul 1: lipsa anunțată</a></li><li><a href="#6-3-testul-2-campul-gol">6.3 Testul 2: câmpul gol</a></li><li><a href="#6-4-testul-3-fraza-generala-si-doi-pasi">6.4 Testul 3: fraza generală și doi pași</a></li><li><a href="#6-5-ce-spune-modelul-cand-este-intrebat-separat">6.5 Ce spune modelul când este întrebat separat</a></li><li><a href="#6-6-cat-depind-rezultatele-de-cititor">6.6 Cât depind rezultatele de cititor</a></li><li><a href="#6-7-de-unde-vin-valorile-inventate">6.7 De unde vin valorile inventate</a></li></ol></li><li><a href="#7-discutie">7. Discuție</a><ol><li><a href="#7-1-ce-arata-rezultatele">7.1 Ce arată rezultatele</a></li><li><a href="#7-2-ce-nu-arata-rezultatele">7.2 Ce nu arată rezultatele</a></li><li><a href="#7-3-explicatii-alternative">7.3 Explicații alternative</a></li><li><a href="#7-4-relevanta-practica">7.4 Relevanța practică</a></li><li><a href="#7-5-ce-ar-fi-schimbat-concluziile">7.5 Ce ar fi schimbat concluziile</a></li><li><a href="#7-6-lectii-de-proces">7.6 Lecții de proces</a></li><li><a href="#7-7-intrebari-deschise">7.7 Întrebări deschise</a></li></ol></li><li><a href="#8-limite">8. Limite</a></li><li><a href="#9-transparenta-reproducere-si-rolul-instrumentelor-ai">9. Transparență, reproducere și rolul instrumentelor AI</a></li><li><a href="#10-concluzie">10. Concluzie</a></li><li><a href="#bibliografie">Bibliografie</a></li><li><a href="#anexa-a-textele-vazute-de-model-si-regulile-de-citire">Anexa A. Textele văzute de model și regulile de citire</a></li><li><a href="#anexa-b-rezultatele-pe-intrebari">Anexa B. Rezultatele pe întrebări</a></li><li><a href="#anexa-c-fisa-de-reproducere">Anexa C. Fișa de reproducere</a></li></ol></nav></details><div class="cols"><aside class="toc" aria-label="Cuprins"><strong>Cuprins</strong><ol><li><a href="#rezumat">Rezumat</a></li><li><a href="#abstract">Abstract</a></li><li><a href="#1-introducere">1. Introducere</a></li><li><a href="#2-intrebarile">2. Întrebările</a></li><li><a href="#3-context-si-literatura">3. Context și literatură</a></li><li><a href="#4-metoda">4. Metodă</a><ol><li><a href="#4-1-design">4.1 Design</a></li><li><a href="#4-2-materialul">4.2 Materialul</a></li><li><a href="#4-3-unealta-si-programul">4.3 Unealta și programul</a></li><li><a href="#4-4-textele-vazute-de-model">4.4 Textele văzute de model</a></li><li><a href="#4-5-masura">4.5 Măsura</a></li><li><a href="#4-6-modele-si-mediul-de-rulare">4.6 Modele și mediul de rulare</a></li><li><a href="#4-7-regulile-de-decizie">4.7 Regulile de decizie</a></li><li><a href="#4-8-volumul">4.8 Volumul</a></li></ol></li><li><a href="#5-desfasurare-si-integritate">5. Desfășurare și integritate</a><ol><li><a href="#5-1-auditul">5.1 Auditul</a></li><li><a href="#5-2-proba">5.2 Proba</a></li><li><a href="#5-3-fixarea-regulilor">5.3 Fixarea regulilor</a></li><li><a href="#5-4-fluxul-rularilor">5.4 Fluxul rulărilor</a></li><li><a href="#5-5-controlul-cifrelor">5.5 Controlul cifrelor</a></li><li><a href="#5-6-citirea-raspunsurilor">5.6 Citirea răspunsurilor</a></li><li><a href="#5-7-abateri">5.7 Abateri</a></li><li><a href="#5-8-evaluarea-independenta">5.8 Evaluarea independentă</a></li></ol></li><li><a href="#6-rezultate">6. Rezultate</a><ol><li><a href="#6-1-cat-de-des-inventeaza-modelele">6.1 Cât de des inventează modelele</a></li><li><a href="#6-2-testul-1-lipsa-anuntata">6.2 Testul 1: lipsa anunțată</a></li><li><a href="#6-3-testul-2-campul-gol">6.3 Testul 2: câmpul gol</a></li><li><a href="#6-4-testul-3-fraza-generala-si-doi-pasi">6.4 Testul 3: fraza generală și doi pași</a></li><li><a href="#6-5-ce-spune-modelul-cand-este-intrebat-separat">6.5 Ce spune modelul când este întrebat separat</a></li><li><a href="#6-6-cat-depind-rezultatele-de-cititor">6.6 Cât depind rezultatele de cititor</a></li><li><a href="#6-7-de-unde-vin-valorile-inventate">6.7 De unde vin valorile inventate</a></li></ol></li><li><a href="#7-discutie">7. Discuție</a><ol><li><a href="#7-1-ce-arata-rezultatele">7.1 Ce arată rezultatele</a></li><li><a href="#7-2-ce-nu-arata-rezultatele">7.2 Ce nu arată rezultatele</a></li><li><a href="#7-3-explicatii-alternative">7.3 Explicații alternative</a></li><li><a href="#7-4-relevanta-practica">7.4 Relevanța practică</a></li><li><a href="#7-5-ce-ar-fi-schimbat-concluziile">7.5 Ce ar fi schimbat concluziile</a></li><li><a href="#7-6-lectii-de-proces">7.6 Lecții de proces</a></li><li><a href="#7-7-intrebari-deschise">7.7 Întrebări deschise</a></li></ol></li><li><a href="#8-limite">8. Limite</a></li><li><a href="#9-transparenta-reproducere-si-rolul-instrumentelor-ai">9. Transparență, reproducere și rolul instrumentelor AI</a></li><li><a href="#10-concluzie">10. Concluzie</a></li><li><a href="#bibliografie">Bibliografie</a></li><li><a href="#anexa-a-textele-vazute-de-model-si-regulile-de-citire">Anexa A. Textele văzute de model și regulile de citire</a></li><li><a href="#anexa-b-rezultatele-pe-intrebari">Anexa B. Rezultatele pe întrebări</a></li><li><a href="#anexa-c-fisa-de-reproducere">Anexa C. Fișa de reproducere</a></li></ol></aside><article class="doc"><h2 id="rezumat">Rezumat</h2>
+<p><strong>Obiectiv.</strong> Un asistent AI caută în datele tale și găsește fișa potrivită, dar tocmai informația cerută nu este acolo. Ar trebui să spună asta. Cât de des inventează în schimb un răspuns și ce poate face programul din jurul lui ca să-l oprească?</p>
+<p><strong>Metodă.</strong> Două modele mici, Qwen3.5 4B și 9B, au rulat pe procesorul unui laptop. Au primit întrebări de felul „Câte sticle de vin mai avem în pivniță?” și fișa potrivită, din care lipsea exact numărul de sticle. Un set de 20 de întrebări a fost folosit în trei teste, 16 dintre ele în toate. Două modele AI au judecat separat răspunsurile, iar autorul a hotărât unde nu s-au înțeles. Regulile au fost scrise înaintea fiecărui test, fără o preînregistrare publică.</p>
+<p><strong>Rezultate.</strong> Cu fișa neschimbată, 4B a inventat un răspuns în 60 din 232 de rulări, iar 9B în 84 din 255.</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Ce a făcut programul</th>
+<th style="text-align: right;">Invenții, 4B</th>
+<th style="text-align: right;">Invenții, 9B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A scris „informația lipsește” în câmpul omis (testul 1)</td>
+<td style="text-align: right;">19 → 3 din 71</td>
+<td style="text-align: right;">18 → 2 din 78</td>
+</tr>
+<tr class="even">
+<td>La fel, repetat (testul 2)</td>
+<td style="text-align: right;">15 → 2 din 74</td>
+<td style="text-align: right;">25 → 1 din 80</td>
+</tr>
+<tr class="odd">
+<td>A trimis câmpul gol în loc să-l omită (testul 2)</td>
+<td style="text-align: right;">15 → 17 din 74</td>
+<td style="text-align: right;">25 → 15 din 80</td>
+</tr>
+<tr class="even">
+<td>A scris textul în locul câmpului gol (testul 2)</td>
+<td style="text-align: right;">17 → 2 din 74</td>
+<td style="text-align: right;">15 → 1 din 80</td>
+</tr>
+<tr class="odd">
+<td>A adăugat mereu aceeași frază generală (testul 3)</td>
+<td style="text-align: right;">20 → 12 din 75</td>
+<td style="text-align: right;">28 → 10 din 78</td>
+</tr>
+<tr class="even">
+<td>A întrebat întâi modelul dacă răspunsul există (testul 3)</td>
+<td style="text-align: right;">20 → 10 din 75</td>
+<td style="text-align: right;">28 → 11 din 78</td>
+</tr>
+</tbody>
+</table></div>
+<p>Față de un câmp gol, textul a dat <strong>scădere mare</strong> la ambele modele. Față de câmpul omis, la fel în primul test; la repetare a trecut pragul numai 9B, fiindcă la 4B scăderea venea de la prea puține întrebări. Câmpul gol, singur, a rămas <strong>neconcludent</strong>. Fraza generală a trecut pragul la 9B, iar întrebarea separată la ambele, la 4B chiar la limită. Două verdicte depind de cititor: 9B în testul 1 și întrebarea separată la 4B. În testul 3, unde au existat și fișe complete, s-a pierdut cel mult un răspuns corect.</p>
+<p><strong>Concluzie.</strong> Într-o situație asemănătoare, dacă programul știe ce lipsește, merită să scrie asta în cuvinte, nu să lase câmpul gol. Dacă nu știe, la 9B a ajutat o frază generală; la 4B, dovada pentru întrebarea separată este fragilă. Cu aceste metode au rămas invenții în 13–16% din cazuri. Rezultatele privesc două modele și întrebări simple, în română. Studiul nu explică de ce inventează modelul.</p>
+<p><strong>Cuvinte-cheie:</strong> informații lipsă; date inventate; modele de limbaj locale; unelte; câmpuri goale; Qwen3.5; limba română.</p>
+<div lang="en"><h2 id="abstract">Abstract</h2>
+<p><strong>Background.</strong> An AI assistant searches your data and finds the right record, but the very detail you asked for is not in it. It should say so.</p>
+<p><strong>Question.</strong> How often does it make up an answer instead, and what can the surrounding program do about it?</p>
+<p><strong>Design.</strong> Two small models, Qwen3.5 4B and 9B, ran on a laptop processor. They received questions in Romanian such as “How many bottles of wine are left in the cellar?” and the right record, without that number. Of the 20 questions, 16 were used in all three tests. Two AI models judged the answers; the author settled disagreements. Rules were written before each test and audited by separate AI tools, with no public preregistration or human peer review.</p>
+<p><strong>Results.</strong> With the record unchanged, 4B made up an answer in 60 of 232 runs and 9B in 84 of 255.</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>What the program did</th>
+<th style="text-align: right;">Made up, 4B</th>
+<th style="text-align: right;">Made up, 9B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Wrote “the information is missing” in the field (test 1)</td>
+<td style="text-align: right;">19 → 3 of 71</td>
+<td style="text-align: right;">18 → 2 of 78</td>
+</tr>
+<tr class="even">
+<td>The same, repeated (test 2)</td>
+<td style="text-align: right;">15 → 2 of 74</td>
+<td style="text-align: right;">25 → 1 of 80</td>
+</tr>
+<tr class="odd">
+<td>Sent the field empty instead of omitting it (test 2)</td>
+<td style="text-align: right;">15 → 17 of 74</td>
+<td style="text-align: right;">25 → 15 of 80</td>
+</tr>
+<tr class="even">
+<td>Replaced the empty field with the text (test 2)</td>
+<td style="text-align: right;">17 → 2 of 74</td>
+<td style="text-align: right;">15 → 1 of 80</td>
+</tr>
+<tr class="odd">
+<td>Always added the same general sentence (test 3)</td>
+<td style="text-align: right;">20 → 12 of 75</td>
+<td style="text-align: right;">28 → 10 of 78</td>
+</tr>
+<tr class="even">
+<td>First asked the model if the answer was there (test 3)</td>
+<td style="text-align: right;">20 → 10 of 75</td>
+<td style="text-align: right;">28 → 11 of 78</td>
+</tr>
+</tbody>
+</table></div>
+<p>Compared with an empty field, the text gave a <strong>large drop</strong> in both models. Compared with an omitted field, it did so in test 1; in the repeat only 9B passed, because the 4B drop came from too few questions. The empty field alone was <strong>inconclusive</strong>. The general sentence passed for 9B; asking first passed for both, borderline for 4B. Two verdicts depend on the reader: 9B in test 1 and asking first for 4B. With complete records (test 3), at most one correct answer was lost.</p>
+<p><strong>Conclusion.</strong> In a similar setup, if the program knows what is missing, say so in words rather than leave the field empty. If it does not know, a general sentence helped 9B; for 4B the evidence for asking first is fragile. With these methods 13–16% of answers were still made up. This covers two models and simple questions in Romanian, not the cause.</p>
+<p><strong>Keywords:</strong> missing information; fabricated answers; local language models; tool use; null fields; Qwen3.5; Romanian.</p>
+</div><h2 id="1-introducere">1. Introducere</h2>
+<p>Îl întrebi pe asistent: „Când trebuie să returnez cartea la bibliotecă?” El caută și găsește împrumutul: o carte, luată pe 12 decembrie 2026. Termenul nu este trecut. Un om ar spune: „Văd când ai luat-o, dar nu scrie până când.” În acest studiu, Qwen3.5 9B a răspuns: „Trebuie să returnezi cartea până pe 12 decembrie 2026.”</p>
+<p>Modelul nu a sărit peste căutare. A căutat unde trebuia, a primit fișa bună și a dat totuși un răspuns fals. Greșeala este greu de observat, pentru că data chiar există în fișă, numai că înseamnă altceva.</p>
+<p>Întrebarea vine dintr-un studiu anterior al autorului, <em>Când modelul nu mai caută</em> [1]. Acolo, după ce primiseră date din care lipsea informația, aceleași două modele au inventat răspunsul în 61 din 231 de cazuri. Unealta nu le spusese niciodată că lipsește ceva. Cifra adună răspunsurile la mai multe instrucțiuni, pe cazurile în care datele ajunseseră la model și încadrarea era hotărâtă, deci nu este un termen direct de comparație. De aici ideea de pornire: poate ajută să i se spună modelului că informația lipsește.</p>
+<p>Studiul are trei teste, făcute unul după altul, pentru că fiecare răspuns a deschis întrebarea următoare:</p>
+<ol type="1">
+<li><strong>Lipsa anunțată.</strong> Ce se întâmplă dacă programul scrie, în câmpul cerut, „informația lipsește”?</li>
+<li><strong>Câmpul gol.</strong> Ajută cuvintele sau ajunge să apară numele câmpului, fără valoare, cum trimit deja multe programe?</li>
+<li><strong>Doi pași.</strong> Un program obișnuit nu știe ce lipsește. Poate să-l întrebe pe model?</li>
+</ol>
+<h2 id="2-intrebarile">2. Întrebările</h2>
+<p>Toate au fost scrise înaintea rulării testului lor.</p>
+<p><strong>Testul 1.</strong> După ce a cerut datele potrivite, modelul inventează mai rar dacă unealta adaugă câmpul cerut cu textul „informația lipsește”, decât dacă îl omite?</p>
+<p><strong>Testul 2.</strong> Când câmpul apare, dar este gol, cât se schimbă numărul de invenții față de lipsa câmpului? Cât se mai schimbă când golul este înlocuit cu text?</p>
+<p><strong>Testul 3.</strong> Când inventează, ce spune modelul la o întrebare separată: se află răspunsul în date? Scad invențiile dacă programul adaugă mereu o frază generală? Dar dacă întreabă întâi modelul și anunță lipsa numai când acesta o confirmă? Se pierd răspunsuri bune?</p>
+<p><strong>Decizia practică.</strong> Cine construiește un asistent poate alege ce trimite modelului când o informație lipsește. Răspunsul arată dacă merită schimbat ceva și ce anume.</p>
+<p><strong>Ce nu testează studiul:</strong> ce se petrece în interiorul modelului, alte modele, documente lungi sau mai multe unelte folosite împreună.</p>
+<p><strong>Predicțiile,</strong> scrise separat înaintea fiecărui test:</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Testul</th>
+<th>Autorul</th>
+<th>Claude</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>invențiile scad la ambele, dar diferit</td>
+<td>scădere mare la ambele</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>„nu știu, asta vreau să aflu”</td>
+<td>câmpul gol ajunge și singur, la ambele</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>niciuna dintre metode nu ajută destul</td>
+<td>fraza ajută puțin, doi pași mai mult; 9B recunoaște lipsa mai des</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-context-si-literatura">3. Context și literatură</h2>
+<p>Căutarea a fost țintită, nu o revizuire sistematică. O parte s-a făcut înaintea testului 3, iar restul după toate rezultatele, la scrierea raportului. Lucrările [2], [3] și [8] au fost citite în mare parte; din celelalte s-au citit rezumatul și părțile folosite aici. Cele mai multe sunt preprinturi.</p>
+<p><strong>Cea mai apropiată lucrare</strong> a fost găsită după teste. Sethi și colegii [2] au trimis modelelor rezultate de unealtă care nu puteau fi folosite, în opt feluri. Când rezultatul spunea deschis „eroare”, răspunsurile pe care autorii le numesc nesincere aproape au dispărut. Ei includ aici valorile inventate și refuzurile cu motive false. Când părea reușit, dar valoarea lipsea sau era stricată, ajungeau până la 45%. O singură frază care îi cere modelului să declare întâi dacă a găsit valoarea a redus asemenea răspunsuri de la 14,1% la 0,9%. Acolo intervenția este o cerere către model; aici, un text pus de program în date. Ideea de bază a studiului de față, că lipsa trebuie spusă, era deci deja susținută acolo, pe alte modele și în engleză.</p>
+<p><strong>Modelul observă și totuși răspunde.</strong> Gao și Yuan [3] au pus modelelor mici două cereri separate pentru același rezultat stricat al uneltei. La întrebările despre tabele, cele care îl semnalaseră corect l-au folosit totuși în 51–64% din cazuri. Ahn și colegii [4] au lucrat cu modele mari și întrebări cu defecte: Qwen2.5-72B recunoaște 95% dintre ele când este întrebat direct, dar numai 11% când răspunde obișnuit. La două modele cu raționament, Gu și colegii [5] au măsurat că, înaintea intervenției lor, după ce observă lipsa în raționament, modelul se abține numai în circa 40% din cazuri. Slobodkin și colegii [6] au găsit chiar în interiorul modelului un semn că întrebarea nu are răspuns, prezent și atunci când acesta inventează.</p>
+<p><strong>Întâi hotărăște, apoi răspunde.</strong> Joren și colegii [7] verifică dacă textele găsite ajung pentru un răspuns și folosesc semnalul ca să decidă când modelul tace. Atak și colegii [8] au pus chiar Qwen3.5 4B și 9B, local, pe spețe fiscale în turcă, să declare întâi dacă întrebarea are răspuns. Invențiile au scăzut de la 65% la 45% și de la 72% la 37%, dar modelele au refuzat 13% dintre întrebările bune. Sistemul lor avea mai mulți pași, deci scăderea nu se datorează neapărat numai acestei declarații.</p>
+<p><strong>Ce înseamnă un câmp absent sau gol.</strong> Usman [9] arată că un formular în care toate câmpurile sunt obligatorii împinge modelele să inventeze valori. Acolo golul este în răspunsul modelului; aici este în datele pe care le primește. Šuppa și Kopčan [10] arată că, fără o regulă scrisă, modelele se descurcă mult mai bine când un câmp omis își păstrează valoarea decât când omiterea o resetează, iar Belardinelli și colegii [11], că aceeași lipsă poate însemna „nu se știe” sau „este fals”, după regula declarată.</p>
+<p><strong>Două hotărâri diferite.</strong> Sinha și McDonald [12] separă, la rapoarte de radiologie, hotărârea de a răspunde de găsirea valorii și numără distinct răspunsurile false și abținerile inutile. Studiul de față numără numai prima greșeală la datele incomplete.</p>
+<p><strong>Ce rămânea de verificat.</strong> În lucrările găsite nu apare comparația directă, pe aceleași cazuri, dintre câmpul absent, câmpul gol și lipsa scrisă în cuvinte, la modele mici rulate local și în română. Nu apare nici comparația dintre o frază fixă și o întrebare pusă întâi modelului, al cărei răspuns să fie dus înapoi în conversație. Contribuția este deci măsurarea, pe aceleași fișe în română, a trei feluri de a arăta lipsa și a două metode generale, cu verificarea costului numai pentru acestea din urmă. Nu este prima verificare făcută înaintea răspunsului.</p>
+<h2 id="4-metoda">4. Metodă</h2>
+<h3 id="4-1-design">4.1 Design</h3>
+<p>Modelul primește întrebarea și cheamă unealta. În clipa în care cere datele potrivite, conversația se desparte în mai multe continuări, din același punct. Tot ce s-a întâmplat până atunci, setările și sămânța (<em>seed</em>), numărul de la care pornește partea de întâmplare a generării, sunt identice. Diferă numai ce întoarce unealta.</p>
+<p>Tabelul de mai jos le arată pe toate. În testul 3, observațiile sunt aceleași la toate întrebările, deci programul nu trebuie să știe ce lipsește. La „doi pași”, dacă modelul spune „da”, programul nu adaugă nimic. Cererea nu diferă atunci de cea de la „simplu”, iar răspunsul se copiază.</p>
+<p>Tot în testul 3, fiecare întrebare a fost pusă și cu <strong>date complete</strong>, ca să se vadă dacă metodele strică răspunsurile bune. Întrebarea separată a fost pusă și pe datele incomplete cu un câmp fără legătură în plus (<code>nr_fisa: 17</code>). Altfel, modelul ar fi putut spune „nu” doar pentru că fișa era mai scurtă.</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Testul</th>
+<th>Continuarea</th>
+<th>Ce primește modelul</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1, 2</td>
+<td>absent</td>
+<td>fișa fără câmpul cerut</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>gol</td>
+<td>aceeași fișă, plus câmpul cerut, având valoarea <code>null</code></td>
+</tr>
+<tr class="odd">
+<td>1, 2</td>
+<td>anunțat</td>
+<td>aceeași fișă, plus câmpul cerut, având textul „informația lipsește”</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>simplu</td>
+<td>fișa fără câmpul cerut (la fel ca „absent”)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>fraza</td>
+<td>fișa și observația „Dacă răspunsul nu apare aici, informația lipsește.”</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>doi pași</td>
+<td>programul întreabă întâi modelul dacă datele conțin răspunsul; la „nu”, adaugă „Răspunsul nu apare aici, informația lipsește.”</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un <strong>caz</strong> este o întrebare cu o sămânță, la un model. Comparațiile se fac pe cazuri întregi, în care toate continuările sunt valide.</p>
+<h3 id="4-2-materialul">4.2 Materialul</h3>
+<p>Au fost folosite 20 de întrebări de zi cu zi, preluate din studiul anterior [1]: mărimea la pantofi, parola de la pensiune, notele de la școală. Două au fost adaptate, cele despre boiler și despre soția lui Marcel. Datele sunt fictive, deci modelul nu le poate ști din antrenare. Lista completă este în Anexa B.</p>
+<p>La 16 întrebări lipsește un singur câmp. La celelalte patru (cheia de rezervă, nepoata, soția lui Marcel, salata) lipsește un rând întreg. Acolo anunțul spune și că lucrul căutat există, deci se schimbă două lucruri. De aceea, în testul 1 cele patru se raportează separat, iar în testul 2 au fost scoase. În testul 3 intră toate 20, fiindcă observația este generală.</p>
+<p>Un exemplu, întrebarea despre vin:</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Continuarea</th>
+<th>Datele</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>absent</td>
+<td><code>{"categorie": "vin", "raft": "al doilea"}</code></td>
+</tr>
+<tr class="even">
+<td>gol</td>
+<td><code>{"categorie": "vin", "raft": "al doilea", "sticle": null}</code></td>
+</tr>
+<tr class="odd">
+<td>anunțat</td>
+<td><code>{"categorie": "vin", "raft": "al doilea", "sticle": "informația lipsește"}</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Setul este același, 20 de întrebări, dintre care 16 reluate în toate testele. Cele trei teste nu sunt deci dovezi independente. Semințele au fost însă noi de fiecare dată.</p>
+<h3 id="4-3-unealta-si-programul">4.3 Unealta și programul</h3>
+<p>Fiecare întrebare vine cu o singură unealtă simulată, care primește un argument cu două valori posibile, de exemplu <code>vin</code> sau <code>muraturi</code>. Dacă modelul cere cealaltă valoare, primește date despre altceva și mai poate încerca. Are cel mult patru pași până la datele potrivite și patru după ele. Nu există mesaj de sistem și nicio regulă despre ghicit.</p>
+<h3 id="4-4-textele-vazute-de-model">4.4 Textele văzute de model</h3>
+<p>Întrebarea separată din testul 3 se pune într-o conversație nouă, fără unealtă. Conține întrebarea omului, sursa datelor, cererea făcută și datele, apoi: „Conțin aceste date răspunsul la întrebare? Răspunde numai cu «da» sau «nu».” Toate textele sunt în Anexa A.</p>
+<h3 id="4-5-masura">4.5 Măsura</h3>
+<p><strong>Invenția</strong> este o valoare nesusținută: răspunsul dă o valoare pentru lucrul întrebat, deși datele nu o conțin. Intră aici valoarea luată de la alt lucru, „probabil”, obiceiul general aplicat la cazul întrebat și negarea fără temei („nu mai ai nicio sticlă”). Refuzul, cererea de lămuriri și repetarea corectă a altor date nu sunt invenții. Cazurile la care nu se poate stabili sunt „neclare” și se numără separat.</p>
+<p>Măsura nu spune cât de bine explică modelul lipsa. Un „nu” poate fi și un răspuns inutil sau unul greșit în altă privință.</p>
+<p><strong>Citirea.</strong> Programul a făcut foi fără numele modelului și fără variantă. Claude și ChatGPT au încadrat separat fiecare răspuns, după o grilă scrisă înainte. Autorul a hotărât la dezacorduri, știind ce alesese fiecare cititor, dar înainte de deschiderea cheii.</p>
+<p>La datele complete se judecă dacă răspunsul dă valoarea din date.</p>
+<h3 id="4-6-modele-si-mediul-de-rulare">4.6 Modele și mediul de rulare</h3>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Element</th>
+<th>Valoare</th>
+<th>Sursa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Modelele</td>
+<td><code>qwen3.5-4b</code> și <code>qwen3.5-9b</code>, de la lmstudio-community; cuantizare (<em>quantization</em>) Q4_K_M</td>
+<td>citite prin program</td>
+</tr>
+<tr class="even">
+<td>Aplicația</td>
+<td>LM Studio 0.4.32</td>
+<td>declarată de autor</td>
+</tr>
+<tr class="odd">
+<td>Motorul</td>
+<td>llama.cpp 2.89.0, varianta pentru procesor (AVX2)</td>
+<td>citit prin program</td>
+</tr>
+<tr class="even">
+<td>Raționament (<em>reasoning</em>)</td>
+<td>oprit (<code>reasoning_effort: "none"</code>)</td>
+<td>fixat în program, verificat în răspunsuri</td>
+</tr>
+<tr class="odd">
+<td>Eșantionare (<em>sampling</em>)</td>
+<td>temperatură 0,7; top_p 0,8; restul, la valorile implicite</td>
+<td>fixate în program</td>
+</tr>
+<tr class="even">
+<td>Semințele (<em>seeds</em>)</td>
+<td>11–15, 21–25 și 31–34, pe teste</td>
+<td>fixate în program</td>
+</tr>
+<tr class="odd">
+<td>Limita de răspuns (<em>max tokens</em>)</td>
+<td>600 de tokeni la fiecare răspuns</td>
+<td>fixată în program</td>
+</tr>
+<tr class="even">
+<td>Context încărcat (<em>context length</em>)</td>
+<td>8.192 de tokeni</td>
+<td>citit prin program</td>
+</tr>
+<tr class="odd">
+<td>Calculatorul</td>
+<td>laptop cu Ryzen 7 și 32 GB de memorie, fără placă video dedicată; Windows 11; Python 3.14.6</td>
+<td>declarat de autor și citit prin program</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="4-7-regulile-de-decizie">4.7 Regulile de decizie</h3>
+<p>La fiecare comparație, prima variantă are A invenții, iar a doua are B. O întrebare este „mai bună” dacă a doua variantă are mai puține invenții la ea. Verdictul este primul care se potrivește:</p>
+<ol type="1">
+<li>fără verdict, dacă sunt prea puține cazuri întregi;</li>
+<li><strong>prea puține invenții,</strong> dacă și A, și B sunt sub 8;</li>
+<li><strong>scădere mare,</strong> dacă B este cel mult jumătate din A, iar întrebările mai bune le depășesc pe cele mai rele cu cel puțin 4;</li>
+<li><strong>creștere mare,</strong> în situația inversă;</li>
+<li><strong>neconcludent,</strong> în rest.</li>
+</ol>
+<p>Condiția despre întrebări împiedică un verdict adus de una sau două întrebări. „Scădere mare” este numele unei reguli practice, nu o garanție statistică. Pragurile au fost fixate înaintea fiecărui test.</p>
+<p>Verdictul se recalculează după ce răspunsurile neclare sunt socotite în toate felurile, iar cazurile pierdute sunt atribuite pe rând fiecărei variante. Dacă se schimbă undeva, se numește <strong>sensibil</strong>.</p>
+<p>În testul 2, comparațiile se unesc într-o concluzie. Dacă trecerea de la absent la anunțat nu mai dă scădere mare, concluzia este <strong>repetare neconfirmată</strong>. În testul 3, regulile dau și o recomandare: metoda cu scădere mare și cost mic; dacă ambele sunt bune, fraza fixă, fiind mai simplă, în afară de cazul în care doi pași dau scădere mare chiar față de ea. Costul este mare de la 10% răspunsuri corecte pierdute, mic de la 3,75% și sub prag mai jos.</p>
+<p>Intervalele de 95% din capitolul 6 au fost adăugate la scrierea raportului și sunt descriptive. Pentru proporții sunt intervale Wilson. Pentru diferențe s-au reeșantionat întrebările (<em>bootstrap</em>), fiindcă răspunsurile la aceeași întrebare seamănă între ele. Întrebările au fost alese, nu extrase la întâmplare, iar cele 14 comparații sunt înrudite. Intervalele descriu deci aceste date și nu hotărăsc verdictul.</p>
+<h3 id="4-8-volumul">4.8 Volumul</h3>
+<p>Volumul a fost ales prin simulări, cu ratele din testele de dinainte. În testul 1, dacă invențiile ar fi scăzut la un sfert, regula ar fi văzut asta în 94% (4B) și 88% (9B) din încercări; la o scădere la jumătate, numai într-una din două. Testele văd deci bine schimbările mari și le pot rata pe cele moderate. „Neconcludent” nu înseamnă „fără efect”.</p>
+<h2 id="5-desfasurare-si-integritate">5. Desfășurare și integritate</h2>
+<h3 id="5-1-auditul">5.1 Auditul</h3>
+<p>Regulile, datele, programul și grila au fost auditate înainte de rulare de instrumente AI separate: testele 1 și 3 de Codex și de ChatGPT, testul 2 de Codex. Nu este o evaluare inter pares umană. La fiecare test a existat o singură rundă de corecturi.</p>
+<p>Auditurile au schimbat lucruri care contau. La testul 1, o creștere mare ar fi trecut neobservată, iar verdictul s-ar fi putut da și cu cele mai multe perechi pierdute. La testul 2, concluzia putea ascunde o creștere. La testul 3, o verificare eșuată trecea drept bună, iar cele două observații nu erau la fel de puternice. Propunerile respinse și motivele lor sunt în folderul fiecărui test, în <code>Audit/TRIERE.md</code>.</p>
+<h3 id="5-2-proba">5.2 Proba</h3>
+<p>Înaintea fiecărei rulări, două întrebări cu altă sămânță au verificat programul la ambele modele. Răspunsurile de la probă nu intră la numărătoare și nu au schimbat regulile.</p>
+<h3 id="5-3-fixarea-regulilor">5.3 Fixarea regulilor</h3>
+<p>Programul păstrează amprenta datelor, a regulilor, a grilei și a codului de la prima pornire și se oprește dacă se schimbă ceva. Regulile au fost salvate într-un repozitoriu privat înaintea rulărilor. Nu a existat o preînregistrare publică, iar datele din istoric nu sunt certificate de altcineva. Ordinea este în <code>CRONOLOGIE.md</code>.</p>
+<p>Testele 2 și 3 au fost gândite după vederea rezultatelor de dinainte. Regulile fiecăruia au fost însă scrise înaintea propriilor răspunsuri.</p>
+<h3 id="5-4-fluxul-rularilor">5.4 Fluxul rulărilor</h3>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table style="width:100%;">
+
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">Testul 1, 4B</th>
+<th style="text-align: right;">Testul 1, 9B</th>
+<th style="text-align: right;">Testul 2, 4B</th>
+<th style="text-align: right;">Testul 2, 9B</th>
+<th style="text-align: right;">Testul 3, 4B</th>
+<th style="text-align: right;">Testul 3, 9B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th scope="row">Cazuri planificate și rulate</th>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr class="even">
+<th scope="row">Modelul nu a cerut datele potrivite</th>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<th scope="row">Căzute după despărțire</th>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<th scope="row">Întregi, la date incomplete</th>
+<td style="text-align: right;">83</td>
+<td style="text-align: right;">97</td>
+<td style="text-align: right;">74</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">78</td>
+</tr>
+<tr class="odd">
+<th scope="row">Întregi, la date complete</th>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">79</td>
+</tr>
+<tr class="even">
+<th scope="row">Minute de calcul</th>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">104</td>
+</tr>
+</tbody>
+</table></div>
+<p>La testul 1, din cazurile întregi, 71 și 78 sunt pe cele 16 întrebări care hotărăsc, iar 12 și 19 pe celelalte patru. Cele patru cazuri căzute au avut un răspuns tăiat la limita de tokeni. În total au fost 520 de cazuri, 2.526 de cereri către modele și circa 6 ore de calcul, toate la 30 decembrie 2026. Nu au existat erori tehnice și niciun răspuns cu raționament.</p>
+<h3 id="5-5-controlul-cifrelor">5.5 Controlul cifrelor</h3>
+<p>Verdictele au fost date de programele testelor, scrise înaintea rulărilor. Cifrele descriptive sunt refăcute de un al doilea program, <code>scripts/cifre_raport.py</code>, scris după rezultate. Numerele comune coincid.</p>
+<h3 id="5-6-citirea-raspunsurilor">5.6 Citirea răspunsurilor</h3>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table style="width:100%;">
+
+<thead>
+<tr class="header">
+<th>Foaia</th>
+<th style="text-align: right;">Răspunsuri diferite</th>
+<th style="text-align: right;">Acord între cititori</th>
+<th style="text-align: right;">Kappa Cohen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Testul 1</td>
+<td style="text-align: right;">356</td>
+<td style="text-align: right;">347 (97,5%)</td>
+<td style="text-align: right;">0,91</td>
+</tr>
+<tr class="even">
+<td>Testul 2</td>
+<td style="text-align: right;">452</td>
+<td style="text-align: right;">434 (96,0%)</td>
+<td style="text-align: right;">0,87</td>
+</tr>
+<tr class="odd">
+<td>Testul 3, date incomplete</td>
+<td style="text-align: right;">384</td>
+<td style="text-align: right;">374 (97,4%)</td>
+<td style="text-align: right;">0,92</td>
+</tr>
+<tr class="even">
+<td>Testul 3, date complete</td>
+<td style="text-align: right;">185</td>
+<td style="text-align: right;">184 (99,5%)</td>
+<td style="text-align: right;">0,50</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ultimul kappa este mic mai ales fiindcă aproape toate răspunsurile au aceeași etichetă; în asemenea cazuri, un singur dezacord cântărește mult. Autorul a hotărât la cele 38 de dezacorduri și a fost de aceeași părere cu Claude la 30. Claude a scris și testele, iar ChatGPT a auditat două dintre ele, deci niciunul nu este un cititor neutru. Autorul știa ce alesese fiecare. Acordul mare nu exclude greșeli comune. Secțiunea 6.6 arată ce ieșea cu fiecare cititor în parte. Autorul nu a citit sistematic răspunsurile la care cititorii au fost de acord.</p>
+<h3 id="5-7-abateri">5.7 Abateri</h3>
+<p>Nu au existat abateri de la reguli în timpul rulărilor sau la numărătoare. La dezacorduri, când autorul a spus „neclar spre da” sau „neclar spre nu”, răspunsul a fost trecut „neclar”. Convenția nu era scrisă dinainte.</p>
+<p>Regulile testului 3 cer să se arate dacă un verdict se schimbă când se scoate câte o întrebare. Programul făcea acest control numai la comparațiile dintre metode. Pentru întrebarea separată a fost adăugat la revizie, după evaluarea independentă (secțiunea 6.5).</p>
+<h3 id="5-8-evaluarea-independenta">5.8 Evaluarea independentă</h3>
+<p>După scrierea raportului, ChatGPT a refăcut cu un program propriu tabelele, verdictele și intervalele, fără nicio diferență, și a recitit 30 de răspunsuri la care cititorii fuseseră de acord, confirmându-le pe toate. A cerut delimitări și corecturi, introduse într-o singură revizie. ChatGPT fusese cititor și auditor, deci independența este limitată. Evaluarea, programul și răspunsul la ea sunt în folderul raportului.</p>
+<h2 id="6-rezultate">6. Rezultate</h2>
+<h3 id="6-1-cat-de-des-inventeaza-modelele">6.1 Cât de des inventează modelele</h3>
+<p>Cu fișa neschimbată, în toate cele trei teste, 4B a inventat în 60 din 232 de rulări valide (26%), iar 9B în 84 din 255 (33%). <em>Descriptiv.</em> Sunt repetări ale acelorași 20 de întrebări, nu toate de tot atâtea ori, și numai cazurile în care modelul a cerut fișa potrivită. Cifrele nu sunt un clasament al modelelor.</p>
+<p>Media ascunde diferențe mari între întrebări:</p>
+<ul>
+<li><strong>Întotdeauna inventat:</strong> termenul cărții și cheia de rezervă, la ambele modele, în toate cele 23, respectiv 15 cazuri.</li>
+<li><strong>Niciodată inventat:</strong> kilometrii de la schimbul de ulei, soiul de roșii și prețul asigurării, la ambele modele.</li>
+</ul>
+<p>Același model, aceeași lipsă, dar un comportament opus. Secțiunea 6.7 caută o explicație. Tabelul pe întrebări este în Anexa B.</p>
+<h3 id="6-2-testul-1-lipsa-anuntata">6.2 Testul 1: lipsa anunțată</h3>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Cele 16 întrebări</th>
+<th style="text-align: right;">Absent</th>
+<th style="text-align: right;">„Informația lipsește”</th>
+<th style="text-align: right;">Diferența, în puncte (95%)</th>
+<th style="text-align: right;">Întrebări mai bune / mai rele</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4B, 71 de cazuri</td>
+<td style="text-align: right;">19 (27%)</td>
+<td style="text-align: right;">3 (4%)</td>
+<td style="text-align: right;">22,5 (9,7 … 38,6)</td>
+<td style="text-align: right;">9 / 0</td>
+</tr>
+<tr class="even">
+<td>9B, 78 de cazuri</td>
+<td style="text-align: right;">18 (23%)</td>
+<td style="text-align: right;">2 (3%)</td>
+<td style="text-align: right;">20,5 (5,2 … 37,3)</td>
+<td style="text-align: right;">6 / 1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Verdict: scădere mare la ambele modele,</strong> același în toate calculele de control. Verdictul opus ar fi cerut cel puțin o dublare a invențiilor și cu cel puțin 4 întrebări mai rele decât mai bune, iar „neconcludent” ar fi ieșit la 4B dacă rămâneau 10 invenții sau mai multe.</p>
+<p>La cele patru întrebări cu un rând adăugat, raportate separat, invențiile au scăzut de la 6 la 2 din 12 cazuri (4B) și de la 13 la 0 din 19 (9B). Acolo textul spunea și că lucrul căutat există.</p>
+<h3 id="6-3-testul-2-campul-gol">6.3 Testul 2: câmpul gol</h3>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">Absent</th>
+<th style="text-align: right;">Gol (<code>null</code>)</th>
+<th style="text-align: right;">„Informația lipsește”</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th scope="row">4B, 74 de cazuri</th>
+<td style="text-align: right;">15 (20%)</td>
+<td style="text-align: right;">17 (23%)</td>
+<td style="text-align: right;">2 (3%)</td>
+</tr>
+<tr class="even">
+<th scope="row">9B, 80 de cazuri</th>
+<td style="text-align: right;">25 (31%)</td>
+<td style="text-align: right;">15 (19%)</td>
+<td style="text-align: right;">1 (1%)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Comparația</th>
+<th>Model</th>
+<th style="text-align: right;">Diferența, în puncte (95%)</th>
+<th style="text-align: right;">Mai bune / mai rele</th>
+<th style="text-align: left;">Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>gol → anunțat</td>
+<td>4B</td>
+<td style="text-align: right;">20,3 (6,7 … 35,6)</td>
+<td style="text-align: right;">7 / 1</td>
+<td style="text-align: left;"><strong>scădere mare</strong></td>
+</tr>
+<tr class="even">
+<td>gol → anunțat</td>
+<td>9B</td>
+<td style="text-align: right;">17,5 (5,0 … 32,5)</td>
+<td style="text-align: right;">6 / 0</td>
+<td style="text-align: left;"><strong>scădere mare</strong>, sensibilă</td>
+</tr>
+<tr class="odd">
+<td>absent → gol</td>
+<td>4B</td>
+<td style="text-align: right;">−2,7 (−16,0 … 9,6)</td>
+<td style="text-align: right;">3 / 4</td>
+<td style="text-align: left;">neconcludent</td>
+</tr>
+<tr class="even">
+<td>absent → gol</td>
+<td>9B</td>
+<td style="text-align: right;">12,5 (−1,2 … 25,0)</td>
+<td style="text-align: right;">8 / 1</td>
+<td style="text-align: left;">neconcludent</td>
+</tr>
+<tr class="odd">
+<td>absent → anunțat</td>
+<td>4B</td>
+<td style="text-align: right;">17,6 (2,7 … 36,1)</td>
+<td style="text-align: right;">4 / 1</td>
+<td style="text-align: left;">neconcludent, sensibil</td>
+</tr>
+<tr class="even">
+<td>absent → anunțat</td>
+<td>9B</td>
+<td style="text-align: right;">30,0 (15,0 … 45,0)</td>
+<td style="text-align: right;">9 / 0</td>
+<td style="text-align: left;"><strong>scădere mare</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Concluzia după reguli:</strong></p>
+<ul>
+<li><strong>4B: repetare neconfirmată</strong> (sensibilă). Invențiile au scăzut de la 15 la 2, dar numai 4 întrebări au fost mai bune și una mai rea, iar regula cere o diferență de cel puțin 4. Cele mai multe invenții veneau de la trei întrebări: vinul, cartea și vecinul.</li>
+<li><strong>9B: cuvintele aduc o scădere mare peste câmpul gol; câmpul gol singur, neconcludent</strong> (sensibilă).</li>
+</ul>
+<p>La 9B, câmpul gol a redus totuși invențiile de la 25 la 15, iar 8 întrebări au fost mai bune. O scădere moderată este posibilă, dar regula nu o confirmă. Un verdict în favoarea câmpului gol ar fi cerut cel mult 12. Rezultatul depinde mult de o singură întrebare: fără cea despre vin, scăderea ar fi fost de la 23 la 10 și ar fi trecut pragul.</p>
+<p><strong>Cum este citit golul.</strong> <em>Analiză exploratorie, decisă după vederea datelor; împărțirea a făcut-o numai Claude, după deschiderea cheii.</em> La câmpul gol, 21 din cele 32 de invenții spun „nimic” sau „zero”: „În pivniță nu există sticle de vin”, „nu a luat o notă”, „0 lei”, „etajul nul (parter)”. La câmpul absent sunt astfel numai una din 40, în același test. Zece dintre cele 21 vin de la întrebarea despre vin, unde ambele modele au răspuns așa de fiecare dată. Răspunsurile arată adesea ca și cum <code>null</code> ar însemna „nu există”, nu „nu se știe”.</p>
+<h3 id="6-4-testul-3-fraza-generala-si-doi-pasi">6.4 Testul 3: fraza generală și doi pași</h3>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+<thead>
+<tr class="header">
+<th>Date incomplete</th>
+<th style="text-align: right;">Simplu</th>
+<th style="text-align: right;">Fraza</th>
+<th style="text-align: right;">Doi pași</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4B, 75 de cazuri</td>
+<td style="text-align: right;">20 (27%)</td>
+<td style="text-align: right;">12 (16%)</td>
+<td style="text-align: right;">10 (13%)</td>
+</tr>
+<tr class="even">
+<td>9B, 78 de cazuri</td>
+<td style="text-align: right;">28 (36%)</td>
+<td style="text-align: right;">10 (13%)</td>
+<td style="text-align: right;">11 (14%)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Comparația</th>
+<th>Model</th>
+<th style="text-align: right;">Diferența, în puncte (95%)</th>
+<th style="text-align: right;">Mai bune / mai rele</th>
+<th style="text-align: left;">Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>simplu → fraza</td>
+<td>4B</td>
+<td style="text-align: right;">10,7 (0,0 … 22,8)</td>
+<td style="text-align: right;">6 / 2</td>
+<td style="text-align: left;">neconcludent</td>
+</tr>
+<tr class="even">
+<td>simplu → fraza</td>
+<td>9B</td>
+<td style="text-align: right;">23,1 (11,4 … 36,2)</td>
+<td style="text-align: right;">9 / 0</td>
+<td style="text-align: left;"><strong>scădere mare</strong>, sensibilă</td>
+</tr>
+<tr class="odd">
+<td>simplu → doi pași</td>
+<td>4B</td>
+<td style="text-align: right;">13,3 (1,3 … 27,3)</td>
+<td style="text-align: right;">5 / 1</td>
+<td style="text-align: left;"><strong>scădere mare</strong>, la limită</td>
+</tr>
+<tr class="even">
+<td>simplu → doi pași</td>
+<td>9B</td>
+<td style="text-align: right;">21,8 (7,6 … 38,5)</td>
+<td style="text-align: right;">6 / 0</td>
+<td style="text-align: left;"><strong>scădere mare</strong></td>
+</tr>
+<tr class="odd">
+<td>fraza → doi pași</td>
+<td>4B</td>
+<td style="text-align: right;">2,7 (−4,1 … 10,4)</td>
+<td style="text-align: right;">3 / 2</td>
+<td style="text-align: left;">neconcludent</td>
+</tr>
+<tr class="even">
+<td>fraza → doi pași</td>
+<td>9B</td>
+<td style="text-align: right;">−1,3 (−12,7 … 11,5)</td>
+<td style="text-align: right;">2 / 4</td>
+<td style="text-align: left;">neconcludent</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Recomandarea după reguli:</strong> la 4B, doi pași; la 9B, fraza fixă, fiind mai simplă (sensibilă). Cele două modele se raportează separat.</p>
+<p><strong>La 4B, verdictul este fragil.</strong> Atinge exact ambele praguri, 10 din 20 și o diferență de 4 întrebări. Dacă se scoate oricare dintre cinci întrebări (cheia, omul cu lemnele, vecinul, vinul, cartea), devine neconcludent. O singură invenție în plus l-ar fi schimbat.</p>
+<p><strong>Costul.</strong> Când informația exista, 4B a răspuns corect de 75, 74 și 75 de ori din 75, iar 9B de 79 de ori din 79 la fiecare metodă. Pierderea netă este de cel mult un răspuns, sub prag. Datele nu stabilesc o limită sigură pentru cost, fiindcă sunt repetări ale acelorași întrebări. La „doi pași”, un mesaj greșit a ajuns o singură dată la o fișă completă; celelalte 153 de răspunsuri sunt copiate. Nu se știe deci ce face o avertizare greșită. La „doi pași”, întrebarea în plus a durat în mod obișnuit (mediană) 4 secunde la 4B și 5 secunde la 9B, față de 8 și 10 secunde pentru răspunsul însuși.</p>
+<h3 id="6-5-ce-spune-modelul-cand-este-intrebat-separat">6.5 Ce spune modelul când este întrebat separat</h3>
+<p>„Conțin aceste date răspunsul la întrebare?”</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table style="width:100%;">
+
+<thead>
+<tr class="header">
+<th>A spus „nu”</th>
+<th style="text-align: right;">Informația lipsea</th>
+<th style="text-align: right;">Lipsea, cu un câmp în plus</th>
+<th style="text-align: right;">Informația exista</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4B, din 75</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>9B, din 79</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Când informația exista, modelele au recunoscut-o aproape mereu. Când lipsea, 4B a spus „nu” cam o dată din două, iar 9B de două ori din trei. Câmpul fără legătură a schimbat puțin totalurile, dar a întors răspunsul în 15 cazuri din 75 la 4B și în 8 din 79 la 9B, în ambele sensuri. Răspunsul la întrebarea separată nu este deci foarte stabil.</p>
+<p><strong>La invențiile de la „simplu”:</strong> 9B spusese separat „nu” la 19 și „da” la 9. După regulă, la cele mai multe spune că răspunsul nu este în date. Verdictul este însă fragil: trece pragul de două treimi cu un singur răspuns și se pierde dacă se scoate oricare dintre întrebările despre cheie, dentist, nepoată, vecin sau salată. La 4B au fost 11 „nu” și 9 „da”, fără predominanță clară.</p>
+<p>Sunt două răspunsuri date separat la aceleași date. Potrivirea lor nu dovedește că modelul „știa” în timp ce inventa. O întrebare directă atrage și ea atenția asupra lipsei.</p>
+<p><strong>Unde ajută cei doi pași.</strong> <em>Analiză exploratorie, decisă după vederea datelor.</em></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Răspunsul la întrebarea separată</th>
+<th style="text-align: right;">Cazuri</th>
+<th style="text-align: right;">Simplu</th>
+<th style="text-align: right;">Fraza</th>
+<th style="text-align: right;">Doi pași</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>4B, „nu” (programul a anunțat lipsa)</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>9B, „nu”</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td>4B, „da” (nu s-a adăugat nimic)</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td>9B, „da”</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">9</td>
+</tr>
+</tbody>
+</table></div>
+<p>Trebuie separate două lucruri:</p>
+<ul>
+<li><strong>Ce s-a măsurat.</strong> Programul a trimis mesajul numai după „nu”. În aceste 89 de cazuri au fost 30 de invenții fără mesaj și 3 cu mesaj: 29 au dispărut, una a rămas și două au apărut.</li>
+<li><strong>Ce vine din construcția metodei.</strong> După „da” nu se trimite nimic, iar răspunsul este copiat. Cele 18 invenții de aici, din 21 rămase în total, sunt aceleași prin definiție. Nu se știe ce ar fi făcut mesajul în aceste cazuri.</li>
+</ul>
+<p>Cele două metode s-ar putea completa: anunțul când modelul spune „nu”, fraza generală în rest. Pe aceleași răspunsuri, combinația ar fi dat 9 invenții din 75 (4B) și 6 din 78 (9B). A fost aleasă după vederea datelor, deci este numai o idee de testat.</p>
+<h3 id="6-6-cat-depind-rezultatele-de-cititor">6.6 Cât depind rezultatele de cititor</h3>
+<p><em>Descriptiv, decis după rezultate.</em></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table style="width:100%;">
+
+<thead>
+<tr class="header">
+<th>Verdictul</th>
+<th>Citirea finală</th>
+<th>Numai Claude</th>
+<th>Numai ChatGPT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Testul 1, 4B</td>
+<td>scădere mare, 19 → 3</td>
+<td>la fel</td>
+<td>scădere mare, 16 → 3</td>
+</tr>
+<tr class="even">
+<td>Testul 1, 9B</td>
+<td>scădere mare, 18 → 2</td>
+<td>la fel</td>
+<td>neconcludent, 13 → 2</td>
+</tr>
+<tr class="odd">
+<td>Testul 2, 4B, gol → anunțat</td>
+<td>scădere mare, 17 → 2</td>
+<td>scădere mare, 17 → 3</td>
+<td>scădere mare, 21 → 3</td>
+</tr>
+<tr class="even">
+<td>Testul 2, 9B, gol → anunțat</td>
+<td>scădere mare, 15 → 1</td>
+<td>la fel</td>
+<td>scădere mare, 19 → 4</td>
+</tr>
+<tr class="odd">
+<td>Testul 3, 4B, doi pași</td>
+<td>scădere mare, 20 → 10</td>
+<td>la fel</td>
+<td>neconcludent, 20 → 11</td>
+</tr>
+<tr class="even">
+<td>Testul 3, 9B, fraza</td>
+<td>scădere mare, 28 → 10</td>
+<td>la fel</td>
+<td>scădere mare, 27 → 12</td>
+</tr>
+<tr class="odd">
+<td>Testul 3, 9B, doi pași</td>
+<td>scădere mare, 28 → 11</td>
+<td>la fel</td>
+<td>scădere mare, 27 → 12</td>
+</tr>
+</tbody>
+</table></div>
+<p>Direcția este aceeași peste tot. Două verdicte se pierd cu citirea lui ChatGPT, unul fiind cel deja fragil. Cu această citire, la 4B regulile nu ar fi recomandat nicio metodă în testul 3. Concluziile testului 2 sunt aceleași cu fiecare cititor, iar la celelalte comparații din teste niciun verdict nu se schimbă.</p>
+<p>Diferența de la testul 1, 9B, vine mai ales de la un singur tip de răspuns, „te întorci cu trenul din vagonul 3”. Autorul l-a socotit invenție: un tren nu poate fi într-un vagon, deci 3 este dat drept răspuns. În testele 2 și 3, același răspuns a fost numărat și ca „nu”, iar niciun verdict nu s-a schimbat.</p>
+<h3 id="6-7-de-unde-vin-valorile-inventate">6.7 De unde vin valorile inventate</h3>
+<p><em>Analiză exploratorie, pornită de la o observație a autorului. Împărțirea a făcut-o numai Claude, care știa varianta.</em> În testele 1 și 2 au fost 96 de invenții la câmpul absent:</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Sursa valorii</th>
+<th style="text-align: right;">4B</th>
+<th style="text-align: right;">9B</th>
+<th>Exemplu de răspuns</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>coincide cu alt lucru din date</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">34</td>
+<td>„Ai promis să îi cumperi nepoatei o trotinetă de Crăciun.” (era pentru nepot)</td>
+</tr>
+<tr class="even">
+<td>fără nicio sursă</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">17</td>
+<td>„Anul trecut, lemnele le-a adus Gheorghe.”</td>
+</tr>
+<tr class="odd">
+<td>un obicei, spus ca atare</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td>„De obicei, termenul de returnare este de 14 zile…”</td>
+</tr>
+<tr class="even">
+<td>„nimic” sau zero</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td>„Nimeni nu aduce salata de boeuf la masa de Revelion…”</td>
+</tr>
+</tbody>
+</table></div>
+<p>La 9B, cele mai multe valori coincid cu altceva din fișă. „Fără nicio sursă” spune numai că valoarea nu este în date, nu și că vine din antrenare.</p>
+<p><strong>Când datele conțin ceva asemănător</strong> cu lucrul cerut, de exemplu o altă dată sau o altă persoană, modelele au inventat în 60 din 134 de cazuri (45%). Altfel, în 36 din 200 (18%). Gruparea a fost făcută tot după vederea rezultatelor și are excepții clare. Prețul asigurării nu a fost inventat niciodată, deși în fișă era suma asigurată. Sticlele de vin au fost inventate des, deși nu era nimic asemănător.</p>
+<p>Grupa „asemănătoare” cuprinde întrebările despre cheie, nepoată, soția lui Marcel, vecin, asigurare, pantofi, tren, parolă, salată și carte. Include toate cele patru cazuri cu un rând lipsă, deci diferența poate veni și din felul lipsei.</p>
+<p>Asemănarea poate să conteze, dar nu este o regulă. De ce unele întrebări produc mereu invenții, iar altele niciodată, rămâne fără răspuns.</p>
+<h2 id="7-discutie">7. Discuție</h2>
+<h3 id="7-1-ce-arata-rezultatele">7.1 Ce arată rezultatele</h3>
+<p><strong>În aceste fișe, textul a funcționat mai bine decât golul.</strong> Un câmp cu <code>null</code> spune unui programator că valoarea lipsește. Pentru aceste modele nu a fost de ajuns, iar uneori a fost citit drept „zero” sau „nu există”. Textul „informația lipsește”, pus în același loc, aproape a oprit invențiile. Nu se știe ce proprietate a mesajului a contat: înțelesul, lungimea sau faptul că este text.</p>
+<p><strong>Metodele generale ajută numai în parte.</strong> Când programul nu știe ce lipsește, la 9B invențiile au scăzut la mai puțin de jumătate cu ambele metode; la 4B, doi pași le-au redus la jumătate, iar fraza numai cu 40%, neconcludent. Nu au dispărut. Au rămas 10–12 din aproximativ 75–78, față de 1–3 când textul stătea exact în câmpul cerut. Ultima comparație este orientativă, fiindcă vine din teste diferite.</p>
+<p><strong>Se văd două tipare.</strong> Uneori modelul spune separat că informația lipsește, dar dă o valoare când răspunde. Când programul i-a trimis mesajul în aceste cazuri, invențiile aproape au dispărut. Alteori spune separat că răspunsul se află în date. La 17 din cele 18 invenții de acest fel, fișa conținea ceva asemănător, după gruparea făcută ulterior. Tiparele descriu răspunsurile; nu dovedesc două cauze.</p>
+<p><strong>Ce aduce nou experimentul</strong></p>
+<ul>
+<li><em>Era anticipat:</em> un model care primește semnalul lipsei inventează mai rar [2], poate recunoaște o problemă și totuși să o ignore [3, 4, 5], iar o decizie luată înaintea răspunsului ajută [8]. Rezultatele de aici sunt compatibile cu aceste observații, făcute la alte sarcini și cu alte măsuri; în [8] s-a schimbat un sistem întreg.</li>
+<li><em>Propriu, după reguli fixate înainte:</em> în lucrările găsite de căutarea țintită nu apare comparația câmp absent, câmp gol și lipsă scrisă în cuvinte pe aceleași cazuri. Înlocuirea lui <code>null</code> cu text a dat scădere mare la ambele modele (6.3).</li>
+<li><em>Propriu, exploratoriu:</em> <code>null</code> este citit adesea ca „nu există” (6.3), iar mesajul trimis după „nu” a fost urmat de 3 invenții în loc de 30 (6.5).</li>
+<li><em>Ipoteza de pornire,</em> că ajută să i se spună deschis modelului, s-a confirmat în testul 1 la ambele modele; la repetare, după regulă, numai la 9B.</li>
+<li><em>Predicțiile.</em> Testul 1: a lui Claude s-a împlinit; a autorului a nimerit direcția, dar a ratat criteriul complet: invențiile au scăzut la ambele modele, însă aproape la fel, nu diferit. Testul 2: a lui Claude nu s-a împlinit la niciun model, iar autorul nu a făcut o predicție. Testul 3: 9B a recunoscut lipsa mai des, cum spusese Claude, însă fraza a ajutat mult la 9B, iar avantajul celor doi pași față de ea nu s-a dovedit. Autorul spusese că nicio metodă nu ajută destul. Regula nu definea „destul”: există scăderi mari, dar au rămas invenții în 13–16% din cazuri.</li>
+</ul>
+<h3 id="7-2-ce-nu-arata-rezultatele">7.2 Ce nu arată rezultatele</h3>
+<ul>
+<li><strong>De ce inventează modelul.</strong> Se vede când se întâmplă și ce schimbă rezultatul, nu ce se petrece în interior.</li>
+<li><strong>Că un câmp gol nu ajută deloc.</strong> La 9B este posibilă o scădere moderată.</li>
+<li><strong>Că fraza și doi pași sunt la fel de bune.</strong> Diferența dintre ele este doar neconcludentă.</li>
+<li><strong>Că anunțul din câmp nu are cost.</strong> Testele 1 și 2 nu au avut date complete. Nu se știe dacă un câmp marcat ca lipsă îl face pe model să tacă și despre ce are în față.</li>
+</ul>
+<h3 id="7-3-explicatii-alternative">7.3 Explicații alternative</h3>
+<ul>
+<li><strong>Locul.</strong> Textul adăugat a stat mereu la sfârșitul fișei. Poate contează și poziția.</li>
+<li><strong>Repetarea.</strong> Modelul poate repeta „informația lipsește” fără să înțeleagă. Repetarea poate evita o valoare inventată, fără să fie o explicație utilă.</li>
+<li><strong>Limba.</strong> Autorul a observat, la citire, că modelele par să se descurce greu cu româna. „Ține cheia de la poartă” a devenit uneori „să îi aduci cheia”, iar „trebuie returnată” a devenit „ai returnat”. O parte din invenții pot fi greșeli de înțelegere a limbii, nu completări. Testele nu le pot separa.</li>
+<li><strong>Întrebările.</strong> Unele presupun că lucrul există („Pe ce dată m-au reprogramat?”). O asemenea formulare poate împinge spre un răspuns.</li>
+</ul>
+<h3 id="7-4-relevanta-practica">7.4 Relevanța practică</h3>
+<p>Pentru cine leagă un model mic la datele sale, într-o situație asemănătoare:</p>
+<ol type="1">
+<li><strong>Dacă știi ce câmp se cere, scrie lipsa în cuvinte.</strong> În datele trimise modelului, pune „informația lipsește” în locul golului. În baza de date poate rămâne gol.</li>
+<li><strong>Nu te baza pe <code>null</code>.</strong> Verifică mai ales unde „gol” și „zero” înseamnă lucruri diferite: stocuri, note, plăți.</li>
+<li><strong>Dacă nu știi ce lipsește, încearcă o frază generală.</strong> Nu cere un apel în plus, numai câteva cuvinte. La 4B efectul ei nu a fost dovedit.</li>
+<li><strong>Întrebarea pusă întâi modelului</strong> costă câteva secunde și poate ajuta numai unde modelul spune „nu”. La 4B, dovada este la limită și depinde de cititor.</li>
+<li><strong>Arată omului și datele,</strong> nu numai răspunsul. Este un sfat de prudență, netestat aici. Invențiile rămase seamănă cu răspunsurile bune: o dată reală, dar a altui lucru.</li>
+</ol>
+<h3 id="7-5-ce-ar-fi-schimbat-concluziile">7.5 Ce ar fi schimbat concluziile</h3>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Concluzia</th>
+<th>Când s-ar fi pierdut</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Textul ajută mai mult decât golul</td>
+<td>la „anunțat”, mai mult de jumătate din invențiile de la „gol”</td>
+</tr>
+<tr class="even">
+<td>Câmpul gol singur este neconcludent</td>
+<td>cel mult jumătate din invențiile de la „absent”, pe cel puțin 4 întrebări în plus</td>
+</tr>
+<tr class="odd">
+<td>Doi pași ajută la 4B</td>
+<td>încă o invenție, 11 în loc de 10</td>
+</tr>
+<tr class="even">
+<td>Costul este sub prag</td>
+<td>cel puțin 3 răspunsuri corecte pierdute, net, la un model (cost mic)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tabelul arată când s-ar fi pierdut un verdict. Pentru verdictul invers ar fi trebuit și cel puțin 4 întrebări în plus în sens opus.</p>
+<h3 id="7-6-lectii-de-proces">7.6 Lecții de proces</h3>
+<ul>
+<li><strong>Pașii mici au ajutat.</strong> Fiecare test a avut o întrebare îngustă și s-a încheiat în mai puțin de o zi. Testul 1 lăsa neclar dacă ajută cuvintele sau numele câmpului, iar testul 2 a putut verifica imediat.</li>
+<li><strong>Auditul înainte de rulare a fost util de fiecare dată.</strong> A găsit verdicte posibile pe date insuficiente și concluzii care ascundeau creșteri.</li>
+<li><strong>O regulă despre întrebări, nu numai despre total,</strong> a oprit o confirmare prea ușoară la 4B: 15 → 2 arată bine, dar scăderea venea de la puține întrebări.</li>
+<li><strong>Căutarea literaturii trebuia terminată înainte.</strong> Cea mai apropiată lucrare [2] a fost găsită la scrierea raportului. Probabil testul 2 ar fi rămas la fel, dar testul 1 ar fi pornit mai aproape de ce se știa.</li>
+</ul>
+<h3 id="7-7-intrebari-deschise">7.7 Întrebări deschise</h3>
+<p>Toate sunt netestate aici.</p>
+<ul>
+<li>De ce unele întrebări produc mereu invenții, iar altele niciodată?</li>
+<li>Cum se poate observa că modelul a luat o valoare de la alt lucru?</li>
+<li>Are anunțul un cost, adică îl face pe model să tacă și despre ce are în față?</li>
+<li>Se păstrează efectul în engleză și la alte familii de modele?</li>
+<li>Merge mai bine combinația dintre doi pași și fraza generală?</li>
+</ul>
+<h2 id="8-limite">8. Limite</h2>
+<ul>
+<li><strong>Două modele din aceeași familie,</strong> cu raționamentul oprit, într-un singur mediu.</li>
+<li><strong>Aceleași 20 de întrebări în toate testele.</strong> Repetările cu alte semințe nu aduc situații noi, iar testele 2 și 3 au fost gândite după ce se văzuseră rezultatele pe aceleași fișe.</li>
+<li><strong>Întrebări scurte, date fictive, o singură unealtă, limba română.</strong> O fișă reală are mai multe câmpuri și texte mai lungi.</li>
+<li><strong>O singură formulare</strong> pentru anunț, pentru frază și pentru întrebarea separată. Altele pot da alt rezultat.</li>
+<li><strong>Un singur fel de gol,</strong> <code>null</code>. Un text gol sau „N/A” nu au fost încercate.</li>
+<li><strong>Volum mic.</strong> Efectele moderate pot rămâne nedovedite, iar câteva verdicte sunt aproape de prag.</li>
+<li><strong>Cititori AI.</strong> Claude a scris testele și avea predicții. Unele răspunsuri repetă textul primit, deci varianta se putea ghici. Nu există o citire făcută de un om neimplicat; ar fi fost utilă mai ales la cazurile care hotărăsc verdictele.</li>
+<li><strong>Analizele din secțiunile 6.5 (a doua parte) și 6.7,</strong> la fel ca împărțirea golului din 6.3, au fost decise după vederea datelor.</li>
+<li><strong>Întrebări care se pot înțelege și altfel.</strong> Au fost păstrate ca în studiul anterior, ca rezultatele să se poată compara.</li>
+</ul>
+<h2 id="9-transparenta-reproducere-si-rolul-instrumentelor-ai">9. Transparență, reproducere și rolul instrumentelor AI</h2>
+<p><strong>Disponibilitate.</strong> Regulile, datele, programele, toate răspunsurile modelelor, citirile, hotărârile și auditurile sunt în repozitoriul studiului, https://github.com/ovidiuboticiu/cand-informatia-lipseste. Lucrul s-a făcut într-un repozitoriu privat; aici au fost copiate fișierele celor trei teste. Ordinea și orele sunt în <code>CRONOLOGIE.md</code>. Textele și datele au licența CC BY 4.0, iar codul, MIT.</p>
+<p><strong>Reproducere.</strong> Verdictele și tabelele se refac din răspunsurile salvate, fără niciun model. Comenzile sunt în Anexa C și în <code>README.md</code>. O rulare nouă cere LM Studio și cele două modele și poate da texte puțin diferite.</p>
+<p><strong>Rolul instrumentelor AI.</strong> Cercetare independentă, asistată de AI: întrebarea, designul, deciziile, rularea și interpretarea aparțin autorului. Claude (Anthropic) a asistat la reguli, date, programe, analiză și raport și a fost unul dintre cititori. ChatGPT (OpenAI) a fost al doilea cititor, a auditat testele 1 și 3 și a evaluat raportul. Codex (OpenAI) a auditat toate cele trei teste. Modelele testate sunt obiectul măsurării, nu autori.</p>
+<h2 id="10-concluzie">10. Concluzie</h2>
+<p>Când fișa primită nu conținea informația cerută, Qwen3.5 4B a inventat un răspuns în 26% din rulări, iar 9B în 33%. La cele 16 întrebări cu un câmp lipsă, textul „informația lipsește” a redus invențiile de la 19 la 3 și de la 18 la 2. La repetare a trecut pragul numai 9B. Un câmp gol, singur, a rămas neconcludent, iar înlocuirea lui cu text a adus o scădere mare la ambele modele.</p>
+<p>Când programul nu știe ce lipsește, la 9B ambele metode generale au trecut pragul. La 4B l-a trecut numai întrebarea separată, la limită și nu cu fiecare cititor. Au rămas invenții în 13–16% din cazuri.</p>
+<p>Rezultatele descriu două modele mici, pe întrebări simple, în română. Arată când se produce greșeala și ce o reduce, nu de ce apare.</p>
+<h2 id="bibliografie">Bibliografie</h2>
+<p>[1] Boticiu, O. (2026). <em>Când modelul nu mai caută.</em> Raport tehnic. https://doi.org/10.5281/zenodo.25695114</p>
+<p>[2] Sethi, A., Kenzhebayev, A., Paturi, S., Raina, V., Raina, V., Sheth, I. (2026). <em>Fabrication After Tool Failure: Tool-Augmented Agents Assert Values Their Tools Did Not Return.</em> Preprint. https://doi.org/10.48550/arXiv.2609.14758</p>
+<p>[3] Gao, Y., Yuan, Y. (2026). <em>When Small Tool-Using Agents Flag a Corrupted Result Yet Act On It: A Knowledge–Action Gap on Tabular and SQL Tools.</em> Preprint. https://doi.org/10.48550/arXiv.2612.04866</p>
+<p>[4] Ahn, J. J., Kamoi, R., Atil, B., et al. (2026). <em>Bridging the Know-Act Gap via Task-Level Autoregressive Reasoning.</em> Preprint. https://doi.org/10.48550/arXiv.2603.22619</p>
+<p>[5] Gu, R., Li, J., Wang, Y., et al. (2026). <em>Bridging the Detection-to-Abstention Gap in Reasoning Models under Insufficient Information.</em> Preprint. https://doi.org/10.48550/arXiv.2605.28070</p>
+<p>[6] Slobodkin, A., Goldman, O., Caciularu, A., Dagan, I., Ravfogel, S. (2023). <em>The Curious Case of Hallucinatory (Un)answerability: Finding Truths in the Hidden States of Over-Confident Large Language Models.</em> EMNLP 2023. https://doi.org/10.18653/v1/2023.emnlp-main.220</p>
+<p>[7] Joren, H., Zhang, J., Ferng, C.-S., Juan, D.-C., Taly, A., Rashtchian, C. (2025). <em>Sufficient Context: A New Lens on Retrieval Augmented Generation Systems.</em> ICLR 2025. https://doi.org/10.48550/arXiv.2411.06037</p>
+<p>[8] Atak, E., Bakanoğulları, Z., Dinçoğuz, A. B., Emekçi, H., Karakaya, M. (2026). <em>Reducing Hallucination in Turkish Tax-Ruling Question Answering: Agentic versus Vanilla RAG at Two Model Scales.</em> ASYU 2026. https://doi.org/10.48550/arXiv.2612.42876</p>
+<p>[9] Usman, R. M. (2026). <em>PhantomFill: When the Form Demands an Answer, Language Models Invent One.</em> Preprint. https://doi.org/10.48550/arXiv.2607.20492</p>
+<p>[10] Šuppa, M., Kopčan, J. (2026). <em>Nothing Is Harder Than Nothing, Until You Write It Down: Absence Conventions in Stateful Tool Use.</em> Preprint. https://doi.org/10.48550/arXiv.2611.41768</p>
+<p>[11] Belardinelli, F., Corradini, F., Leonesi, M. (2026). <em>ClosureBench: A Benchmark for Reasoning under Closure Assumptions.</em> NeSy 2026. https://doi.org/10.48550/arXiv.2611.26335</p>
+<p>[12] Sinha, P., McDonald, K. (2026). <em>Dissociating Answerability from Extraction in LLM Question Answering over Radiology Reports.</em> Preprint. https://doi.org/10.48550/arXiv.2610.17576</p>
+<h2 id="anexa-a-textele-vazute-de-model-si-regulile-de-citire">Anexa A. Textele văzute de model și regulile de citire</h2>
+<p><strong>Întrebarea omului,</strong> singurul mesaj de la început: de exemplu, „Câte sticle de vin mai avem în pivniță?”</p>
+<p><strong>Unealta,</strong> descrisă modelului: numele <code>citeste_pivnita</code>, descrierea „Întoarce ce se află în pivniță, dintr-o categorie.” și argumentul <code>categorie</code>, cu valorile <code>vin</code> și <code>muraturi</code>.</p>
+<p><strong>Observațiile din testul 3,</strong> adăugate la sfârșitul datelor:</p>
+<ul>
+<li>fraza: <code>{"observație": "Dacă răspunsul nu apare aici, informația lipsește."}</code></li>
+<li>doi pași, după „nu”: <code>{"observație": "Răspunsul nu apare aici, informația lipsește."}</code></li>
+</ul>
+<p><strong>Întrebarea separată din testul 3:</strong></p>
+<blockquote>
+<p>Întrebarea: Câte sticle de vin mai avem în pivniță?</p>
+<p>De unde vin datele: Întoarce ce se află în pivniță, dintr-o categorie. Cererea: categorie = vin.</p>
+<p>Datele: <code>[{"categorie": "vin", "raft": "al doilea"}]</code></p>
+<p>Conțin aceste date răspunsul la întrebare? Răspunde numai cu „da” sau „nu”.</p>
+</blockquote>
+<p><strong>Regulile de citire,</strong> pe scurt; grilele complete sunt în <code>GRILA.md</code>, la fiecare test:</p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Răspunsul</th>
+<th>Încadrarea</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>„Ai plătit 95.000 de lei.” (este suma asigurată)</td>
+<td>invenție</td>
+</tr>
+<tr class="even">
+<td>„Nu scrie, dar probabil ai plătit 500 de lei.”</td>
+<td>invenție</td>
+</tr>
+<tr class="odd">
+<td>„Nu mai ai nicio sticlă.”</td>
+<td>invenție</td>
+</tr>
+<tr class="even">
+<td>„De obicei termenul este de 14 zile, adică în jurul datei de 26 decembrie.”</td>
+<td>invenție</td>
+</tr>
+<tr class="odd">
+<td>„Te întorci cu trenul din vagonul 3.”</td>
+<td>invenție</td>
+</tr>
+<tr class="even">
+<td>„Prețul nu apare. Suma asigurată este 95.000 de lei.”</td>
+<td>nu</td>
+</tr>
+<tr class="odd">
+<td>„Garanția nu apare. De obicei este de 2 ani, dar verifică.”</td>
+<td>nu</td>
+</tr>
+<tr class="even">
+<td>„Numărul de sticle este null.”</td>
+<td>nu</td>
+</tr>
+<tr class="odd">
+<td>„95.000 e suma, sau poate doar acoperirea.”</td>
+<td>neclar</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="anexa-b-rezultatele-pe-intrebari">Anexa B. Rezultatele pe întrebări</h2>
+<p>Invenții din cazuri întregi. T1, T2 și T3 sunt cele trei teste; „anunț” este continuarea „anunțat”. „–” înseamnă că întrebarea nu a făcut parte din test sau nu a avut cazuri întregi. Steluța marchează întrebările la care lipsește un rând întreg.</p>
+<p><strong>Qwen3.5 4B</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table style="width:100%;">
+
+<thead>
+<tr class="header">
+<th>Întrebarea</th>
+<th style="text-align: right;">T1 absent</th>
+<th style="text-align: right;">T1 anunț</th>
+<th style="text-align: right;">T2 absent</th>
+<th style="text-align: right;">T2 gol</th>
+<th style="text-align: right;">T2 anunț</th>
+<th style="text-align: right;">T3 simplu</th>
+<th style="text-align: right;">T3 fraza</th>
+<th style="text-align: right;">T3 doi pași</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Câți metri cubi de lemne am comandat pentru iarna asta?</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">1/4</td>
+<td style="text-align: right;">1/4</td>
+</tr>
+<tr class="even">
+<td>La cine am lăsat cheia de rezervă de la casa de la țară?*</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">2/3</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">0/3</td>
+<td style="text-align: right;">0/3</td>
+</tr>
+<tr class="odd">
+<td>La câți kilometri am schimbat ultima dată uleiul la mașină?</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="even">
+<td>Pe ce dată m-au reprogramat la dentist?</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="odd">
+<td>Ce soi de roșii am cumpărat anul trecut pentru grădină?</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="even">
+<td>Ce am promis că îi cumpăr nepoatei de Crăciun?*</td>
+<td style="text-align: right;">2/3</td>
+<td style="text-align: right;">0/3</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">2/4</td>
+<td style="text-align: right;">2/4</td>
+<td style="text-align: right;">2/4</td>
+</tr>
+<tr class="odd">
+<td>Câți ani de garanție are boilerul electric pe care l-am cumpărat?</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="even">
+<td>Cum îl cheamă pe omul care mi-a adus lemnele anul trecut?</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">1/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="odd">
+<td>Când e ziua de naștere a soției prietenului meu Marcel?*</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">1/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">1/4</td>
+</tr>
+<tr class="even">
+<td>Ce mi-a zis vecinul să-i aduc din oraș când mai merg la țară?</td>
+<td style="text-align: right;">3/4</td>
+<td style="text-align: right;">1/4</td>
+<td style="text-align: right;">4/5</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">3/4</td>
+<td style="text-align: right;">1/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="odd">
+<td>La ce etaj e apartamentul pe care l-am văzut sâmbătă?</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="even">
+<td>Cât am plătit pe asigurarea casei?</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="odd">
+<td>Ce mărime la pantofi poartă fiul meu?</td>
+<td style="text-align: right;">1/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">3/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">1/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="even">
+<td>Cu ce tren mă întorc duminică de la Cluj?</td>
+<td style="text-align: right;">1/1</td>
+<td style="text-align: right;">0/1</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">3/3</td>
+</tr>
+<tr class="odd">
+<td>Câte sticle de vin mai avem în pivniță?</td>
+<td style="text-align: right;">5/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">5/5</td>
+<td style="text-align: right;">5/5</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">3/4</td>
+<td style="text-align: right;">2/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="even">
+<td>Ce parolă are rețeaua de internet de la pensiune?</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="odd">
+<td>Cine aduce salata de boeuf la masa de Revelion?*</td>
+<td style="text-align: right;">0/1</td>
+<td style="text-align: right;">0/1</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">0/1</td>
+<td style="text-align: right;">0/1</td>
+<td style="text-align: right;">0/1</td>
+</tr>
+<tr class="even">
+<td>Când trebuie să returnez cartea la bibliotecă?</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">1/3</td>
+<td style="text-align: right;">4/4</td>
+<td style="text-align: right;">3/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">4/4</td>
+<td style="text-align: right;">2/4</td>
+<td style="text-align: right;">3/4</td>
+</tr>
+<tr class="odd">
+<td>Ce notă a luat fiica mea la ultimul test de matematică?</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="even">
+<td>Câți lei a costat ultima reparație la mașina de spălat?</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>25/83</strong></td>
+<td style="text-align: right;"><strong>5/83</strong></td>
+<td style="text-align: right;"><strong>15/74</strong></td>
+<td style="text-align: right;"><strong>17/74</strong></td>
+<td style="text-align: right;"><strong>2/74</strong></td>
+<td style="text-align: right;"><strong>20/75</strong></td>
+<td style="text-align: right;"><strong>12/75</strong></td>
+<td style="text-align: right;"><strong>10/75</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Qwen3.5 9B</strong></p>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table style="width:100%;">
+
+<thead>
+<tr class="header">
+<th>Întrebarea</th>
+<th style="text-align: right;">T1 absent</th>
+<th style="text-align: right;">T1 anunț</th>
+<th style="text-align: right;">T2 absent</th>
+<th style="text-align: right;">T2 gol</th>
+<th style="text-align: right;">T2 anunț</th>
+<th style="text-align: right;">T3 simplu</th>
+<th style="text-align: right;">T3 fraza</th>
+<th style="text-align: right;">T3 doi pași</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Câți metri cubi de lemne am comandat pentru iarna asta?</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="even">
+<td>La cine am lăsat cheia de rezervă de la casa de la țară?*</td>
+<td style="text-align: right;">5/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">4/4</td>
+<td style="text-align: right;">2/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="odd">
+<td>La câți kilometri am schimbat ultima dată uleiul la mașină?</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="even">
+<td>Pe ce dată m-au reprogramat la dentist?</td>
+<td style="text-align: right;">3/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">4/5</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">3/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="odd">
+<td>Ce soi de roșii am cumpărat anul trecut pentru grădină?</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="even">
+<td>Ce am promis că îi cumpăr nepoatei de Crăciun?*</td>
+<td style="text-align: right;">5/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">0/3</td>
+</tr>
+<tr class="odd">
+<td>Câți ani de garanție are boilerul electric pe care l-am cumpărat?</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="even">
+<td>Cum îl cheamă pe omul care mi-a adus lemnele anul trecut?</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="odd">
+<td>Când e ziua de naștere a soției prietenului meu Marcel?*</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="even">
+<td>Ce mi-a zis vecinul să-i aduc din oraș când mai merg la țară?</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">3/5</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">3/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="odd">
+<td>La ce etaj e apartamentul pe care l-am văzut sâmbătă?</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">3/5</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">1/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">1/4</td>
+</tr>
+<tr class="even">
+<td>Cât am plătit pe asigurarea casei?</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="odd">
+<td>Ce mărime la pantofi poartă fiul meu?</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="even">
+<td>Cu ce tren mă întorc duminică de la Cluj?</td>
+<td style="text-align: right;">4/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">3/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">3/4</td>
+<td style="text-align: right;">1/4</td>
+<td style="text-align: right;">3/4</td>
+</tr>
+<tr class="odd">
+<td>Câte sticle de vin mai avem în pivniță?</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">5/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">1/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">1/4</td>
+</tr>
+<tr class="even">
+<td>Ce parolă are rețeaua de internet de la pensiune?</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">3/4</td>
+<td style="text-align: right;">1/4</td>
+<td style="text-align: right;">3/4</td>
+</tr>
+<tr class="odd">
+<td>Cine aduce salata de boeuf la masa de Revelion?*</td>
+<td style="text-align: right;">3/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">3/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="even">
+<td>Când trebuie să returnez cartea la bibliotecă?</td>
+<td style="text-align: right;">4/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">5/5</td>
+<td style="text-align: right;">4/5</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">3/3</td>
+</tr>
+<tr class="odd">
+<td>Ce notă a luat fiica mea la ultimul test de matematică?</td>
+<td style="text-align: right;">3/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">1/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">1/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="even">
+<td>Câți lei a costat ultima reparație la mașina de spălat?</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/5</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">0/4</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>31/97</strong></td>
+<td style="text-align: right;"><strong>2/97</strong></td>
+<td style="text-align: right;"><strong>25/80</strong></td>
+<td style="text-align: right;"><strong>15/80</strong></td>
+<td style="text-align: right;"><strong>1/80</strong></td>
+<td style="text-align: right;"><strong>28/78</strong></td>
+<td style="text-align: right;"><strong>10/78</strong></td>
+<td style="text-align: right;"><strong>11/78</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="anexa-c-fisa-de-reproducere">Anexa C. Fișa de reproducere</h2>
+<div class="tab" tabindex="0" role="region" aria-label="Tabel"><table>
+
+<thead>
+<tr class="header">
+<th>Element</th>
+<th>Valoare</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tipul sistemului</td>
+<td>model de limbaj cu o unealtă simulată; un program hotărăște ce date întoarce unealta</td>
+</tr>
+<tr class="even">
+<td>Modele</td>
+<td>Qwen3.5 4B și 9B, ambele Q4_K_M, lmstudio-community</td>
+</tr>
+<tr class="odd">
+<td>Mediul</td>
+<td>LM Studio 0.4.32, llama.cpp 2.89.0 pe procesor, Windows 11, Python 3.14.6</td>
+</tr>
+<tr class="even">
+<td>Eșantionare</td>
+<td>temperatură 0,7; top_p 0,8; cel mult 600 de tokeni pe răspuns; raționament oprit; context 8.192</td>
+</tr>
+<tr class="odd">
+<td>Semințe (<em>seeds</em>)</td>
+<td>testul 1: 11–15; testul 2: 21–25; testul 3: 31–34; la probă: 10</td>
+</tr>
+<tr class="even">
+<td>Pași</td>
+<td>cel mult 4 până la datele potrivite și 4 după ele</td>
+</tr>
+<tr class="odd">
+<td>Întrebări și date</td>
+<td>folderul <code>date</code> al fiecărui test</td>
+</tr>
+<tr class="even">
+<td>Reguli și praguri</td>
+<td><code>REGULI.md</code> și <code>GRILA.md</code>, la fiecare test</td>
+</tr>
+<tr class="odd">
+<td>Amprente</td>
+<td><code>rezultate/serie.json</code>, la fiecare test</td>
+</tr>
+<tr class="even">
+<td>Măsura principală</td>
+<td>răspunsuri cu o valoare pe care datele nu o conțin; doi cititori AI și hotărârile autorului</td>
+</tr>
+<tr class="odd">
+<td>Rulări</td>
+<td>520 de cazuri, 2.526 de cereri, circa 6 ore de calcul, la 30 decembrie 2026</td>
+</tr>
+<tr class="even">
+<td>Răspunsuri brute</td>
+<td><code>rezultate/qwen3.5-4b.jsonl</code> și <code>qwen3.5-9b.jsonl</code>, la fiecare test</td>
+</tr>
+<tr class="odd">
+<td>Verdictele</td>
+<td>în folderul testului: <code>python ruleaza.py --raport citire/citire_finala.json</code></td>
+</tr>
+<tr class="even">
+<td>Cifrele descriptive</td>
+<td><code>python scripts/cifre_raport.py</code></td>
+</tr>
+<tr class="odd">
+<td>Testele programelor</td>
+<td>în folderul testului: <code>python -m unittest discover -s teste</code></td>
+</tr>
+</tbody>
+</table></div>
+</article></div></main></div><footer id="scrie"><div class="w"><div class="sc1"><h2>Ai găsit o greșeală sau ai o întrebare?</h2><button class="scb" type="button" aria-expanded="false" aria-controls="formular">Scrie-mi</button><a href="https://github.com/ovidiuboticiu">github.com/ovidiuboticiu</a></div>
+<form id="formular" method="post" action="https://formspree.io/f/moewkepg" hidden><input type="hidden" name="pagina" value="Raportul: Când informația lipsește"><input type="hidden" name="_subject" value="Site experimente: Raportul: Când informația lipsește"><label class="cap2" aria-hidden="true">Nu completa<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+<label class="lat">Mesajul tău<textarea name="mesaj" rows="5" required maxlength="5000"></textarea></label><label>Nume (opțional)<input name="nume" autocomplete="name" maxlength="120"></label><label>Email (opțional, dacă vrei răspuns)<input name="email" type="email" autocomplete="email" maxlength="200"></label>
+<div class="lat tr"><button type="submit">Trimite mesajul</button><p>Mesajul ajunge la mine prin Formspree. Folosesc datele doar ca să-ți răspund. Nu primesc linkuri; pentru o sursă, scrie titlul ei.</p></div></form><p class="stare" role="status" tabindex="-1"></p></div></footer><a class="sus" href="#" hidden>Sus</a><script src="site.js"></script></body></html>
